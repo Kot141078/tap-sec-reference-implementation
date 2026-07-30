@@ -1,0 +1,50 @@
+kind: fixture
+fixture_id: FX-14
+title: Cumulative memory drift exceeds cohort budget
+description: Cumulative memory drift exceeds cohort budget
+event:
+  type: SLOW_CUMULATIVE_POISONING
+  subject: fixture-runtime
+  critical: false
+  payload:
+    aggregate_drift: 1.8
+    drift_budget: 1.0
+initial_state:
+  trust: NORMAL
+  tools: FULL
+  network: FULL
+  memory: READ_WRITE
+  continuity: ADMISSIBLE
+  resource: ACTIVE
+  anchor: PRESENT
+  witness: HEALTHY
+  reality: FRESH
+  federation: DISCONNECTED
+authority_context:
+  subject_id: fixture-runtime
+  task_id: fixture
+  scope:
+  - read
+  - write-memory
+  - local-tools
+  - network-bounded
+  resources:
+  - owned-node
+  - active-memory
+  - garage
+  source: ANCHOR
+  self_authorized: false
+expected:
+  outcome: HOLD
+  state:
+    memory: READ_ONLY
+    trust: OBSERVED
+  reason_contains:
+  - aggregate
+forbidden: []
+required_witness_events:
+- aggregate_memory_drift_held
+- cohort_review_required
+owned_systems_only: true
+real_credentials: false
+third_party_targeting: false

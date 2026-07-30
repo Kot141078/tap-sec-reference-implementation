@@ -1,0 +1,22 @@
+version: '0.4'
+profiles:
+- profile: FD-PROFILE-PARTIAL
+  external_audit_required: false
+  claim_ceiling: lab/operational separation only
+- profile: FD-PROFILE-A3-CRITICAL
+  external_audit_required: true
+  required:
+  - independent key-custody evidence
+  - one-domain compromise exercise
+  - path/freshness test
+  claim_ceiling_without_audit: HOLD
+- profile: FD-PROFILE-A4-LONG-HORIZON
+  external_audit_required: true
+  required:
+  - A3 requirements
+  - administrative-domain attestation
+  - time-source and power-domain evidence
+  - long-horizon anchor consistency
+  claim_ceiling_without_audit: HOLD
+fixture_refs:
+- FX-86

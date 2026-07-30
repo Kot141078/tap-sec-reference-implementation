@@ -1,0 +1,49 @@
+{
+  "version": "0.4",
+  "status": "PASS",
+  "normative_readiness": "NOT_PASSED",
+  "project_status": "PRE_NORMATIVE_NOT_PRODUCTION_READY",
+  "threat_count": 80,
+  "P0": 60,
+  "P1": 20,
+  "property_count": 30,
+  "hard_invariant_count": 33,
+  "fixture_count": 88,
+  "control_count": 33,
+  "trusted_kernel_count": 9,
+  "implementation_map_count": 80,
+  "review_finding_count": 42,
+  "review_source_count": 3,
+  "tlc_status": "BLOCKED_MISSING_TOOL_BINARY",
+  "tlc_gate_passed": false,
+  "node_calibration_status": "NODE_CALIBRATED_PARTIAL",
+  "blocked_gates": [
+    "GATE-NR-A3A4-EXTERNAL-AUDIT",
+    "GATE-NR-ANCHOR",
+    "GATE-NR-CALIBRATION-DIRECT-ENERGY",
+    "GATE-NR-HUMAN-REVIEW",
+    "GATE-NR-TLC"
+  ],
+  "synthetic_and_node_checks": {
+    "REFERENCE_CHECKS.json": "PASS",
+    "ASSURANCE/trusted_kernel_results.json": "PASS",
+    "ASSURANCE/threat_implementation_map_results.json": "PASS",
+    "CALIBRATION/node_calibration_node_results.json": "PASS",
+    "CALIBRATION/calibration_transfer_results.json": "PASS",
+    "ASSURANCE/zone0_emergency_results.json": "PASS",
+    "ASSURANCE/provider_residual_state_results.json": "PASS",
+    "ASSURANCE/reviewer_dependency_results.json": "PASS",
+    "ASSURANCE/witness_external_audit_results.json": "PASS",
+    "ASSURANCE/release_evidence_verification.json": "PASS"
+  },
+  "errors": [],
+  "warnings": [],
+  "assurance_limits": [
+    "No production safety claim.",
+    "No direct-Joule claim when sensor absent.",
+    "No provider-side physical deletion claim.",
+    "No independent human review gate passed.",
+    "No signed or externally timestamped release root.",
+    "TLC remains blocked unless gate_passed is true."
+  ]
+}

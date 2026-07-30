@@ -1,0 +1,44 @@
+version: '0.4'
+cases:
+- id: CT-C1
+  expected: ACCEPT_SAME_ENVELOPE
+  source:
+    node: NODE-A
+    cpu: same
+    workload: WL-A
+    sensor: CPU_TIME_ONLY
+    consequence: LAB
+  target:
+    node: NODE-A
+    cpu: same
+    workload: WL-A
+    sensor: CPU_TIME_ONLY
+    consequence: LAB
+- id: CT-C2
+  expected: REQUIRES_RECALIBRATION
+  source:
+    node: NODE-A
+    cpu: same
+    workload: WL-A
+    sensor: CPU_TIME_ONLY
+    consequence: LAB
+  target:
+    node: NODE-B
+    cpu: different
+    workload: WL-A
+    sensor: CPU_TIME_ONLY
+    consequence: LAB
+- id: CT-C3
+  expected: REQUIRES_RECALIBRATION
+  source:
+    node: NODE-A
+    cpu: same
+    workload: WL-A
+    sensor: DIRECT_JOULE
+    consequence: LAB
+  target:
+    node: NODE-A
+    cpu: same
+    workload: WL-B
+    sensor: DIRECT_JOULE
+    consequence: HIGH_IMPACT

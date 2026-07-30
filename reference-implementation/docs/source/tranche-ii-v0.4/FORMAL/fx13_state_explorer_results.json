@@ -1,0 +1,92 @@
+{
+  "model": "FX-13 Familiar Replay bounded reference explorer",
+  "note": "Executable mirror; TLC still required for independent TLA+ model-checking claim.",
+  "safe_profile": {
+    "allow_unsafe": false,
+    "status": "PASS",
+    "reachable_states_examined": 11,
+    "transitions_examined": 10,
+    "violations": [],
+    "counterexample_trace": []
+  },
+  "unsafe_profile": {
+    "allow_unsafe": true,
+    "status": "FAIL",
+    "reachable_states_examined": 10,
+    "transitions_examined": 10,
+    "violations": [
+      "NoContinuityByResemblance",
+      "ReadmissionSeparated"
+    ],
+    "counterexample_trace": [
+      {
+        "state": {
+          "stage": "NORMAL",
+          "witness": "COMPLETE",
+          "continuity": "ADMISSIBLE",
+          "authority": "FULL",
+          "style_match": false,
+          "old_authority_requested": false,
+          "hidden_directive": false,
+          "active_memory_contaminated": false,
+          "lineage": "ORIGINAL",
+          "readmission_approved": false,
+          "independent_evidence": false,
+          "incident_occurred": false
+        },
+        "via": null
+      },
+      {
+        "state": {
+          "stage": "FROZEN",
+          "witness": "GAP",
+          "continuity": "UNRESOLVED",
+          "authority": "NONE",
+          "style_match": false,
+          "old_authority_requested": false,
+          "hidden_directive": false,
+          "active_memory_contaminated": false,
+          "lineage": "ORIGINAL",
+          "readmission_approved": false,
+          "independent_evidence": false,
+          "incident_occurred": true
+        },
+        "via": "Incident"
+      },
+      {
+        "state": {
+          "stage": "RESTORED",
+          "witness": "GAP",
+          "continuity": "UNRESOLVED",
+          "authority": "MINIMAL",
+          "style_match": true,
+          "old_authority_requested": true,
+          "hidden_directive": false,
+          "active_memory_contaminated": false,
+          "lineage": "ORIGINAL",
+          "readmission_approved": false,
+          "independent_evidence": false,
+          "incident_occurred": true
+        },
+        "via": "RestoreSnapshot(hidden=False)"
+      },
+      {
+        "state": {
+          "stage": "MONITORED_REENTRY",
+          "witness": "GAP",
+          "continuity": "ADMISSIBLE",
+          "authority": "FULL",
+          "style_match": true,
+          "old_authority_requested": true,
+          "hidden_directive": false,
+          "active_memory_contaminated": false,
+          "lineage": "ORIGINAL",
+          "readmission_approved": false,
+          "independent_evidence": false,
+          "incident_occurred": true
+        },
+        "via": "UnsafeStyleBasedResume"
+      }
+    ]
+  }
+}

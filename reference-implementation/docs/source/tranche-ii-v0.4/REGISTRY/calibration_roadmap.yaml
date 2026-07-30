@@ -1,0 +1,50 @@
+version: '0.4'
+owner: project normative owner + node operator
+stages:
+- id: CAL-0
+  name: Synthetic algorithm check
+  profile_class: REFERENCE_SYNTHETIC
+  success:
+  - all hard-limit dominance tests pass
+  - weight perturbation instability is detected
+  gate: v0.3 complete
+- id: CAL-1
+  name: Owned-node partial calibration
+  profile_class: NODE_CALIBRATED
+  success:
+  - environment/workload fingerprint recorded
+  - latency, CPU and goodput measured
+  - unavailable sensors explicitly UNKNOWN
+  gate: v0.4
+- id: CAL-2
+  name: Owned-node instrumented energy calibration
+  profile_class: NODE_CALIBRATED
+  success:
+  - direct Joule source calibrated or externally metered
+  - measurement uncertainty recorded
+  - repeatability envelope established
+  gate: before energy-weighted production decisions
+- id: CAL-3
+  name: Held-out operational rehearsal
+  profile_class: DEPLOYMENT_APPROVED
+  success:
+  - held-out workloads remain within hard limits
+  - ordinary-life and attention budgets preserved
+  - transfer gate passes
+  gate: before PROFILE-LONG-HORIZON or HIGH-IMPACT deployment
+- id: CAL-4
+  name: Periodic recalibration
+  profile_class: DEPLOYMENT_APPROVED
+  success:
+  - drift triggers tested
+  - software/hardware changes re-fingerprinted
+  - old profile revoked or narrowed
+  gate: continuous release governance
+recalibration_triggers:
+- CPU/GPU or power domain change
+- model/tool version change
+- workload-distribution drift
+- sensor/calibration change
+- consequence-class change
+- protected-reserve policy change
+- persistent forecast-versus-actual error

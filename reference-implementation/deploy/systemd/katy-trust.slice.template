@@ -1,0 +1,13 @@
+[Unit]
+Description=Katy M4 reserved trust-services slice
+Before=slices.target
+
+[Slice]
+CPUAccounting=yes
+MemoryAccounting=yes
+TasksAccounting=yes
+CPUWeight=900
+MemoryLow=__TRUST_MEMORY_LOW__
+MemoryHigh=__TRUST_MEMORY_HIGH__
+MemoryMax=__TRUST_MEMORY_MAX__
+TasksMax=__TRUST_TASKS_MAX__

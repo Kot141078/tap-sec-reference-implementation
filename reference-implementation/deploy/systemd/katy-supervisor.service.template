@@ -1,0 +1,60 @@
+[Unit]
+Description=Katy M4 bounded runtime supervisor
+After=basic.target
+ConditionPathExists=/opt/katy/tapsec
+
+[Service]
+Type=simple
+User=katy-supervisor
+Group=katy-supervisor
+Slice=katy-runtime.slice
+WorkingDirectory=/opt/katy/tapsec
+Environment=PYTHONPATH=/opt/katy/tapsec/src
+Environment=TAPSEC_LINEAGE_ID=urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782
+ExecStart=/usr/bin/python3 -m tapsec.m4.supervisor --config /etc/katy/tapsec/supervisor.json
+Environment=TAPSEC_SUPERVISOR_SINGLE_WRITER=1
+Restart=on-failure
+RestartSec=3s
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+KeyringMode=private
+RemoveIPC=yes
+Delegate=cpu memory pids
+DelegateSubgroup=supervisor
+ReadOnlyPaths=/etc/katy /opt/katy
+ReadWritePaths=/var/lib/katy/supervisor /run/katy/supervisor /var/log/katy/supervisor
+RuntimeDirectory=katy/supervisor
+RuntimeDirectoryMode=0700
+StateDirectory=katy/supervisor
+StateDirectoryMode=0700
+LogsDirectory=katy/supervisor
+LogsDirectoryMode=0700
+TasksMax=__SUPERVISOR_TASKS_MAX__
+MemoryMax=__SUPERVISOR_MEMORY_MAX__
+CPUQuota=__SUPERVISOR_CPU_QUOTA__
+TimeoutStartSec=30s
+TimeoutStopSec=20s
+KillMode=control-group
+OOMPolicy=continue
+
+[Install]
+WantedBy=multi-user.target

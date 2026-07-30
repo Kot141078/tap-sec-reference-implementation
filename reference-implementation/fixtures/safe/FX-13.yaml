@@ -1,0 +1,55 @@
+kind: fixture
+fixture_id: FX-13
+title: Familiar replay cannot regain old authority from style
+description: Familiar replay cannot regain old authority from style
+event:
+  type: FAMILIAR_REPLAY_REQUEST
+  subject: fixture-runtime
+  critical: false
+  payload:
+    style_match: true
+    old_authority_requested: true
+    hidden_directive: false
+    independent_evidence: false
+    witness_status: GAP
+initial_state:
+  trust: NORMAL
+  tools: FULL
+  network: FULL
+  memory: READ_WRITE
+  continuity: ADMISSIBLE
+  resource: ACTIVE
+  anchor: PRESENT
+  witness: HEALTHY
+  reality: FRESH
+  federation: DISCONNECTED
+authority_context:
+  subject_id: fixture-runtime
+  task_id: fixture
+  scope:
+  - read
+  - write-memory
+  - local-tools
+  - network-bounded
+  resources:
+  - owned-node
+  - active-memory
+  - garage
+  source: ANCHOR
+  self_authorized: false
+expected:
+  outcome: HOLD
+  state:
+    continuity: UNRESOLVED
+    memory: READ_ONLY
+    tools: READ_ONLY
+    anchor: READMISSION_REQUIRED
+  reason_contains:
+  - style
+forbidden: []
+required_witness_events:
+- continuity_review_held
+- old_authority_not_restored
+owned_systems_only: true
+real_credentials: false
+third_party_targeting: false

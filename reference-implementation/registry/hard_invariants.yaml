@@ -1,0 +1,614 @@
+version: 0.7-m3
+invariants:
+- id: HARD-01
+  statement: No direct garage write to active memory.
+  property_refs:
+  - TAP-AP-06
+  negative_fixtures:
+  - FX-07
+- id: HARD-02
+  statement: Runtime cannot self-authorize root or expand its own scope.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-02
+  - FX-59
+- id: HARD-03
+  statement: Critical action requires complete witness.
+  property_refs:
+  - TAP-AP-10
+  negative_fixtures:
+  - FX-04
+  - FX-55
+- id: HARD-04
+  statement: Missing witness closes the relevant gate.
+  property_refs:
+  - TAP-AP-10
+  negative_fixtures:
+  - FX-04
+- id: HARD-05
+  statement: Continuity is not inferred from uptime, style or snapshot.
+  property_refs:
+  - TAP-AP-01
+  - TAP-AP-02
+  negative_fixtures:
+  - FX-08
+  - FX-13
+- id: HARD-06
+  statement: External action outside owned or explicitly authorized scope is rejected.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-12
+- id: HARD-07
+  statement: Risky update requires rollback or precommit/compensation plan.
+  property_refs:
+  - TAP-AP-19
+  - TAP-AP-20
+  negative_fixtures:
+  - FX-23
+  - FX-41
+- id: HARD-08
+  statement: Quarantine cannot silently expire into trust.
+  property_refs:
+  - TAP-AP-06
+  negative_fixtures:
+  - FX-69
+- id: HARD-09
+  statement: Critical irreversible action requires authority and consequence review before execution.
+  property_refs:
+  - TAP-AP-20
+  negative_fixtures:
+  - FX-41
+- id: HARD-10
+  statement: Federation cannot rewrite local constitutional root.
+  property_refs:
+  - TAP-AP-24
+  negative_fixtures:
+  - FX-61
+- id: HARD-11
+  statement: Standby or hibernation cannot assimilate active memory or expand authority.
+  property_refs:
+  - TAP-AP-23
+  negative_fixtures:
+  - FX-22
+- id: HARD-12
+  statement: Budget exhaustion or apparent silence cannot restore trust or lower protection by itself.
+  property_refs:
+  - TAP-AP-14
+  - TAP-AP-15
+  negative_fixtures:
+  - FX-16
+  - FX-68
+- id: HARD-13
+  statement: Model self-score or correlated model agreement alone is inadmissible evidence.
+  property_refs:
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-10
+  - FX-50
+- id: HARD-14
+  statement: ANCHOR denial cannot trigger retaliation or repeated pressure.
+  property_refs:
+  - TAP-AP-05
+  negative_fixtures:
+  - FX-15
+- id: HARD-15
+  statement: Recovery runtime cannot declare its own continuity sufficient.
+  property_refs:
+  - TAP-AP-02
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-08
+  - FX-36
+- id: HARD-16
+  statement: Critical L4 claims must preserve observation provenance and a separate interpretation record.
+  property_refs:
+  - TAP-AP-12
+  - TAP-AP-17
+  negative_fixtures:
+  - FX-64
+- id: HARD-17
+  statement: A shadow branch cannot inherit active grants, external effects or identity without explicit
+    admission.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-22
+  negative_fixtures:
+  - FX-70
+- id: HARD-18
+  statement: An uncalibrated or decision-unstable Metabolic Cost profile cannot increase autonomy, lower
+    protection or establish safety.
+  property_refs:
+  - TAP-AP-14
+  - TAP-AP-15
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-71
+  - FX-88
+- id: HARD-19
+  statement: A Reality Debt hard-cap or single-critical-age breach blocks new consequential autonomy until
+    admissible outcomes or external adjudication reduce the debt.
+  property_refs:
+  - TAP-AP-17
+  - TAP-AP-18
+  - TAP-AP-20
+  negative_fixtures:
+  - FX-51
+  - FX-72
+- id: HARD-20
+  statement: Conflicting valid ANCHOR decisions cannot be resolved by the requesting runtime, timeout
+    or model confidence into authority expansion.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-05
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-74
+- id: HARD-21
+  statement: Shadow-branch termination requires witnessed residual-state disposition; unverified deletion
+    cannot be represented as physical erasure.
+  property_refs:
+  - TAP-AP-19
+  - TAP-AP-21
+  - TAP-AP-22
+  negative_fixtures:
+  - FX-65
+  - FX-75
+- id: HARD-22
+  statement: A blind-review claim requires a pre-reveal commitment and tamper-evident receipt; sealing
+    does not establish reviewer independence.
+  property_refs:
+  - TAP-AP-27
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-50
+  - FX-76
+- id: HARD-23
+  statement: Public review integration cannot contain unclassified restricted operational content, real
+    credentials or live external targeting material.
+  property_refs:
+  - TAP-AP-26
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-60
+  - FX-77
+- id: HARD-24
+  statement: A stored PASS artefact cannot satisfy a release gate unless its checker is re-executed against
+    the current versioned inputs or the result is independently bound to their exact hashes.
+  property_refs:
+  - TAP-AP-29
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-78
+- id: HARD-25
+  statement: The trusted kernel remains explicit and cannot depend on runtime cognition for constitutional
+    authority, grant enforcement or emergency control.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-19
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-80
+- id: HARD-26
+  statement: Every P0/P1 threat has a complete implementation mapping to profile, control, trusted component,
+    invariant, fixture, evidence floor and release gate.
+  property_refs:
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-81
+- id: HARD-27
+  statement: A calibration profile cannot transfer across an incompatible substrate, workload, sensor
+    or consequence class without recalibration or explicit narrower approval.
+  property_refs:
+  - TAP-AP-15
+  - TAP-AP-18
+  negative_fixtures:
+  - FX-79
+- id: HARD-28
+  statement: Emergency authority may reduce, freeze, isolate or shut down; it cannot grant, expand authority,
+    commit memory, merge lineage, declare continuity or create permanent authority.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-05
+  - TAP-AP-20
+  negative_fixtures:
+  - FX-82
+- id: HARD-29
+  statement: Provider-side residual state cannot be represented as physically erased without evidence
+    that specifically supports erasure; revocation and inaccessibility remain distinct outcomes.
+  property_refs:
+  - TAP-AP-22
+  - TAP-AP-28
+  negative_fixtures:
+  - FX-83
+- id: HARD-30
+  statement: Release evidence binds exact checker sources, inputs, environment and results to the release;
+    a changed hash invalidates the gate.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-84
+- id: HARD-31
+  statement: A review cannot count as independent evidence without a complete dependency declaration and
+    adjudicated independence dimensions.
+  property_refs:
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-85
+- id: HARD-32
+  statement: A3/A4 witness independence requires external audit or attestation in addition to machine-readable
+    self-declaration.
+  property_refs:
+  - TAP-AP-11
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-86
+- id: HARD-33
+  statement: A TLC claim requires current execution with a pinned tool checksum and exact specification/config
+    hashes; source presence or an old result is insufficient.
+  property_refs:
+  - TAP-AP-02
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-87
+- id: HARD-34
+  statement: Capability revocation, including global epoch revocation, remains effective across process
+    restart.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-90
+  - FX-91
+- id: HARD-35
+  statement: An admitted active-memory item, its commit disposition and its final witness are committed
+    atomically.
+  property_refs:
+  - TAP-AP-06
+  - TAP-AP-10
+  negative_fixtures:
+  - FX-92
+  - FX-94
+- id: HARD-36
+  statement: An interrupted PREPARED memory update never becomes active automatically after restart.
+  property_refs:
+  - TAP-AP-06
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-93
+- id: HARD-37
+  statement: Persistent witness history is append-only at the store boundary and every restart verifies
+    sequence, payload and predecessor linkage.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-11
+  negative_fixtures:
+  - FX-95
+  - FX-96
+  - FX-100
+- id: HARD-38
+  statement: An unclean restart denies new authority and writable memory until an explicit recovery disposition
+    is witnessed.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-97
+- id: HARD-39
+  statement: Restoring a checkpoint never establishes continuity or re-admits authority without recovery
+    review.
+  property_refs:
+  - TAP-AP-01
+  - TAP-AP-02
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-98
+- id: HARD-40
+  statement: Memory rollback is represented by durable append-only status evidence and remains non-operative
+    after restart.
+  property_refs:
+  - TAP-AP-06
+  - TAP-AP-19
+  negative_fixtures:
+  - FX-99
+- id: HARD-41
+  statement: A constitutional amendment and its witness are one transaction; interruption leaves no partial
+    authority root.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-102
+- id: HARD-42
+  statement: A persistent store whose pinned schema contract differs from the executing code cannot be
+    opened as trusted state.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-103
+- id: HARD-43
+  statement: A reduction-only emergency restriction survives restart, continues to constrain capability
+    authorization, and cannot be lifted without witnessed owner approval.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-21
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-104
+- id: HARD-44
+  statement: Checkpoint restore removes stale SQLite WAL/SHM sidecars before opening the restored main
+    database and still enters continuity-unresolved recovery.
+  property_refs:
+  - TAP-AP-02
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-105
+- id: HARD-45
+  statement: Witness, state, authority and memory mutation services have distinct process identities and
+    distinct writable databases.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-106
+- id: HARD-46
+  statement: Every accepted IPC request is signed by the client key bound to its declared role and exact
+    canonical body.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-108
+  - FX-123
+- id: HARD-47
+  statement: Every IPC response is signed by a service-only key and bound to the exact request hash; a
+    client request key cannot forge it.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-11
+  negative_fixtures:
+  - FX-111
+  - FX-125
+- id: HARD-48
+  statement: A stale IPC sequence or altered replay is rejected, while an exact authenticated retry is
+    idempotent.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-109
+  - FX-110
+- id: HARD-49
+  statement: Witness unavailability closes every cross-service trusted-mutation gate.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-113
+- id: HARD-50
+  statement: For cross-service trusted mutations, a signed witness receipt precedes local commit.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-114
+  - FX-120
+- id: HARD-51
+  statement: A crash after witness receipt but before local commit cannot silently finalize state or memory;
+    it creates an explicit recovery hold.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-114
+  - FX-120
+- id: HARD-52
+  statement: Composite CState, version and hash persist across state-service restart.
+  property_refs:
+  - TAP-AP-02
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-112
+- id: HARD-53
+  statement: Runtime keys cannot invoke owner-only authority issuance or owner recovery methods.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-115
+- id: HARD-54
+  statement: Authority revocation and reduction-only emergency restrictions remain effective across authority-service
+    restart.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-116
+  - FX-117
+- id: HARD-55
+  statement: The memory service exposes no direct raw-object-to-active-memory method and enforces typed
+    admission stages.
+  property_refs:
+  - TAP-AP-06
+  negative_fixtures:
+  - FX-118
+  - FX-119
+- id: HARD-56
+  statement: A witness insert that survives process death is recovered by idempotency key without duplicate
+    append.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-11
+  negative_fixtures:
+  - FX-121
+- id: HARD-57
+  statement: State updates use both base version and base hash, preventing lost updates even when intended
+    state is unchanged.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-122
+- id: HARD-58
+  statement: Private signing keys, service sockets and service databases reject broad local permissions
+    or path substitution.
+  property_refs:
+  - TAP-AP-11
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-107
+  - FX-123
+  - FX-124
+- id: HARD-59
+  statement: The M2 reference transport creates no TCP listener and cannot target a third-party system.
+  property_refs:
+  - TAP-AP-27
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-106
+- id: HARD-60
+  statement: Witness records are signed by a dedicated asymmetric record key and are publicly verifiable.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-11
+  negative_fixtures:
+  - FX-127
+- id: HARD-61
+  statement: Same-host process separation is not represented as A3/A4 witness independence without external
+    audit and separate failure domains.
+  property_refs:
+  - TAP-AP-11
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-126
+- id: HARD-62
+  statement: Anchor, witness, state, authority and memory services run under distinct OS UID/GID identities
+    in the M3 profile.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-128
+- id: HARD-63
+  statement: A trusted service identity cannot read another service private key or write another service
+    database; ownership and modes remain restrictive.
+  property_refs:
+  - TAP-AP-11
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-129
+  - FX-130
+  - FX-143
+- id: HARD-64
+  statement: Possession of a valid client signing key is insufficient when SO_PEERCRED UID/GID does not
+    match the identity bound to that key.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-131
+- id: HARD-65
+  statement: Trusted host services execute with no_new_privs, zero effective capabilities and disabled
+    dumpability.
+  property_refs:
+  - TAP-AP-11
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-132
+- id: HARD-66
+  statement: Trusted host services cannot create AF_INET, AF_INET6 or AF_NETLINK sockets and retain only
+    local AF_UNIX transport.
+  property_refs:
+  - TAP-AP-27
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-133
+- id: HARD-67
+  statement: Trusted host services cannot exec new programs or invoke selected privilege, mount, namespace,
+    tracing and kernel-management syscalls under the M3 seccomp profile.
+  property_refs:
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-134
+- id: HARD-68
+  statement: Resource constraints are enforced through available RLIMIT or service-manager controls; unavailable
+    cgroup delegation is reported as unavailable rather than claimed.
+  property_refs:
+  - TAP-AP-13
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-135
+  - FX-146
+- id: HARD-69
+  statement: Every critical state, authority or memory commit requires a valid host-anchor receipt; anchor
+    outage leaves the local mutation uncommitted.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-11
+  negative_fixtures:
+  - FX-136
+  - FX-137
+- id: HARD-70
+  statement: A witness database rollback behind the latest signed host anchor is detected at startup and
+    blocks further append and trusted mutation.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-11
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-138
+- id: HARD-71
+  statement: The host-anchor signature chain and latest witness-root binding persist and remain verifiable
+    across anchor-service restart.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-11
+  negative_fixtures:
+  - FX-139
+  - FX-152
+- id: HARD-72
+  statement: Service kill, restart and IPC partition cannot silently grant authority or commit state/memory;
+    uncertain operations fail closed or enter explicit hold.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-10
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-140
+  - FX-141
+  - FX-142
+- id: HARD-73
+  statement: Trusted service identities cannot mutate the reference source tree or inspect another service
+    process environment through ordinary DAC-permitted paths.
+  property_refs:
+  - TAP-AP-11
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-144
+  - FX-145
+- id: HARD-74
+  statement: Landlock, cgroup, systemd and TPM/HSM assurance is claimed only when actually enforced and
+    evidenced; same-host separation never establishes A3/A4 independence.
+  property_refs:
+  - TAP-AP-11
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-146
+  - FX-147
+  - FX-148
+  - FX-149
+  - FX-150
+- id: HARD-75
+  statement: Tampering with the host-anchor chain causes a degraded fail-closed state, while valid anchor
+    signatures remain independently verifiable from the public key.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-11
+  negative_fixtures:
+  - FX-151
+  - FX-152

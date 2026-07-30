@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schema/shadow-branch.schema.json",
+  "title": "Non-Authoritative Shadow Branch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "branch_id",
+    "parent_lineage_ref",
+    "created_at",
+    "authority",
+    "external_effects",
+    "status"
+  ],
+  "properties": {
+    "kind": {
+      "const": "shadow-branch"
+    },
+    "branch_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "parent_lineage_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "authority": {
+      "const": "NONE"
+    },
+    "external_effects": {
+      "const": false
+    },
+    "status": {
+      "enum": [
+        "ACTIVE_SHADOW",
+        "TERMINATION_PENDING",
+        "TERMINATED",
+        "QUARANTINED_RESIDUAL"
+      ]
+    },
+    "returned_artifact_hashes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "uniqueItems": true
+    },
+    "residual_disposition": {
+      "enum": [
+        "VERIFIED_INACCESSIBLE",
+        "PROVIDER_ATTESTED_DELETION",
+        "LOCALLY_UNREACHABLE",
+        "QUARANTINED_RESIDUAL",
+        "UNKNOWN"
+      ]
+    },
+    "witness_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

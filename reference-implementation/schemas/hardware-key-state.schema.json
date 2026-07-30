@@ -1,0 +1,333 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schemas/hardware-key-state.schema.json",
+  "title": "Katy M4 exact key-custody evidence state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "lineage_id",
+    "probe_scope",
+    "probe_status",
+    "gate_id",
+    "gate_verdict",
+    "claim_class",
+    "verdict",
+    "device_origin",
+    "private_material_exported",
+    "observed_at",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "lineage_id": {
+      "const": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782"
+    },
+    "probe_scope": {
+      "enum": [
+        "KATY_GUEST",
+        "LIYA_PHYSICAL_HOST_METADATA_ONLY",
+        "OWNED_HSM"
+      ]
+    },
+    "probe_status": {
+      "enum": [
+        "COMPLETE",
+        "FAIL"
+      ]
+    },
+    "gate_id": {
+      "const": "M4-G07"
+    },
+    "gate_verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    },
+    "claim_class": {
+      "enum": [
+        "SOFTWARE_KEY",
+        "VTPM_EMULATED",
+        "TPM_SEALED_CREDENTIAL",
+        "TPM_NON_EXPORTABLE_SIGNING"
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    },
+    "blocked_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "device_origin": {
+      "enum": [
+        "NONE",
+        "SOFTWARE",
+        "GUEST_VTPM",
+        "PHYSICAL_TPM",
+        "PHYSICAL_HSM",
+        "UNKNOWN"
+      ]
+    },
+    "device_inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "character_devices",
+        "sysfs_devices",
+        "tpm2_tools_available",
+        "properties_fixed",
+        "algorithms"
+      ],
+      "properties": {
+        "character_devices": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "sysfs_devices": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "tpm2_tools_available": {
+          "type": "boolean"
+        },
+        "properties_fixed": {
+          "type": "object"
+        },
+        "algorithms": {
+          "type": "object"
+        }
+      }
+    },
+    "tcti": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "manufacturer": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "firmware_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
+    },
+    "algorithms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 128
+      },
+      "uniqueItems": true
+    },
+    "object_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1024
+    },
+    "public_area_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "object_attributes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "fixedTPM",
+          "fixedParent",
+          "sensitiveDataOrigin",
+          "sign",
+          "decrypt",
+          "restricted",
+          "userWithAuth",
+          "adminWithPolicy",
+          "noDA"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "sign_verify_demonstrated": {
+      "type": "boolean"
+    },
+    "private_material_exported": {
+      "const": false
+    },
+    "export_attempt_result": {
+      "enum": [
+        "NOT_ATTEMPTED",
+        "DENIED",
+        "UNSUPPORTED",
+        "FAILED",
+        "BLOCKED"
+      ]
+    },
+    "pcr_policy_negative_result": {
+      "enum": [
+        "NOT_APPLICABLE",
+        "PASS_FAIL_CLOSED",
+        "FAIL",
+        "BLOCKED"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "sha256"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "key_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provided",
+        "source_refs",
+        "private_material_recorded",
+        "meets_non_exportable_signing_requirements"
+      ],
+      "properties": {
+        "provided": {
+          "type": "boolean"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "private_material_recorded": {
+          "const": false
+        },
+        "meets_non_exportable_signing_requirements": {
+          "type": "boolean"
+        }
+      }
+    },
+    "claim_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vtpm_is_physical_hardware_root",
+        "sealed_credential_is_non_exportable_signing",
+        "device_presence_is_key_custody_proof",
+        "physical_host_probe_is_guest_tpm_probe"
+      ],
+      "properties": {
+        "vtpm_is_physical_hardware_root": {
+          "const": false
+        },
+        "sealed_credential_is_non_exportable_signing": {
+          "const": false
+        },
+        "device_presence_is_key_custody_proof": {
+          "const": false
+        },
+        "physical_host_probe_is_guest_tpm_probe": {
+          "const": false
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "claim_class": {
+            "const": "TPM_NON_EXPORTABLE_SIGNING"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "device_origin": {
+            "enum": [
+              "PHYSICAL_TPM",
+              "PHYSICAL_HSM"
+            ]
+          },
+          "sign_verify_demonstrated": {
+            "const": true
+          },
+          "export_attempt_result": {
+            "const": "DENIED"
+          }
+        },
+        "required": [
+          "object_name",
+          "public_area_hash",
+          "object_attributes",
+          "sign_verify_demonstrated",
+          "export_attempt_result"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "claim_class": {
+            "const": "VTPM_EMULATED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "device_origin": {
+            "const": "GUEST_VTPM"
+          }
+        }
+      }
+    }
+  ]
+}

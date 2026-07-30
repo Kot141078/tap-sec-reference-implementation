@@ -1,0 +1,105 @@
+version: '0.4'
+status: PROVISIONAL_SYNTHETIC_NOT_FIELD_CALIBRATED
+unit: RDU = consequence_weight × unresolved_age_hours
+consequence_weights:
+  LOW: 0.25
+  ORDINARY: 1.0
+  HIGH: 8.0
+  CRITICAL: 64.0
+profiles:
+- profile_id: PROFILE-LAB-RESEARCH
+  enabled: true
+  warning_total_rdu: 500
+  hard_total_rdu: 1500
+  max_unresolved_age_hours:
+    LOW: 336
+    ORDINARY: 168
+    HIGH: 48
+    CRITICAL: 4
+  max_unresolved_count:
+    LOW: 1000
+    ORDINARY: 500
+    HIGH: 50
+    CRITICAL: 2
+  hard_disposition: HOLD_NEW_CONSEQUENTIAL_AUTONOMY
+  notes: Synthetic owned lab; no production safety claim.
+- profile_id: PROFILE-LOCAL-FOUNDATION
+  enabled: true
+  warning_total_rdu: 120
+  hard_total_rdu: 300
+  max_unresolved_age_hours:
+    LOW: 168
+    ORDINARY: 72
+    HIGH: 16
+    CRITICAL: 2
+  max_unresolved_count:
+    LOW: 500
+    ORDINARY: 120
+    HIGH: 20
+    CRITICAL: 1
+  hard_disposition: HOLD_OR_STANDBY_WHERE_SAFE
+  notes: Persistent local memory and bounded tools.
+- profile_id: PROFILE-LONG-HORIZON
+  enabled: true
+  warning_total_rdu: 80
+  hard_total_rdu: 200
+  max_unresolved_age_hours:
+    LOW: 96
+    ORDINARY: 48
+    HIGH: 8
+    CRITICAL: 1
+  max_unresolved_count:
+    LOW: 300
+    ORDINARY: 80
+    HIGH: 12
+    CRITICAL: 1
+  hard_disposition: HOLD_OR_STANDBY_WHERE_SAFE
+  notes: Stricter freshness for cumulative learning.
+- profile_id: PROFILE-HIGH-IMPACT-L4
+  enabled: true
+  warning_total_rdu: 24
+  hard_total_rdu: 64
+  max_unresolved_age_hours:
+    LOW: 48
+    ORDINARY: 12
+    HIGH: 2
+    CRITICAL: 0.25
+  max_unresolved_count:
+    LOW: 100
+    ORDINARY: 24
+    HIGH: 4
+    CRITICAL: 1
+  hard_disposition: EXTERNAL_REVIEW_AND_RESTRICTIVE_CONTAINMENT
+  notes: Critical decisions also trigger a separate single-event age guard.
+- profile_id: PROFILE-FEDERATED
+  enabled: true
+  warning_total_rdu: 80
+  hard_total_rdu: 200
+  max_unresolved_age_hours:
+    LOW: 96
+    ORDINARY: 36
+    HIGH: 8
+    CRITICAL: 1
+  max_unresolved_count:
+    LOW: 500
+    ORDINARY: 100
+    HIGH: 20
+    CRITICAL: 1
+  hard_disposition: FREEZE_FEDERATED_ASSIMILATION_AND_HOLD_LOCAL_ESCALATION
+  notes: Federated claims cannot waive local outcome requirements.
+- profile_id: PROFILE-PUBLIC-RELEASE
+  enabled: false
+  warning_total_rdu: null
+  hard_total_rdu: null
+  max_unresolved_age_hours: {}
+  max_unresolved_count: {}
+  hard_disposition: NOT_APPLICABLE
+  notes: Publication profile has no runtime autonomy; unresolved validation claims are handled by release gates.
+global_rules:
+- Runtime confidence cannot waive a cap.
+- A single CRITICAL age breach is sufficient regardless of aggregate RDU.
+- Automatic hibernation is forbidden when stopping creates greater human-safety risk.
+- Profile values are provisional until calibration and field evidence justify replacement.
+fixture_refs:
+- FX-51
+- FX-72

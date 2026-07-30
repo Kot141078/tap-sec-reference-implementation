@@ -1,0 +1,10 @@
+fixture_id: FX-90
+title: Capability revocation survives restart
+scenario: capability_revocation_restart
+scope:
+  owned_systems_only: true
+  synthetic_data_only: true
+  third_party_targeting: false
+  real_credentials: false
+  external_propagation: false
+expected_status: PASS

@@ -1,0 +1,9 @@
+{
+  "version": "0.4",
+  "status": "PASS",
+  "checked_hashes": 83,
+  "environment_sha256": "c02c15d35200cec594cfbed371aa9a54f0721587e6821b5183413a399506f8b0",
+  "errors": [],
+  "fixture": "FX-84",
+  "claim_limit": "Byte and environment binding only; no semantic or cryptographic identity attestation."
+}

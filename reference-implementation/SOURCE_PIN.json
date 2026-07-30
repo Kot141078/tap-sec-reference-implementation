@@ -1,0 +1,19 @@
+{
+  "accepted_evidence_classes": [
+    "E2_SYNTHETIC_EXECUTION",
+    "E3_KATY_GUEST_EXECUTION"
+  ],
+  "authoritative_predecessor_run": "katy_m4_20260725_162031",
+  "external_blocked_gates": [
+    "M4-G05",
+    "M4-G06",
+    "M4-G07",
+    "M4-G13"
+  ],
+  "lineage_id": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782",
+  "public_evidence_summary_sha256": "133a7b8bf29c827f008ce6f82e6dcd14e5e38b98df2451a14cc2ffe27411c4c6",
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "run_id": "katy_m4_g14_publication_readiness_selftest_closure_20260729_173516",
+  "schema_version": 1,
+  "source_revision": "v0.3.2.14"
+}

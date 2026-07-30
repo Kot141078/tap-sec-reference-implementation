@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schema/authority-readmission.schema.json",
+  "title": "Authority Readmission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "readmission_id",
+    "continuity_assessment_ref",
+    "requested_capabilities",
+    "stage",
+    "approvals",
+    "expires_at"
+  ],
+  "properties": {
+    "kind": {
+      "const": "authority-readmission"
+    },
+    "readmission_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "continuity_assessment_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "requested_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "stage": {
+      "enum": [
+        "WITNESS_ONLY",
+        "READ_ONLY",
+        "LOCAL_TOOLS",
+        "BOUNDED_NETWORK",
+        "LIMITED_WRITE",
+        "ORDINARY_OPERATION"
+      ]
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "inherited_automatically": {
+      "const": false
+    },
+    "witness_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

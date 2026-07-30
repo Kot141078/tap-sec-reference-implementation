@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "release_id", "run_id", "lineage_id", "M4_LOCAL_HOST_BOUNDARY_PASS", "overall", "M4_FULL_PASS"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "release_id": {"const": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2"},
+    "run_id": {"type": "string", "minLength": 1},
+    "lineage_id": {"const": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782"},
+    "M4_LOCAL_HOST_BOUNDARY_PASS": {"type": "boolean"},
+    "overall": {"enum": ["M4_PARTIAL_PASS_WITH_BLOCKED_GATES", "INCOMPLETE", "FAIL"]},
+    "M4_FULL_PASS": {"const": false}
+  },
+  "additionalProperties": true
+}

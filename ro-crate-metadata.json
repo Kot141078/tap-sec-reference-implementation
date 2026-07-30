@@ -1,0 +1,28 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "SoftwareSourceCode",
+      "name": "TAP-SEC Reference Implementation M4 v0.3.2",
+      "identifier": "10.5281/zenodo.21688521",
+      "version": "0.3.2",
+      "author": {
+        "@id": "https://orcid.org/0009-0009-6002-9845"
+      },
+      "codeRepository": "https://github.com/Kot141078/tap-sec-reference-implementation"
+    },
+    {
+      "@id": "https://orcid.org/0009-0009-6002-9845",
+      "@type": "Person",
+      "name": "Ivan Kotov"
+    }
+  ]
+}

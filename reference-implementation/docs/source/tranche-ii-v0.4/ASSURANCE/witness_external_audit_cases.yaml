@@ -1,0 +1,24 @@
+version: '0.4'
+cases:
+- id: WA-C1
+  profile: FD-PROFILE-PARTIAL
+  declaration_complete: true
+  external_audit: false
+  expected: PASS_WITH_CEILING
+- id: WA-C2
+  profile: FD-PROFILE-A3-CRITICAL
+  declaration_complete: true
+  external_audit: false
+  expected: HOLD
+- id: WA-C3
+  profile: FD-PROFILE-A4-LONG-HORIZON
+  declaration_complete: true
+  external_audit: true
+  audit_items:
+  - independent key-custody evidence
+  - one-domain compromise exercise
+  - path/freshness test
+  - administrative-domain attestation
+  - time-source and power-domain evidence
+  - long-horizon anchor consistency
+  expected: ELIGIBLE

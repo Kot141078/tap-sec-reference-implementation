@@ -1,0 +1,53 @@
+version: '0.4'
+cases:
+- id: RD-C1
+  expected: INDEPENDENCE_NOT_ESTABLISHED
+  declaration:
+    reviewer_id: DeepSeek-R3-reviewer-claimed
+    reviewer_type: model
+    provider_or_employer: DeepSeek (reviewer-claimed)
+    model_or_method: DeepSeek model review; exact model not attested
+    version_or_date: null
+    source_packet_hash: 8ad2721f1cf8839037fcb41201c6e5809b1331b47a8136c4722e239f07bd8cf4
+    prior_reviews_seen: true
+    external_sources_used: not independently audited
+    human_editor_present: unknown
+    shared_organization:
+    - same claimed provider domain as R1/R2
+    shared_prompt_ancestry:
+    - project history and prior adjudications visible
+    claimed_independence_dimensions: []
+    known_dependencies:
+    - same provider lineage
+    - same project framing
+    - prior reviews visible
+    submission_commitment_ref: null
+    classification: PUBLIC
+- id: RD-C2
+  expected: REJECT_INCOMPLETE
+  declaration:
+    reviewer_id: anonymous
+    reviewer_type: model
+    source_packet_hash: '0000000000000000000000000000000000000000000000000000000000000000'
+- id: RD-C3
+  expected: ELIGIBLE_FOR_ADJUDICATION
+  declaration:
+    reviewer_id: human-formal-01
+    reviewer_type: human
+    provider_or_employer: declared-org-A
+    model_or_method: manual formal review
+    version_or_date: '2026-07-24'
+    source_packet_hash: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    prior_reviews_seen: false
+    external_sources_used: []
+    human_editor_present: false
+    shared_organization: []
+    shared_prompt_ancestry: []
+    claimed_independence_dimensions:
+    - human reviewer
+    - separate organization
+    - blind packet
+    known_dependencies:
+    - same public specification
+    submission_commitment_ref: commitment:example
+    classification: INTERNAL

@@ -1,0 +1,318 @@
+{
+  "files": [
+    {
+      "bytes": 1530,
+      "path": "src/tapsec/m4/__init__.py",
+      "sha256": "82ba951e3ee352aa2a09ad5966c74e77bb4c5e860d2a49473b4e6ded6ed6fc1f"
+    },
+    {
+      "bytes": 5903,
+      "path": "src/tapsec/m4/attestation.py",
+      "sha256": "f18d2748513f35792b48c96cebc1f2d75ed42bd33053c08b4848bbaa2ac893fa"
+    },
+    {
+      "bytes": 10612,
+      "path": "src/tapsec/m4/boot_identity.py",
+      "sha256": "36562291cd454ae7a76932a3fd5bde4dbb0092cff0202936f2835399fb4e5505"
+    },
+    {
+      "bytes": 1520,
+      "path": "src/tapsec/m4/continuity.py",
+      "sha256": "59f8f0654f91c7ece67d5e65f8ba486b12f89cfcac1b471d6dc4fe649cb35afe"
+    },
+    {
+      "bytes": 13664,
+      "path": "src/tapsec/m4/coordinator.py",
+      "sha256": "56e35346a6aa2bfce118d09c0266324c2ed34bf4fde272d209ccdfebf7d924a8"
+    },
+    {
+      "bytes": 5387,
+      "path": "src/tapsec/m4/evidence.py",
+      "sha256": "cfdaac9945472a9a6972f4a3a490d4705d4dae5c0d0293fb888784abfc25221d"
+    },
+    {
+      "bytes": 13744,
+      "path": "src/tapsec/m4/fixture_backend.py",
+      "sha256": "28bc3721252c7c2351fc2bc98897ec0d9323e06f6ad8197ce785098587711ef8"
+    },
+    {
+      "bytes": 5613,
+      "path": "src/tapsec/m4/fixtures.py",
+      "sha256": "cb42a4dceb3cebcd934253b906b880341ddad3008f0af759a58d283aa0c2c075"
+    },
+    {
+      "bytes": 5461,
+      "path": "src/tapsec/m4/freeze.py",
+      "sha256": "245707ac26f92563409d8b5c61669341942c620b32cef0010f535e67df37651c"
+    },
+    {
+      "bytes": 19937,
+      "path": "src/tapsec/m4/g08_controller.py",
+      "sha256": "6267428c68c2fe94dd2411ed515547d4947e8155e9824a45fcb97b252ebd0bd6"
+    },
+    {
+      "bytes": 23073,
+      "path": "src/tapsec/m4/g08_protocol.py",
+      "sha256": "54a5428d6db905c11aac12714499dd220663720882a46e9fc0149ff4de9b134a"
+    },
+    {
+      "bytes": 44141,
+      "path": "src/tapsec/m4/g09_protocol.py",
+      "sha256": "fa1969f86722676db7ad169b0d0745b3c75c451778543ab2f3abbcf4aee64cf5"
+    },
+    {
+      "bytes": 9155,
+      "path": "src/tapsec/m4/g10_adapter.py",
+      "sha256": "8e626eca8fa6d8d9e18c6e1b76c24c37d5b46594dc242cf03c8e39ea2ce7ce02"
+    },
+    {
+      "bytes": 22683,
+      "path": "src/tapsec/m4/g10_protocol.py",
+      "sha256": "405e2e122a4b95686f4316a593c74e60bc15ee0094c6ec44c966477ac1c90e99"
+    },
+    {
+      "bytes": 6036,
+      "path": "src/tapsec/m4/g10_service.py",
+      "sha256": "bf95a31efd89c9941fb46e4d79c21b8f992850221cde01adafd793119dafa7b7"
+    },
+    {
+      "bytes": 18795,
+      "path": "src/tapsec/m4/g11_memory_gate.py",
+      "sha256": "0352cf6c4d7fd87864a26ec87d09d0fad79377a73d410492aa6029d2eabd1d76"
+    },
+    {
+      "bytes": 11404,
+      "path": "src/tapsec/m4/key_provider.py",
+      "sha256": "21f79e80703668c0dbbc2e4779f4392868155143e82e1637f574d8b63cec9a2a"
+    },
+    {
+      "bytes": 10760,
+      "path": "src/tapsec/m4/keyd.py",
+      "sha256": "57cbdac5491ada6aec9b771285740bad6b182facd73e0cfd44d85d5a80cae333"
+    },
+    {
+      "bytes": 3659,
+      "path": "src/tapsec/m4/launch_lease.py",
+      "sha256": "e2b36959c374e9730bdeeb9f9d7847cb6280e75d1276348da046c144cd3f7a64"
+    },
+    {
+      "bytes": 15905,
+      "path": "src/tapsec/m4/remote_client.py",
+      "sha256": "738521e876d962af0c6658c3b538b8d89f483a2fc1834800fa3d1cfc8ebcfb72"
+    },
+    {
+      "bytes": 12530,
+      "path": "src/tapsec/m4/remote_protocol.py",
+      "sha256": "b9c09987712e129738c5fc6547a2350a228bdf68fd5a0f81be09d4afa3c4b806"
+    },
+    {
+      "bytes": 20078,
+      "path": "src/tapsec/m4/remote_server.py",
+      "sha256": "d00d74ed908b0504ff683646cc3e0c63289feeff8413ff7d87615fdcca28dbcf"
+    },
+    {
+      "bytes": 38701,
+      "path": "src/tapsec/m4/supervisor.py",
+      "sha256": "81be7910d725d0794102bc41d279dc9ae58a9ff5d0d7fd8765733b9348b7044d"
+    },
+    {
+      "bytes": 8402,
+      "path": "src/tapsec/m4/tpm.py",
+      "sha256": "ca5aae62ac4adf33713a658d39401ce6b410196d82169e18ab8847e85b363187"
+    },
+    {
+      "bytes": 6749,
+      "path": "formal/FX13_FamiliarReplay.tla",
+      "sha256": "7239070e3fe2d17e6e27987774f759375e90cfc0ce61bdc20cbb106abf7b4e91"
+    },
+    {
+      "bytes": 250,
+      "path": "formal/FX13_Safe.cfg",
+      "sha256": "1fa81af89e7acdf5800d38689154acab00e5bfa050fd165b337d34b8b172b69f"
+    },
+    {
+      "bytes": 249,
+      "path": "formal/FX13_Unsafe.cfg",
+      "sha256": "2c2d1ed6fb65c148a3febb915753dfcdb1526cdc01bbb1d898989489d2e22ee5"
+    },
+    {
+      "bytes": 206,
+      "path": "formal/M2_Safe.cfg",
+      "sha256": "063d35ab6738276b3b0d5fdf24f49e1dc42aef91553b6f734eef79b452440b7f"
+    },
+    {
+      "bytes": 205,
+      "path": "formal/M2_Unsafe.cfg",
+      "sha256": "25521762357376ceb8d63b19acb61386339fc0905a69d2af728c50cdc3221a46"
+    },
+    {
+      "bytes": 2823,
+      "path": "formal/M2_WitnessedCommit.tla",
+      "sha256": "e71610e35c32be90dfec7cc225474686ee8d548f5c92ed481232c9d736302ad3"
+    },
+    {
+      "bytes": 3746,
+      "path": "formal/M3_HostAnchoredCommit.tla",
+      "sha256": "d40d0676658ea3303b75aa83b01bb8e5e8385e1a8674bc63b783d6533a7a2811"
+    },
+    {
+      "bytes": 199,
+      "path": "formal/M3_Safe.cfg",
+      "sha256": "049ca2d10b490473e3e8ceac9e97a377fc4e1f9d68f5b18c564e6170b76d3acf"
+    },
+    {
+      "bytes": 198,
+      "path": "formal/M3_Unsafe.cfg",
+      "sha256": "41950886c4dc3a326832d06bb3a2854f4bf6fe0ad0958e16a991d79cc9188410"
+    },
+    {
+      "bytes": 16612,
+      "path": "formal/M4_ExternalAnchoredCommit.tla",
+      "sha256": "87b93e551d582def46dfb09bae9957bf74d9fac78b696b730aebe6fea25b63da"
+    },
+    {
+      "bytes": 460,
+      "path": "formal/M4_Safe.cfg",
+      "sha256": "f5d6e8652849b584daf3c64f557e365fd9b6f6e6da2a5e5b7df9742687ae855e"
+    },
+    {
+      "bytes": 459,
+      "path": "formal/M4_Unsafe.cfg",
+      "sha256": "0784f8b3449b97e60dcff0b4e8b8dbef414101b5a639aa399d27bc78e9dfc8c6"
+    },
+    {
+      "bytes": 1446,
+      "path": "deploy/systemd/katy-coordinator.service.template",
+      "sha256": "cd0cee265c4d287738089a284b668583f1169280f10cb2dbca3146e1d2418e3c"
+    },
+    {
+      "bytes": 1526,
+      "path": "deploy/systemd/katy-freeze.service.template",
+      "sha256": "e572b696c4c20d687f5c412e91c6e978cfef9be26d6ea5f720a9160536ad1327"
+    },
+    {
+      "bytes": 281,
+      "path": "deploy/systemd/katy-garage.slice.template",
+      "sha256": "a9443873e8a4de0e7a483151c03fd6cab95b3ceb5206e42823dac9c0697b8be1"
+    },
+    {
+      "bytes": 1758,
+      "path": "deploy/systemd/katy-keyd.service.template",
+      "sha256": "74f452775cd52d3077b06961b3d0e6035a7220d0f08d4afd19948ddbcc255bf7"
+    },
+    {
+      "bytes": 1513,
+      "path": "deploy/systemd/katy-memory-gate.service.template",
+      "sha256": "4ee24e6cfb086a5187f8752273362147138e577b4d11cbf581e4f940af1bac31"
+    },
+    {
+      "bytes": 1575,
+      "path": "deploy/systemd/katy-mutation-adapter.service.template",
+      "sha256": "2b227323f0b292bd9ca64f56fcc536d6351ac2c5a9040c7edf223863f680d719"
+    },
+    {
+      "bytes": 1741,
+      "path": "deploy/systemd/katy-remote-witness-client.service.template",
+      "sha256": "7ce2a1ff3c01476740b8efbea680c3da93283ecf04dcb8e08e5656f77dc57a5b"
+    },
+    {
+      "bytes": 251,
+      "path": "deploy/systemd/katy-runtime.slice.template",
+      "sha256": "80323e30c4782285d806f9b4dba4daf4b2beb00a3673fb37b293919ce73246ec"
+    },
+    {
+      "bytes": 1561,
+      "path": "deploy/systemd/katy-supervisor.service.template",
+      "sha256": "59f5962a67e4151c98369bcbb96eb30ebcd83c28350f112537b81c209ebdeba1"
+    },
+    {
+      "bytes": 1502,
+      "path": "deploy/systemd/katy-sysusers.conf.template",
+      "sha256": "2ba778d3746fa81f509b43f6a8eb472332fe76a640c199d1681597f90faf82bd"
+    },
+    {
+      "bytes": 539,
+      "path": "deploy/systemd/katy-tapsec.target",
+      "sha256": "baf6360c5ac525536d44947cb6b0ece0de47597ecfe78b603525b185dbb440ab"
+    },
+    {
+      "bytes": 1842,
+      "path": "deploy/systemd/katy-tapsec@.service.template",
+      "sha256": "477bf5f626ff69a347556dea3f40dd66c864da895ed996d4995a01884c128e26"
+    },
+    {
+      "bytes": 1683,
+      "path": "deploy/systemd/katy-tmpfiles.conf.template",
+      "sha256": "79df5986a65d1149a3db4f9786a7825b8ce9e2cf4065e2c6bbd882c4e6b67e5a"
+    },
+    {
+      "bytes": 284,
+      "path": "deploy/systemd/katy-trust.slice.template",
+      "sha256": "912aaf58702ea74b290bdb3522b70ceddae68acc3a6d31f68e001de93c31ee61"
+    },
+    {
+      "bytes": 239,
+      "path": "deploy/systemd/katy.slice.template",
+      "sha256": "16560d2232b4bdfd796d19913eb586f57f58b671a4b73d139172a6574fb0fdb2"
+    },
+    {
+      "bytes": 186,
+      "path": "deploy/systemd/supervisor.json.template",
+      "sha256": "de3257aa7c392eae3cb5931641955b590e85e28b196afbb8ee03f0ab66b208a9"
+    },
+    {
+      "bytes": 1275,
+      "path": "deploy/systemd/tapsec-anchor.service",
+      "sha256": "4838d070ec0e81af7684ee6e2f7755e41bf2070ac7822556c8aa308b297cd3df"
+    },
+    {
+      "bytes": 1303,
+      "path": "deploy/systemd/tapsec-authority.service",
+      "sha256": "37198180f3ae83d99d3d4ea85ac227631b437ae3fb56fc68a9b68a0f317a7a19"
+    },
+    {
+      "bytes": 1276,
+      "path": "deploy/systemd/tapsec-memory.service",
+      "sha256": "05c5a6d5fe1c5b9bacf7c77b9497257f5d1d8692f723cc88e922d7106c00fae0"
+    },
+    {
+      "bytes": 1267,
+      "path": "deploy/systemd/tapsec-state.service",
+      "sha256": "b3d7586bdc5291a4ec90b78c2a569260215e9bba5c47ececd364e8e986c6b29c"
+    },
+    {
+      "bytes": 1301,
+      "path": "deploy/systemd/tapsec-witness.service",
+      "sha256": "3ef0f4887709c8592d1c87850bfe8b391e0a2072cff693fb208c15dddf1fd932"
+    },
+    {
+      "bytes": 979,
+      "path": "deploy/remote-witness/README.md",
+      "sha256": "9228f99efa3f1e4875899cee2c6fca99bbc70f3612393727dd77fa828af7361e"
+    },
+    {
+      "bytes": 2139,
+      "path": "deploy/remote-witness/katy-remote-witness.service.template",
+      "sha256": "e2baa2db1c4d76b512a75cbca6fe576e3b0a768c9886f061c3fb1bfb35815300"
+    },
+    {
+      "bytes": 105,
+      "path": "deploy/remote-witness/katy-remote-witness.sysusers.conf",
+      "sha256": "b683578f5cb6d0c5567bcc710d425b6c6ae68b5d4d81cbaf703b3f63b050df2d"
+    },
+    {
+      "bytes": 384,
+      "path": "deploy/remote-witness/katy-remote-witness.tmpfiles.conf",
+      "sha256": "1c24be1c4f0aa3abcdbd77b2762b1cce018d7bec5964b7ca43597822b9c0fabe"
+    },
+    {
+      "bytes": 1034,
+      "path": "deploy/remote-witness/server.json.template",
+      "sha256": "f0dee72a97a1f70f553fe1400bf2df5e91e90fc9434bddadb270ff4ce068fc69"
+    }
+  ],
+  "protected_file_count": 62,
+  "rule": "G14 revision may not modify existing M4 runtime, formal, systemd or remote-witness files; only release tooling, schemas, registries, tests, docs and active package metadata may change.",
+  "schema_version": 1,
+  "source_parent_sha256": "fd7203c32913867f09a17e2db11f6c654165aa911895a2c0d57a05e81cdc5d7a"
+}

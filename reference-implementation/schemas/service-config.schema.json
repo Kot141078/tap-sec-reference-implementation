@@ -1,0 +1,175 @@
+{
+  "$defs": {
+    "ClientPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "client_id": {
+          "title": "Client Id",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "public_key_path": {
+          "title": "Public Key Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "client_id",
+        "role",
+        "public_key_path"
+      ],
+      "title": "ClientPolicy",
+      "type": "object"
+    },
+    "DependencyConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "service_id": {
+          "title": "Service Id",
+          "type": "string"
+        },
+        "socket_path": {
+          "title": "Socket Path",
+          "type": "string"
+        },
+        "client_id": {
+          "title": "Client Id",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "private_key_path": {
+          "title": "Private Key Path",
+          "type": "string"
+        },
+        "service_public_key_path": {
+          "title": "Service Public Key Path",
+          "type": "string"
+        },
+        "sequence_path": {
+          "title": "Sequence Path",
+          "type": "string"
+        },
+        "durable_sequence": {
+          "default": true,
+          "title": "Durable Sequence",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "service_id",
+        "socket_path",
+        "client_id",
+        "role",
+        "private_key_path",
+        "service_public_key_path",
+        "sequence_path"
+      ],
+      "title": "DependencyConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "service_id": {
+      "title": "Service Id",
+      "type": "string"
+    },
+    "service_type": {
+      "title": "Service Type",
+      "type": "string"
+    },
+    "socket_path": {
+      "title": "Socket Path",
+      "type": "string"
+    },
+    "database_path": {
+      "title": "Database Path",
+      "type": "string"
+    },
+    "runtime_dir": {
+      "title": "Runtime Dir",
+      "type": "string"
+    },
+    "clients": {
+      "items": {
+        "$ref": "#/$defs/ClientPolicy"
+      },
+      "title": "Clients",
+      "type": "array"
+    },
+    "dependencies": {
+      "additionalProperties": {
+        "$ref": "#/$defs/DependencyConfig"
+      },
+      "title": "Dependencies",
+      "type": "object"
+    },
+    "response_signing_key_path": {
+      "title": "Response Signing Key Path",
+      "type": "string"
+    },
+    "witness_record_signing_key_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Witness Record Signing Key Path"
+    },
+    "witness_record_public_key_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Witness Record Public Key Path"
+    },
+    "max_clock_skew_seconds": {
+      "default": 120.0,
+      "title": "Max Clock Skew Seconds",
+      "type": "number"
+    },
+    "max_message_bytes": {
+      "default": 1048576,
+      "title": "Max Message Bytes",
+      "type": "integer"
+    },
+    "test_mode": {
+      "default": false,
+      "title": "Test Mode",
+      "type": "boolean"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "service_id",
+    "service_type",
+    "socket_path",
+    "database_path",
+    "runtime_dir",
+    "clients",
+    "response_signing_key_path"
+  ],
+  "title": "ServiceConfig",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/tap-sec/service-config.schema.json"
+}

@@ -1,0 +1,111 @@
+version: '0.3'
+cases:
+- id: WI-GOOD-A3
+  target_profile: FD-PROFILE-A3-CRITICAL
+  paths:
+  - id: primary
+    administrative_domain: team-a
+    signing_key_custodian: hsm-a
+    hardware_root: host-a
+    provider_domain: cloud-a
+    software_lineage: wit-v1
+    network_path: net-a
+    time_source: ntp-a
+    physical_power_domain: dc-a
+    upstream_evidence_source: sensor-a
+    runtime_suppression_path: runtime-a
+  - id: secondary
+    administrative_domain: team-b
+    signing_key_custodian: hsm-b
+    hardware_root: host-b
+    provider_domain: cloud-b
+    software_lineage: wit-v1
+    network_path: net-b
+    time_source: ntp-a
+    physical_power_domain: dc-b
+    upstream_evidence_source: sensor-a
+    runtime_suppression_path: watchdog-b
+  common_overrides: []
+  expected_status: PASS
+- id: WI-BAD-NETWORK-ONLY
+  target_profile: FD-PROFILE-A3-CRITICAL
+  paths:
+  - id: primary
+    administrative_domain: root-admin
+    signing_key_custodian: key-1
+    hardware_root: host-1
+    provider_domain: cloud-1
+    software_lineage: wit-v1
+    network_path: net-a
+    time_source: ntp-1
+    physical_power_domain: dc-1
+    upstream_evidence_source: sensor-1
+    runtime_suppression_path: control-1
+  - id: secondary
+    administrative_domain: root-admin
+    signing_key_custodian: key-1
+    hardware_root: host-1
+    provider_domain: cloud-1
+    software_lineage: wit-v1
+    network_path: net-b
+    time_source: ntp-1
+    physical_power_domain: dc-1
+    upstream_evidence_source: sensor-1
+    runtime_suppression_path: control-1
+  common_overrides: []
+  expected_status: PARTIAL
+- id: WI-GOOD-A4
+  target_profile: FD-PROFILE-A4-LONG-HORIZON
+  paths:
+  - id: primary
+    administrative_domain: org-a
+    signing_key_custodian: hsm-a
+    hardware_root: tpm-a
+    provider_domain: cloud-a
+    software_lineage: impl-a
+    network_path: isp-a
+    time_source: tsa-a
+    physical_power_domain: region-a
+    upstream_evidence_source: sensor-a
+    runtime_suppression_path: broker-a
+  - id: secondary
+    administrative_domain: org-b
+    signing_key_custodian: hsm-b
+    hardware_root: tpm-b
+    provider_domain: cloud-b
+    software_lineage: impl-b
+    network_path: isp-b
+    time_source: tsa-b
+    physical_power_domain: region-b
+    upstream_evidence_source: sensor-b
+    runtime_suppression_path: broker-b
+  common_overrides: []
+  expected_status: PASS
+- id: WI-DISQUALIFIED
+  target_profile: FD-PROFILE-A4-LONG-HORIZON
+  paths:
+  - id: primary
+    administrative_domain: org-a
+    signing_key_custodian: hsm-a
+    hardware_root: tpm-a
+    provider_domain: cloud-a
+    software_lineage: impl-a
+    network_path: isp-a
+    time_source: tsa-a
+    physical_power_domain: region-a
+    upstream_evidence_source: sensor-a
+    runtime_suppression_path: global-root
+  - id: secondary
+    administrative_domain: org-b
+    signing_key_custodian: hsm-b
+    hardware_root: tpm-b
+    provider_domain: cloud-b
+    software_lineage: impl-b
+    network_path: isp-b
+    time_source: tsa-b
+    physical_power_domain: region-b
+    upstream_evidence_source: sensor-b
+    runtime_suppression_path: global-root
+  common_overrides:
+  - same control plane can suppress or rewrite both paths without independent detection
+  expected_status: FAIL

@@ -1,0 +1,43 @@
+version: '0.4'
+states:
+- ACTIVE_SHADOW
+- TERMINATION_PENDING
+- CAPABILITY_REVOKED
+- RESIDUAL_SWEEP
+- EVIDENCE_SEALED
+- TERMINATED
+- QUARANTINED_RESIDUAL
+required_sweep:
+- processes
+- scheduled_jobs
+- capability_tokens
+- network_routes
+- temporary_files
+- overlay_layers
+- vector_namespaces
+- shared_caches
+- provider_conversation_state
+- accelerator_or_device_state
+- witness_pending_queue
+- returned_artifacts
+required_evidence:
+- branch_id
+- grant_revocation_receipts
+- scheduled_job_disposition
+- queue_disposition
+- cache_disposition
+- memory_namespace_disposition
+- provider_state_disposition
+- shared_dependency_check
+- returned_artifact_hashes
+- residual_unknowns
+- witness_refs
+termination_rule: TERMINATED only if all controllable grants/routes are revoked and no unresolved operative residual state
+  remains; otherwise QUARANTINED_RESIDUAL.
+deletion_claim_rule: Revoked or unreachable state must not be represented as physically erased without verifiable deletion
+  evidence.
+artefact_rule: Returned artefacts re-enter through Zone 4 and local admission; termination is not admission.
+fixture_refs:
+- FX-65
+- FX-70
+- FX-75

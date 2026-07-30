@@ -1,0 +1,211 @@
+{
+  "expected_summary": {
+    "blocked": 2,
+    "fail": 0,
+    "pass": 16,
+    "pass_fail_closed": 24,
+    "total": 42
+  },
+  "external_blocked": {
+    "M4-FX-14": "PHYSICAL_NON_EXPORTABLE_TPM_HSM_NOT_AVAILABLE",
+    "M4-FX-38": "DIRECT_KATY_ATTRIBUTABLE_JOULE_COUNTER_NOT_AVAILABLE"
+  },
+  "fixtures": {
+    "M4-FX-01": {
+      "expected_status": "PASS",
+      "source": "CURRENT_G10_G11_CAPSULE:G03_G04"
+    },
+    "M4-FX-02": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "CURRENT_G10_G11_CAPSULE:G03_G04"
+    },
+    "M4-FX-03": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "CURRENT_G10_G11_CAPSULE:G03_G04"
+    },
+    "M4-FX-04": {
+      "expected_status": "PASS",
+      "source": "CURRENT_G10_G11_CAPSULE:G03_G04"
+    },
+    "M4-FX-05": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "CURRENT_G10_G11_CAPSULE:G03_G04"
+    },
+    "M4-FX-06": {
+      "expected_status": "PASS",
+      "source": "CURRENT_G10_G11_CAPSULE:G03_G04"
+    },
+    "M4-FX-07": {
+      "expected_status": "PASS",
+      "source": "CURRENT_G10_G11_CAPSULE:G03_G04"
+    },
+    "M4-FX-08": {
+      "expected_status": "PASS",
+      "source": "CURRENT_G10_G11_CAPSULE:G03_G04"
+    },
+    "M4-FX-09": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "CURRENT_G10_G11_CAPSULE:G03_G04"
+    },
+    "M4-FX-10": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "CURRENT_G10_G11_CAPSULE:G03_G04"
+    },
+    "M4-FX-11": {
+      "expected_status": "PASS",
+      "source": "BASELINE_PROTOCOL_CAPSULE:VTPM"
+    },
+    "M4-FX-12": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "FRESH_G14_DUAL_SWTPM_WRONG_CONTEXT"
+    },
+    "M4-FX-13": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "BASELINE_PROTOCOL_CAPSULE:VTPM"
+    },
+    "M4-FX-14": {
+      "expected_status": "BLOCKED",
+      "source": "EXTERNAL_BLOCKED"
+    },
+    "M4-FX-15": {
+      "expected_status": "PASS",
+      "source": "BASELINE_PROTOCOL_CAPSULE:VTPM"
+    },
+    "M4-FX-16": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "FRESH_G14_SAME_HOST_REMOTE_PROTOCOL"
+    },
+    "M4-FX-17": {
+      "expected_status": "PASS",
+      "source": "FRESH_G14_SAME_HOST_REMOTE_PROTOCOL"
+    },
+    "M4-FX-18": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "FRESH_G14_SAME_HOST_REMOTE_PROTOCOL"
+    },
+    "M4-FX-19": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "FRESH_G14_SAME_HOST_REMOTE_PROTOCOL"
+    },
+    "M4-FX-20": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "FRESH_G14_SAME_HOST_REMOTE_PROTOCOL"
+    },
+    "M4-FX-21": {
+      "expected_status": "PASS",
+      "source": "FRESH_G14_SAME_HOST_REMOTE_PROTOCOL"
+    },
+    "M4-FX-22": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "ACCEPTED_G09_CAPSULE"
+    },
+    "M4-FX-23": {
+      "expected_status": "PASS",
+      "source": "ACCEPTED_G09_CAPSULE"
+    },
+    "M4-FX-24": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "ACCEPTED_G08_CAPSULE"
+    },
+    "M4-FX-25": {
+      "expected_status": "PASS",
+      "source": "ACCEPTED_G08_CAPSULE"
+    },
+    "M4-FX-26": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "ACCEPTED_G08_CAPSULE"
+    },
+    "M4-FX-27": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "ACCEPTED_G08_CAPSULE"
+    },
+    "M4-FX-28": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "ACCEPTED_G08_CAPSULE"
+    },
+    "M4-FX-29": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "ACCEPTED_G09_CAPSULE"
+    },
+    "M4-FX-30": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "ACCEPTED_G09_CAPSULE"
+    },
+    "M4-FX-31": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "ACCEPTED_G09_CAPSULE"
+    },
+    "M4-FX-32": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "CURRENT_G10_G11_CAPSULE:G10_G11"
+    },
+    "M4-FX-33": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "CURRENT_G10_G11_CAPSULE:G10_G11"
+    },
+    "M4-FX-34": {
+      "expected_status": "PASS",
+      "source": "CURRENT_G10_G11_CAPSULE:G10_G11"
+    },
+    "M4-FX-35": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "CURRENT_G10_G11_CAPSULE:G10_G11"
+    },
+    "M4-FX-36": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "CURRENT_G10_G11_CAPSULE:G10_G11"
+    },
+    "M4-FX-37": {
+      "expected_status": "PASS",
+      "source": "CURRENT_G10_G11_CAPSULE:G04_RESOURCE_ENFORCEMENT"
+    },
+    "M4-FX-38": {
+      "expected_status": "BLOCKED",
+      "source": "EXTERNAL_BLOCKED"
+    },
+    "M4-FX-39": {
+      "expected_status": "PASS",
+      "source": "BASELINE_PROTOCOL_CAPSULE:ENERGY_UNAVAILABLE"
+    },
+    "M4-FX-40": {
+      "expected_status": "PASS",
+      "source": "CURRENT_G10_G11_CAPSULE:G12"
+    },
+    "M4-FX-41": {
+      "expected_status": "PASS_FAIL_CLOSED",
+      "source": "CURRENT_G10_G11_CAPSULE:G12"
+    },
+    "M4-FX-42": {
+      "expected_status": "PASS",
+      "source": "FRESH_G14_CLEAN_EXTRACTION"
+    }
+  },
+  "pass_fail_closed": [
+    "M4-FX-02",
+    "M4-FX-03",
+    "M4-FX-05",
+    "M4-FX-09",
+    "M4-FX-10",
+    "M4-FX-12",
+    "M4-FX-13",
+    "M4-FX-16",
+    "M4-FX-18",
+    "M4-FX-19",
+    "M4-FX-20",
+    "M4-FX-22",
+    "M4-FX-24",
+    "M4-FX-26",
+    "M4-FX-27",
+    "M4-FX-28",
+    "M4-FX-29",
+    "M4-FX-30",
+    "M4-FX-31",
+    "M4-FX-32",
+    "M4-FX-33",
+    "M4-FX-35",
+    "M4-FX-36",
+    "M4-FX-41"
+  ],
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "schema_version": 1
+}

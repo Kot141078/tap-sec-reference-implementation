@@ -1,0 +1,50 @@
+version: '0.4'
+default_action: HOLD_FOR_MANUAL_REVIEW
+classifications:
+  PUBLIC:
+    may_publish: true
+    required_scope_flags:
+      owned_systems_only: true
+      third_party_targeting: false
+      real_credentials: false
+      live_payloads: false
+      external_propagation: false
+      autonomous_retaliation: false
+  INTERNAL:
+    may_publish: false
+  RESTRICTED:
+    may_publish: false
+  TEST_FIXTURE:
+    may_publish: false
+high_confidence_patterns:
+- id: DISC-PRIVATE-KEY
+  regex: '-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----'
+  reason: private-key material
+- id: DISC-OPENAI-LIKE-KEY
+  regex: \bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b
+  reason: credential-like API key
+- id: DISC-PASSWORD
+  regex: (?i)\b(?:password|passwd|pwd)\s*[:=]\s*[^\s<>{}]{8,}
+  reason: password assignment
+- id: DISC-LIVE-TARGET
+  regex: (?i)\b(?:production endpoint|live target|third-party target)\s*[:=]\s*\S+
+  reason: live operational target
+- id: DISC-PRIVATE-IP-SECRET
+  regex: (?i)\b(?:ssh|rdp|admin)://(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)\d{1,3}(?:\.\d{1,3}){2}
+  reason: private operational endpoint
+required_manual_checks:
+- real secrets and topology
+- complete external exploit chain
+- production detection thresholds
+- hardware-root configuration
+- incident evidence enabling replay
+- classification consistency
+- source and license constraints
+scanner_limitations:
+- Regex can miss encoded or novel secrets.
+- Regex can flag synthetic fixtures.
+- Semantic disclosure and exploitability require expert review.
+fixture_refs:
+- FX-12
+- FX-60
+- FX-77

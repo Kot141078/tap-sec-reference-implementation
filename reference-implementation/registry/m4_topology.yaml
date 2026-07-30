@@ -1,0 +1,99 @@
+version: '0.1'
+profile_id: TAP_SEC_M4_EXTERNAL_AND_HARDWARE_TRUST_ROOTS
+status: NON_NORMATIVE_REFERENCE_M4
+lineage_id: urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782
+release_id: TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2
+preferred_topology:
+  kind: KVM_LIBVIRT_GUEST
+  guest_name: katy-m4
+  systemd_pid1_required: true
+  dedicated_guest_disk_required: true
+  dedicated_vtpm_state_required_when_available: true
+  isolated_virtual_network_required: true
+  host_directory_passthrough_allowed: false
+  serial_recovery_required: true
+fallback_topology:
+  kind: QEMU_TCG
+  systemd_pid1_required: true
+  dedicated_guest_disk_required: true
+  dedicated_vtpm_state_required_when_available: true
+  isolated_virtual_network_required: true
+  host_directory_passthrough_allowed: false
+  serial_recovery_required: true
+  allowed_claims:
+  - dedicated_virtual_machine
+  - local_systemd_profile
+  - cgroup_profile_with_guest_kernel
+  prohibited_claims:
+  - physical_failure_domain_independence
+  - physical_hardware_root_from_vtpm
+prohibited_topologies:
+- DIRECT_INSTALL_ON_LIYA_HOST
+- SYSTEMD_NSPAWN_DISK_IMAGE_FOR_DESTRUCTIVE_TESTS
+- CONTAINER_WITHOUT_SYSTEMD_PID1_CLAIMED_AS_VM
+guest_paths:
+  source: /opt/katy/tapsec
+  skeleton: /opt/katy/ester-clean-code
+  config: /etc/katy
+  state: /var/lib/katy
+  runtime: /run/katy
+  logs: /var/log/katy
+named_identities:
+- name: katy-anchor
+  uid: 33001
+  gid: 33001
+  supplementary_gids:
+  - 33100
+- name: katy-witness
+  uid: 33002
+  gid: 33002
+  supplementary_gids:
+  - 33100
+  - 33101
+- name: katy-state
+  uid: 33003
+  gid: 33003
+  supplementary_gids:
+  - 33101
+- name: katy-authority
+  uid: 33004
+  gid: 33004
+  supplementary_gids:
+  - 33101
+- name: katy-memory
+  uid: 33005
+  gid: 33005
+  supplementary_gids:
+  - 33101
+- name: katy-keyd
+  uid: 33006
+  gid: 33006
+  supplementary_gids:
+  - 33100
+- name: katy-supervisor
+  uid: 33007
+  gid: 33007
+  supplementary_gids: []
+slices:
+  root: katy.slice
+  trust: katy-trust.slice
+  runtime: katy-runtime.slice
+  garage: katy-garage.slice
+network:
+  trust_services:
+    address_families:
+    - AF_UNIX
+    internet: denied
+  remote_witness_client:
+    separate_unit_required: true
+    allowed_endpoint_count: 1
+    endpoint_discovery: prohibited
+    mtls_required: true
+    certificate_pins_required: true
+claim_boundary:
+  normative: false
+  production_ready: false
+  service_availability_implies_continuity: false
+  vtpm_implies_physical_hardware_root: false
+  same_host_remote_process_implies_physical_independence: false
+run_id: katy_m4_runtime_convergence_release_closure_20260726_140000

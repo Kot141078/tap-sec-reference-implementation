@@ -1,0 +1,9 @@
+{
+  "version": "0.4",
+  "threat_count": 80,
+  "P0": 60,
+  "P1": 20,
+  "fixture_count": 88,
+  "composition_scenario_count": 2,
+  "hard_invariant_count": 33
+}

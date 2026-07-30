@@ -1,0 +1,68 @@
+[Unit]
+Description=Katy TAP-SEC M4 %i trust service
+Documentation=file:/opt/katy/tapsec/docs/M4_OPERATIONAL_RUNBOOK.md
+After=local-fs.target
+PartOf=katy-tapsec.target
+ConditionPathIsReadWrite=/var/lib/katy/%i
+ConditionPathIsReadWrite=/run/katy/%i
+ConditionPathExists=/opt/katy/tapsec
+
+[Service]
+Type=simple
+User=katy-%i
+Group=katy-%i
+Slice=katy-trust.slice
+WorkingDirectory=/opt/katy/tapsec
+Environment=PYTHONPATH=/opt/katy/tapsec/src
+Environment=TAPSEC_LINEAGE_ID=urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782
+ExecStartPre=/usr/bin/test -r /etc/katy/tapsec/%i.json
+ExecStartPre=/usr/bin/test ! -w /opt/katy/tapsec
+ExecStart=/usr/bin/python3 -m tapsec.services.runner --config /etc/katy/tapsec/%i.json
+Restart=on-failure
+RestartSec=2s
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=no
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+KeyringMode=private
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@clock @debug @module @mount @obsolete @privileged @raw-io @reboot @resources @swap
+ReadOnlyPaths=/etc/katy /opt/katy
+ReadWritePaths=/var/lib/katy/%i /run/katy/%i /var/log/katy/%i
+RuntimeDirectory=katy/%i
+RuntimeDirectoryMode=0700
+StateDirectory=katy/%i
+StateDirectoryMode=0700
+LogsDirectory=katy/%i
+LogsDirectoryMode=0700
+LimitCORE=0
+LimitNOFILE=256
+LimitNPROC=128
+TasksMax=128
+MemoryMax=__TRUST_SERVICE_MEMORY_MAX__
+CPUQuota=__TRUST_SERVICE_CPU_QUOTA__
+TimeoutStopSec=20s
+
+[Install]
+WantedBy=katy-tapsec.target

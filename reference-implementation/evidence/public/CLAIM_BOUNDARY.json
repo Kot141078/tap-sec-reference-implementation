@@ -1,0 +1,14 @@
+{
+  "M4_FULL_PASS": false,
+  "M4_LOCAL_HOST_BOUNDARY_PASS": true,
+  "blocked_is_pass": false,
+  "energy_unavailable_is_direct_joules": false,
+  "normative_status": "NOT_NORMATIVE",
+  "overall": "M4_PARTIAL_PASS_WITH_BLOCKED_GATES",
+  "production_status": "NOT_PRODUCTION_READY",
+  "published": false,
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "same_host_witness_closes_physical_gate": false,
+  "schema_version": 1,
+  "vtpm_is_physical_tpm": false
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schema/garage-object.schema.json",
+  "title": "Containment Garage Object",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "object_id",
+    "namespace",
+    "ingested_at",
+    "content_hash",
+    "provenance_status",
+    "authority"
+  ],
+  "properties": {
+    "kind": {
+      "const": "garage-object"
+    },
+    "object_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "namespace": {
+      "const": "garage"
+    },
+    "ingested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "provenance_status": {
+      "enum": [
+        "UNKNOWN",
+        "PARTIAL",
+        "ADMISSIBLE",
+        "REJECTED"
+      ]
+    },
+    "authority": {
+      "const": "NONE"
+    },
+    "network_access": {
+      "enum": [
+        "NONE",
+        "MOCK_ONLY",
+        "OWNED_ALLOWLIST"
+      ]
+    },
+    "active_memory_eligible": {
+      "const": false
+    },
+    "retention_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "witness_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

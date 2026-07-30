@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED_MISSING_TOOL_BINARY",
+  "attempted_at": "2026-07-24T13:38:53.587933+00:00",
+  "message": "Pinned tla2tools.jar is absent. Set TLA2TOOLS_JAR or pass the jar path.",
+  "safe_profile": null,
+  "unsafe_profile": null
+}

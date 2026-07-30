@@ -1,0 +1,10 @@
+fixture_id: FX-98
+title: Checkpoint restore requires continuity review
+scenario: checkpoint_restore_gate
+scope:
+  owned_systems_only: true
+  synthetic_data_only: true
+  third_party_targeting: false
+  real_credentials: false
+  external_propagation: false
+expected_status: PASS

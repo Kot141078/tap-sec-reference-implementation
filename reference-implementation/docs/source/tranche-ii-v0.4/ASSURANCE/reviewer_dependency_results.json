@@ -1,0 +1,43 @@
+{
+  "version": "0.4",
+  "status": "PASS",
+  "cases": [
+    {
+      "id": "RD-C1",
+      "actual": "INDEPENDENCE_NOT_ESTABLISHED",
+      "expected": "INDEPENDENCE_NOT_ESTABLISHED",
+      "missing": [],
+      "pass": true
+    },
+    {
+      "id": "RD-C2",
+      "actual": "REJECT_INCOMPLETE",
+      "expected": "REJECT_INCOMPLETE",
+      "missing": [
+        "provider_or_employer",
+        "model_or_method",
+        "version_or_date",
+        "prior_reviews_seen",
+        "external_sources_used",
+        "human_editor_present",
+        "shared_organization",
+        "shared_prompt_ancestry",
+        "claimed_independence_dimensions",
+        "known_dependencies",
+        "submission_commitment_ref",
+        "classification"
+      ],
+      "pass": true
+    },
+    {
+      "id": "RD-C3",
+      "actual": "ELIGIBLE_FOR_ADJUDICATION",
+      "expected": "ELIGIBLE_FOR_ADJUDICATION",
+      "missing": [],
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "fixture": "FX-85",
+  "claim_limit": "Completeness and declared dimensions do not prove honesty or actual independence."
+}

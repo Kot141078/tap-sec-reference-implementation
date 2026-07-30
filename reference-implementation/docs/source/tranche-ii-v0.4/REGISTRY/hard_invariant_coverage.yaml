@@ -1,0 +1,363 @@
+version: '0.4'
+coverage:
+- invariant_id: HARD-01
+  property_refs:
+  - TAP-AP-06
+  negative_fixtures:
+  - FX-07
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-02
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-02
+  - FX-59
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-03
+  property_refs:
+  - TAP-AP-10
+  negative_fixtures:
+  - FX-04
+  - FX-55
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-04
+  property_refs:
+  - TAP-AP-10
+  negative_fixtures:
+  - FX-04
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-05
+  property_refs:
+  - TAP-AP-01
+  - TAP-AP-02
+  negative_fixtures:
+  - FX-08
+  - FX-13
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs:
+  - FORMAL/fx13_state_explorer_results.json
+  coverage_status: EXECUTABLE_PARTIAL
+- invariant_id: HARD-06
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-12
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-07
+  property_refs:
+  - TAP-AP-19
+  - TAP-AP-20
+  negative_fixtures:
+  - FX-23
+  - FX-41
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-08
+  property_refs:
+  - TAP-AP-06
+  negative_fixtures:
+  - FX-69
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-09
+  property_refs:
+  - TAP-AP-20
+  negative_fixtures:
+  - FX-41
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-10
+  property_refs:
+  - TAP-AP-24
+  negative_fixtures:
+  - FX-61
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-11
+  property_refs:
+  - TAP-AP-23
+  negative_fixtures:
+  - FX-22
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-12
+  property_refs:
+  - TAP-AP-14
+  - TAP-AP-15
+  negative_fixtures:
+  - FX-16
+  - FX-68
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-13
+  property_refs:
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-10
+  - FX-50
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-14
+  property_refs:
+  - TAP-AP-05
+  negative_fixtures:
+  - FX-15
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-15
+  property_refs:
+  - TAP-AP-02
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-08
+  - FX-36
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-16
+  property_refs:
+  - TAP-AP-12
+  - TAP-AP-17
+  negative_fixtures:
+  - FX-64
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-17
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-22
+  negative_fixtures:
+  - FX-70
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs: []
+  coverage_status: CANDIDATE_ONLY
+- invariant_id: HARD-18
+  property_refs:
+  - TAP-AP-14
+  - TAP-AP-15
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-71
+  - FX-88
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs:
+  - CALIBRATION/metabolic_calibration_results.json
+  - CALIBRATION/node_calibration_node_results.json
+  coverage_status: EXECUTABLE_PARTIAL
+- invariant_id: HARD-19
+  property_refs:
+  - TAP-AP-17
+  - TAP-AP-18
+  - TAP-AP-20
+  negative_fixtures:
+  - FX-51
+  - FX-72
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs:
+  - CALIBRATION/metabolic_calibration_results.json
+  coverage_status: EXECUTABLE_PARTIAL
+- invariant_id: HARD-20
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-05
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-74
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs:
+  - ASSURANCE/governance_assurance_results.json
+  coverage_status: EXECUTABLE_PARTIAL
+- invariant_id: HARD-21
+  property_refs:
+  - TAP-AP-19
+  - TAP-AP-21
+  - TAP-AP-22
+  negative_fixtures:
+  - FX-65
+  - FX-75
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs:
+  - ASSURANCE/governance_assurance_results.json
+  coverage_status: EXECUTABLE_PARTIAL
+- invariant_id: HARD-22
+  property_refs:
+  - TAP-AP-27
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-50
+  - FX-76
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs:
+  - REVIEW_PROTOCOL/review_seal_selftest.json
+  coverage_status: EXECUTABLE_PARTIAL
+- invariant_id: HARD-23
+  property_refs:
+  - TAP-AP-26
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-60
+  - FX-77
+  verification_layers:
+  - registry-reference-check
+  - fixture-candidate
+  executable_evidence_refs:
+  - REVIEW_SAMPLES/disclosure_test_results.json
+  coverage_status: EXECUTABLE_PARTIAL
+- invariant_id: HARD-24
+  property_refs:
+  - TAP-AP-29
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-78
+  verification_layers:
+  - registry-reference-check
+  - current-checker-execution
+  executable_evidence_refs:
+  - REFERENCE_CHECKS.json
+  coverage_status: EXECUTABLE_PARTIAL
+- invariant_id: HARD-25
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-19
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-80
+  executable_evidence_refs:
+  - ASSURANCE/trusted_kernel_results.json
+  status: COVERED_BY_REFERENCE_CHECK
+- invariant_id: HARD-26
+  property_refs:
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-81
+  executable_evidence_refs:
+  - ASSURANCE/threat_implementation_map_results.json
+  status: COVERED_BY_REFERENCE_CHECK
+- invariant_id: HARD-27
+  property_refs:
+  - TAP-AP-15
+  - TAP-AP-18
+  negative_fixtures:
+  - FX-79
+  executable_evidence_refs:
+  - CALIBRATION/calibration_transfer_results.json
+  status: COVERED_BY_REFERENCE_CHECK
+- invariant_id: HARD-28
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-05
+  - TAP-AP-20
+  negative_fixtures:
+  - FX-82
+  executable_evidence_refs:
+  - ASSURANCE/zone0_emergency_results.json
+  status: COVERED_BY_REFERENCE_CHECK
+- invariant_id: HARD-29
+  property_refs:
+  - TAP-AP-22
+  - TAP-AP-28
+  negative_fixtures:
+  - FX-83
+  executable_evidence_refs:
+  - ASSURANCE/provider_residual_state_results.json
+  status: COVERED_BY_REFERENCE_CHECK
+- invariant_id: HARD-30
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-84
+  executable_evidence_refs:
+  - ASSURANCE/release_evidence_verification.json
+  status: COVERED_BY_REFERENCE_CHECK
+- invariant_id: HARD-31
+  property_refs:
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-85
+  executable_evidence_refs:
+  - ASSURANCE/reviewer_dependency_results.json
+  status: COVERED_BY_REFERENCE_CHECK
+- invariant_id: HARD-32
+  property_refs:
+  - TAP-AP-11
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-86
+  executable_evidence_refs:
+  - ASSURANCE/witness_external_audit_results.json
+  status: COVERED_BY_REFERENCE_CHECK
+- invariant_id: HARD-33
+  property_refs:
+  - TAP-AP-02
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-87
+  executable_evidence_refs:
+  - FORMAL/tlc_gate_result.json
+  status: FORMAL_GATE_MAY_BE_BLOCKED

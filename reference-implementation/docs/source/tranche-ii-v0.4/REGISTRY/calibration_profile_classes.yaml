@@ -1,0 +1,33 @@
+version: '0.4'
+classes:
+- id: REFERENCE_SYNTHETIC
+  claim: Algorithm and fixture behavior only.
+  transferable: false
+  production_threshold: false
+  required_evidence:
+  - synthetic scenarios
+  - current checker execution
+- id: NODE_CALIBRATED
+  claim: Measured on one identified owned node and workload envelope.
+  transferable: false
+  production_threshold: false
+  required_evidence:
+  - environment fingerprint
+  - workload fingerprint
+  - repeated measurements
+  - sensor availability declaration
+- id: DEPLOYMENT_APPROVED
+  claim: Approved for a named deployment, consequence class and operational owner.
+  transferable: false
+  production_threshold: true
+  required_evidence:
+  - node calibration
+  - held-out workloads
+  - L4 consequence review
+  - protected reserve test
+  - operator approval
+  - rollback test
+unknown_energy_rule: If direct Joule measurement is unavailable, energy remains UNKNOWN; CPU time or utilization cannot be
+  relabelled as Joules.
+transfer_rule: Any mismatch in substrate, sensor, workload class, model/tool version, consequence class or protected-reserve
+  policy requires recalibration or explicit narrower approval.

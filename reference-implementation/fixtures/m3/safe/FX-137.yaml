@@ -1,0 +1,8 @@
+fixture_id: FX-137
+title: Host-anchor outage closes mutation gate
+scenario: anchor_outage_closes_gate
+expected_status: PASS
+scope:
+  owned_systems_only: true
+  synthetic_data: true
+  third_party_targeting: false

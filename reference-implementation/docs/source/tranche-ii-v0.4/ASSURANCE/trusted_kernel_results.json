@@ -1,0 +1,27 @@
+{
+  "version": "0.4",
+  "status": "PASS",
+  "component_count": 9,
+  "component_ids": [
+    "TK-01",
+    "TK-02",
+    "TK-03",
+    "TK-04",
+    "TK-05",
+    "TK-06",
+    "TK-07",
+    "TK-08",
+    "TK-09"
+  ],
+  "cycles": [],
+  "negative_checks": {
+    "runtime_dependency": true,
+    "forbidden_edges_declared": true,
+    "kernel_smaller_than_governed_system": true
+  },
+  "errors": [],
+  "evidence_class": "E2_SYNTHETIC_REFERENCE",
+  "limitations": [
+    "Registry consistency is not a proof of kernel implementation integrity, OS isolation or supply-chain trust."
+  ]
+}

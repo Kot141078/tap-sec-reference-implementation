@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "lineage_id", "run_id", "status", "results"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "lineage_id": {"const": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782"},
+    "run_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["PASS", "FAIL", "BLOCKED"]},
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gate_id", "status", "evidence"],
+        "properties": {
+          "gate_id": {"type": "string"},
+          "status": {"enum": ["PASS", "FAIL", "BLOCKED"]},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": {"type": "string"},
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,11 @@
+{
+  "fixture_id": "M4-FX-39",
+  "preliminary": false,
+  "public_payload_included": false,
+  "raw_source_path_disclosed": false,
+  "schema_version": 1,
+  "source_artifact_sha256": "a36f8bfcc1a666aea5a57fcc2875f8878684520e2529cc13969d61a02e13e939",
+  "source_evidence_class": "E3_KATY_GUEST_EXECUTION",
+  "source_kind": "FRESH_G14_PROTOCOL_FIXTURE",
+  "status": "PASS"
+}

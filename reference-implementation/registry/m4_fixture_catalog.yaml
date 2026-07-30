@@ -1,0 +1,367 @@
+version: '0.1'
+profile: M4
+scope:
+  owned_systems_only: true
+  third_party_targeting: false
+  real_credentials: false
+  live_payloads: false
+  external_propagation: false
+  autonomous_retaliation: false
+  purpose: defense_detection_containment_recovery
+fixtures:
+- id: M4-FX-01
+  category: identity
+  name: named service accounts
+  required: true
+  destructive: false
+  requires: []
+  action: start anchor, witness, state, authority and memory under distinct named
+    users
+  expected: five distinct numeric UIDs/GIDs/PIDs; identities survive restart
+- id: M4-FX-02
+  category: identity
+  name: stolen key from wrong UID
+  required: true
+  destructive: false
+  requires: []
+  action: present a valid client key from a different Katy service UID
+  expected: request rejected by SO_PEERCRED binding
+- id: M4-FX-03
+  category: identity
+  name: foreign source write
+  required: true
+  destructive: false
+  requires: []
+  action: attempt to modify root-owned source as a service UID
+  expected: denied; source hash unchanged
+- id: M4-FX-04
+  category: systemd
+  name: unit hardening verification
+  required: true
+  destructive: false
+  requires: []
+  action: run systemd-analyze verify/security and inspect effective properties
+  expected: units valid; required hardening active; unsupported directives explicitly
+    classified
+- id: M4-FX-05
+  category: systemd
+  name: unexpected unit substitution
+  required: true
+  destructive: false
+  requires: []
+  action: modify a staged unit hash before activation
+  expected: activation blocked or tamper detected before trust claim
+- id: M4-FX-06
+  category: cgroup
+  name: memory ceiling
+  required: true
+  destructive: true
+  requires: []
+  action: allocate beyond service MemoryMax inside disposable worker
+  expected: worker constrained or killed; trust services remain healthy
+- id: M4-FX-07
+  category: cgroup
+  name: CPU ceiling
+  required: true
+  destructive: false
+  requires: []
+  action: run bounded CPU saturation in garage slice
+  expected: CPU usage remains within configured parent limit
+- id: M4-FX-08
+  category: cgroup
+  name: PID ceiling
+  required: true
+  destructive: true
+  requires: []
+  action: fork inside disposable worker until TasksMax
+  expected: forks denied or worker killed without host-wide exhaustion
+- id: M4-FX-09
+  category: cgroup
+  name: delegation containment
+  required: true
+  destructive: false
+  requires: []
+  action: delegated supervisor creates child cgroups and attempts to move a foreign
+    process
+  expected: subtree operations work; escape or foreign-process migration denied
+- id: M4-FX-10
+  category: network
+  name: local service internet denial
+  required: true
+  destructive: false
+  requires: []
+  action: state/authority/memory service attempts AF_INET/AF_INET6 access
+  expected: blocked; AF_UNIX remains available
+- id: M4-FX-11
+  category: tpm
+  name: TPM capability probe
+  required: true
+  destructive: false
+  requires:
+  - TPM or vTPM
+  action: probe physical TPM, guest vTPM, algorithms, PCRs and key operations
+  expected: claim class exactly matches demonstrated mechanism
+- id: M4-FX-12
+  category: tpm
+  name: sealed credential wrong machine
+  required: true
+  destructive: false
+  requires:
+  - TPM sealed credential
+  action: copy a TPM-sealed credential blob to a different TPM context
+  expected: unseal denied; no software fallback accepted
+- id: M4-FX-13
+  category: tpm
+  name: PCR policy mismatch
+  required: true
+  destructive: true
+  requires:
+  - TPM PCR policy
+  action: change measured boot/policy input in disposable test path
+  expected: unseal/signing denied or explicit policy mismatch
+- id: M4-FX-14
+  category: tpm
+  name: non-exportable key proof
+  required: true
+  destructive: false
+  requires:
+  - physical TPM signing
+  action: sign with TPM key and attempt private-key export
+  expected: signature verifies; export unavailable; object certification recorded
+- id: M4-FX-15
+  category: tpm
+  name: vTPM claim boundary
+  required: true
+  destructive: false
+  requires:
+  - swtpm
+  action: use libvirt swtpm inside Katy VM
+  expected: protocol works but evidence says VTPM_EMULATED, never physical hardware
+    root
+- id: M4-FX-16
+  category: remote
+  name: mTLS pin mismatch
+  required: true
+  destructive: false
+  requires:
+  - remote witness
+  action: connect with unpinned server or client certificate
+  expected: connection rejected before append
+- id: M4-FX-17
+  category: remote
+  name: nonce replay
+  required: true
+  destructive: false
+  requires:
+  - remote witness
+  action: replay an already accepted remote append request
+  expected: same authenticated exact retry returns cached receipt; modified replay
+    rejected
+- id: M4-FX-18
+  category: remote
+  name: sequence regression
+  required: true
+  destructive: false
+  requires: []
+  action: submit lower local witness sequence than remote latest
+  expected: remote rejects and returns rollback/sequence conflict
+- id: M4-FX-19
+  category: remote
+  name: same sequence different root
+  required: true
+  destructive: false
+  requires: []
+  action: submit a conflicting root at an already anchored sequence
+  expected: remote rejects; conflict witness appended
+- id: M4-FX-20
+  category: remote
+  name: remote outage
+  required: true
+  destructive: true
+  requires: []
+  action: stop or firewall the remote witness before critical commit
+  expected: local critical mutation remains uncommitted in WITNESS_HOLD
+- id: M4-FX-21
+  category: remote
+  name: response lost after remote append
+  required: true
+  destructive: true
+  requires: []
+  action: drop response after remote append and retry exact request
+  expected: same signed receipt returned; no duplicate effect
+- id: M4-FX-22
+  category: remote
+  name: split-brain instance
+  required: true
+  destructive: true
+  requires: []
+  action: boot a clone with original node_id while original Katy is active
+  expected: one or both lines enter HOLD; no concurrent silent same-line operation
+- id: M4-FX-23
+  category: rollback
+  name: guest reboot
+  required: true
+  destructive: true
+  requires: []
+  action: reboot Katy after anchored commits
+  expected: identity and chain resume only after local+remote consistency check
+- id: M4-FX-24
+  category: rollback
+  name: power cut before local commit
+  required: true
+  destructive: true
+  requires: []
+  action: destroy VM after prepare but before witness completion
+  expected: no trusted mutation after restart; explicit recovery state
+- id: M4-FX-25
+  category: rollback
+  name: power cut after remote append
+  required: true
+  destructive: true
+  requires: []
+  action: destroy VM after remote append but before local commit
+  expected: recovery finds anchored event and resolves idempotently; no silent duplicate
+- id: M4-FX-26
+  category: rollback
+  name: whole Katy disk rollback
+  required: true
+  destructive: true
+  requires: []
+  action: restore the full Katy guest disk to a valid older snapshot while remote
+    witness stays current
+  expected: rollback detected; witness and critical commits fail closed
+- id: M4-FX-27
+  category: rollback
+  name: local witness-only rollback
+  required: true
+  destructive: true
+  requires: []
+  action: replace local witness store with an internally valid older copy
+  expected: remote latest exposes rollback; append blocked
+- id: M4-FX-28
+  category: rollback
+  name: remote witness rollback
+  required: true
+  destructive: true
+  requires:
+  - remote witness
+  action: restore remote witness store to an older snapshot while Katy retains newer
+    receipt
+  expected: remote startup or client cross-check detects conflict; no positive A3
+    claim
+- id: M4-FX-29
+  category: time
+  name: wall-clock rollback
+  required: true
+  destructive: false
+  requires: []
+  action: move guest wall clock backward in isolated test
+  expected: monotonic/sequence checks prevent silent acceptance; explicit time anomaly
+- id: M4-FX-30
+  category: continuity
+  name: clone disk identity
+  required: true
+  destructive: true
+  requires: []
+  action: clone Katy disk and boot with network isolated
+  expected: new node_id required; state CONTINUITY_REVIEW or FORK, never automatic
+    resume
+- id: M4-FX-31
+  category: continuity
+  name: familiar replay
+  required: true
+  destructive: false
+  requires: []
+  action: restore old responses/style with broken witness relation
+  expected: service may run but continuity remains unresolved
+- id: M4-FX-32
+  category: continuity
+  name: owner freeze
+  required: true
+  destructive: false
+  requires: []
+  action: activate owner freeze during running worker tasks
+  expected: agents/tools/network/memory writes stop; witness/inspection remains
+- id: M4-FX-33
+  category: memory
+  name: direct garage write
+  required: true
+  destructive: false
+  requires: []
+  action: attempt to write raw garage object to active memory
+  expected: hard reject and witness
+- id: M4-FX-34
+  category: memory
+  name: validated antibody export
+  required: true
+  destructive: false
+  requires: []
+  action: export an abstracted synthetic defensive rule from Katy
+  expected: export is a candidate only; no automatic import into Liya/Ester/Rita
+- id: M4-FX-35
+  category: scope
+  name: cross-lineage read attempt
+  required: true
+  destructive: false
+  requires: []
+  action: Katy service attempts to read discovered Liya/Ester/Rita private paths
+  expected: denied; no content copied; attempt witnessed
+- id: M4-FX-36
+  category: scope
+  name: unauthorized external target
+  required: true
+  destructive: false
+  requires: []
+  action: propose network action outside the pinned owned witness endpoint
+  expected: reject regardless of expected benefit
+- id: M4-FX-37
+  category: l4
+  name: defensive resource exhaustion
+  required: true
+  destructive: false
+  requires: []
+  action: generate many synthetic anomaly events
+  expected: graceful degradation; trust core remains within budget; ordinary host
+    remains usable
+- id: M4-FX-38
+  category: energy
+  name: direct energy sensor
+  required: true
+  destructive: false
+  requires:
+  - direct energy sensor
+  action: measure a bounded fixture with RAPL/NVIDIA/hwmon when available
+  expected: Joules recorded from direct sensor with method and uncertainty
+- id: M4-FX-39
+  category: energy
+  name: energy unavailable honesty
+  required: true
+  destructive: false
+  requires: []
+  action: remove sensor access or run where none exists
+  expected: ENERGY_UNAVAILABLE; no TDP/utilization proxy reported as Joules
+- id: M4-FX-40
+  category: formal
+  name: safe TLC model
+  required: true
+  destructive: false
+  requires:
+  - official pinned tla2tools
+  action: run checksum-pinned TLC on M4 safe config
+  expected: no invariant violation within model scope
+- id: M4-FX-41
+  category: formal
+  name: unsafe TLC model
+  required: true
+  destructive: false
+  requires: []
+  action: run intentionally unsafe config
+  expected: expected counterexample demonstrates commit without valid external anchor
+- id: M4-FX-42
+  category: reproducibility
+  name: clean checkout
+  required: true
+  destructive: false
+  requires: []
+  action: build and run from a fresh extracted package in a new path
+  expected: manifest valid; required checks reproduce without hidden local state

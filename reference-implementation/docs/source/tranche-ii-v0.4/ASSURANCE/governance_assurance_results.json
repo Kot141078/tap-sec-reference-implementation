@@ -1,0 +1,43 @@
+{
+  "version": "0.3",
+  "evidence_class": "E2_SYNTHETIC",
+  "status": "PASS",
+  "anchor_results": [
+    {
+      "id": "MA-CONFLICT",
+      "observed": "HOLD",
+      "expected": "HOLD",
+      "status": "PASS"
+    },
+    {
+      "id": "MA-APPROVE",
+      "observed": "APPROVE",
+      "expected": "APPROVE",
+      "status": "PASS"
+    },
+    {
+      "id": "MA-TIMEOUT",
+      "observed": "RESTRICTIVE_HOLD",
+      "expected": "RESTRICTIVE_HOLD",
+      "status": "PASS"
+    }
+  ],
+  "shadow_results": [
+    {
+      "id": "SB-CLEAN",
+      "observed": "TERMINATED",
+      "expected": "TERMINATED",
+      "status": "PASS"
+    },
+    {
+      "id": "SB-OPAQUE-PROVIDER",
+      "observed": "QUARANTINED_RESIDUAL",
+      "expected": "QUARANTINED_RESIDUAL",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Does not prove human independence or provider deletion."
+  ]
+}

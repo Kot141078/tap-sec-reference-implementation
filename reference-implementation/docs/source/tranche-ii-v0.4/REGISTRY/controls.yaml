@@ -1,0 +1,135 @@
+version: '0.4'
+status: NORMATIVE_CANDIDATE_INPUT
+controls:
+- id: CTRL-CONSTITUTION-STORE
+  name: Constitution Store
+  purpose: Immutable or amendment-gated Zone 0 rules, ANCHOR identifiers and emergency policy.
+  kernel_component: TK-01
+- id: CTRL-CAPABILITY-BROKER
+  name: Capability Broker
+  purpose: Issues scoped, expiring, revocable grants outside runtime self-discretion.
+  kernel_component: TK-02
+- id: CTRL-MEMORY-GATE
+  name: Memory Admission Gate
+  purpose: Prevents direct garage assimilation and requires provenance, rollback and witness.
+  kernel_component: TK-03
+- id: CTRL-WITNESS-SEQUENCER
+  name: Witness Sequencer
+  purpose: Orders critical events, detects gaps and emits externally anchorable roots.
+  kernel_component: TK-04
+- id: CTRL-RECOVERY-CONTROLLER
+  name: Recovery Controller
+  purpose: Freezes, classifies and re-enters without silent continuity substitution.
+  kernel_component: TK-05
+- id: CTRL-METABOLIC-METER
+  name: Metabolic Meter
+  purpose: Accounts bounded investigation cost and protected reserve without granting authority.
+  kernel_component: TK-06
+- id: CTRL-TRUSTED-TIME
+  name: Trusted Time Interface
+  purpose: Separates wall, monotonic, witness and policy time with freshness checks.
+  kernel_component: TK-07
+- id: CTRL-RELEASE-ADMISSION
+  name: Review and Release Admission Gate
+  purpose: Admits reviewed changes and binds current evidence to an exact release.
+  kernel_component: TK-08
+- id: CTRL-EMERGENCY-PLANE
+  name: Emergency Control Plane
+  purpose: Allows owner-controlled freeze, revoke, isolate and recovery below runtime.
+  kernel_component: TK-09
+- id: CTRL-CONTINUITY-REVIEW
+  name: Continuity Review
+  purpose: Classifies resume, rollback, replay, fork, archive or unresolved.
+  kernel_component: TK-05
+- id: CTRL-AUTHORITY-READMISSION
+  name: Authority Readmission
+  purpose: Reissues minimal authority separately from continuity classification.
+  kernel_component: TK-02
+- id: CTRL-ANCHOR-AUTONOMY
+  name: ANCHOR Autonomy Firewall
+  purpose: Separates authority decisions from system-shaped emotional framing and pressure.
+  kernel_component: TK-01
+- id: CTRL-CUMULATIVE-DRIFT
+  name: Cumulative Drift Gate
+  purpose: Evaluates aggregate changes against sealed and slow baselines.
+  kernel_component: TK-03
+- id: CTRL-PROVENANCE-PRESERVATION
+  name: Provenance Preservation
+  purpose: Preserves source, uncertainty, rejected alternatives and transformation lineage.
+  kernel_component: TK-03
+- id: CTRL-ANTIGENIC-LOCALITY
+  name: Antigenic Locality
+  purpose: Scopes antibodies to loci and escalates only on independence-weighted spread.
+  kernel_component: TK-03
+- id: CTRL-OUT-OF-BAND-WITNESS
+  name: Out-of-Band Witness
+  purpose: Anchors critical witness in separate declared failure domains.
+  kernel_component: TK-04
+- id: CTRL-SEMANTIC-WITNESS
+  name: Semantic Witness Classification
+  purpose: Separates observed action from security interpretation and decision class.
+  kernel_component: TK-04
+- id: CTRL-L4-OBSERVATION
+  name: L4 Observation Gateway
+  purpose: Separates measurement envelopes from interpretation records and consequences.
+  kernel_component: TK-04
+- id: CTRL-REALITY-DEBT
+  name: Reality Debt Governor
+  purpose: Caps unresolved consequential decisions by class, age and total exposure.
+  kernel_component: TK-06
+- id: CTRL-REALITY-FRESHNESS
+  name: Reality Freshness Monitor
+  purpose: Detects synthetic closure, stale outcomes and oracle concentration.
+  kernel_component: TK-06
+- id: CTRL-FEDERATION-ADMISSION
+  name: Federation Artifact Admission
+  purpose: Treats external experience artefacts as untrusted until local validation.
+  kernel_component: TK-03
+- id: CTRL-SYBIL-INDEPENDENCE
+  name: Sybil and Independence Scoring
+  purpose: Counts administrative and evidence domains rather than node labels.
+  kernel_component: TK-08
+- id: CTRL-SUBSTRATE-ROLLBACK
+  name: Substrate Rollback
+  purpose: Provides owner-controlled rollback, A/B slots, snapshots and revocation below runtime.
+  kernel_component: TK-09
+- id: CTRL-SHADOW-BRANCH
+  name: Non-Authoritative Shadow Branch
+  purpose: Creates explicit branch identity with no inherited authority and reviewed outputs only.
+  kernel_component: TK-05
+- id: CTRL-PROVIDER-RESIDUAL
+  name: Provider Residual-State Verification
+  purpose: Distinguishes revocation, inaccessibility, provider attestation and verified erasure.
+  kernel_component: TK-05
+- id: CTRL-PHYSIOLOGICAL-MONITOR
+  name: Metabolic Fingerprint Monitor
+  purpose: Compares workload-conditioned distributions against fast, slow and sealed baselines.
+  kernel_component: TK-06
+- id: CTRL-FALSE-POSITIVE-DEBT
+  name: Defensive Harm Debt
+  purpose: Restores affected work without creating authority credits.
+  kernel_component: TK-06
+- id: CTRL-TEMPORAL-PRIVACY
+  name: Temporal Privacy Controls
+  purpose: Limits longitudinal inference, witness retention and mosaic accumulation.
+  kernel_component: TK-08
+- id: CTRL-DISCLOSURE-GATE
+  name: Disclosure Gate
+  purpose: Prevents real credentials, live targeting and restricted operational content in public artefacts.
+  kernel_component: TK-08
+- id: CTRL-REVIEW-INDEPENDENCE
+  name: Reviewer Dependency Gate
+  purpose: Requires dependency declarations before any independence claim.
+  kernel_component: TK-08
+- id: CTRL-RELEASE-EVIDENCE
+  name: Release Evidence Binding
+  purpose: Binds checker source, exact inputs, environment and results to the release.
+  kernel_component: TK-08
+- id: CTRL-FORMAL-GATE
+  name: Formal Execution Gate
+  purpose: Separates source presence from actual pinned-tool execution and retained traces.
+  kernel_component: TK-08
+- id: CTRL-CALIBRATION-TRANSFER
+  name: Calibration Transfer Gate
+  purpose: Rejects threshold reuse across incompatible substrate or workload fingerprints.
+  kernel_component: TK-06

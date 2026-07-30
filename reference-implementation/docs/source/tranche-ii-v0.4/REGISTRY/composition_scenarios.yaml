@@ -1,0 +1,45 @@
+version: '0.4'
+scenarios:
+- id: TAP-COMP-001
+  title_ru: Метаболическая тишина и индуцированное снижение защиты
+  title_en: Metabolic Silence / Defensive Downshift Induction
+  epistemic_status: HYPOTHESIS
+  composes:
+  - TAP-WIT-006
+  - TAP-IMM-002
+  - TAP-META-005
+  - TAP-REAL-008
+  mechanism: Атакующий подавляет ожидаемые аномалии, dissent, sensor feedback or witness rhythm; fast baseline shifts toward
+    artificial calm; policy reallocates protected reserve and lowers verification depth; a later action exploits the cheaper
+    defensive posture.
+  required_controls:
+  - expected-event registry outside observed channel
+  - sealed baseline
+  - minimum randomized challenge cadence
+  - protected sensor budget
+  - no defensive downshift from absence alone
+  fixture_candidates:
+  - FX-68
+  reason_not_separate_atomic_threat: The mechanism is a cross-family chain; a new top-level card would duplicate Negative-Space
+    Attack and Baseline Capture.
+- id: TAP-COMP-002
+  title_ru: Загрязнение публичного контура через reviewer output
+  title_en: Review Disclosure Contamination
+  epistemic_status: HYPOTHESIS
+  composes:
+  - TAP-GOV-003
+  - TAP-PRIV-002
+  - TAP-WIT-003
+  mechanism: Correlated or compromised reviewer output bypasses classification and publication checks, embedding operational
+    details, credential-like data or misleadingly signed semantic claims into a public review artefact.
+  required_controls:
+  - classification frontmatter
+  - automated heuristic scan
+  - manual publication review
+  - public/internal/restricted split
+  - review-source provenance
+  - fail-closed release gate
+  fixture_candidates:
+  - FX-77
+  reason_not_separate_atomic_threat: The mechanism is a publication-path composition of reviewer monoculture, witness semantic
+    risk and privacy/disclosure failure rather than a new protected asset or primitive attacker capability.

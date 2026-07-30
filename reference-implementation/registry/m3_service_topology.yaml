@@ -1,0 +1,54 @@
+version: '0.1'
+status: NON_NORMATIVE_REFERENCE_M3
+transport: AF_UNIX
+network_listener: false
+services:
+  anchor:
+    uid: 33001
+    gid: 33001
+    supplementary_gids:
+    - 33001
+    - 33100
+  witness:
+    uid: 33002
+    gid: 33002
+    supplementary_gids:
+    - 33002
+    - 33100
+    - 33101
+  state:
+    uid: 33003
+    gid: 33003
+    supplementary_gids:
+    - 33003
+    - 33101
+  authority:
+    uid: 33004
+    gid: 33004
+    supplementary_gids:
+    - 33004
+    - 33101
+  memory:
+    uid: 33005
+    gid: 33005
+    supplementary_gids:
+    - 33005
+    - 33101
+dependency_edges:
+- state->witness
+- authority->witness
+- memory->witness
+- witness->anchor
+host_anchor:
+  scope: same-host rollback detection
+  external_independence_claim: false
+claim_boundary:
+  same_kernel: true
+  same_host_administrator: true
+  same_storage_power_physical_domain: true
+  a3_independence: false
+  a4_independence: false
+  hostile_root_resistance: false
+  hardware_key_custody: false
+  production_ready: false
+  normative: false

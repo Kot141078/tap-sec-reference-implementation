@@ -1,0 +1,30 @@
+{
+  "version": "0.3",
+  "status": "PASS",
+  "round_id": "R2-SELFTEST",
+  "reviewer_pseudonym": "SYNTHETIC",
+  "submission_sha256": "f78dddf74a084f6d7053825526ba1b17c5f581759267f1f3eb119742b6b55b66",
+  "valid_submission": {
+    "status": "PASS",
+    "sealed_hash_ok": true,
+    "metadata_ok": true,
+    "decrypt_ok": true,
+    "plaintext_commitment_ok": true,
+    "error": null,
+    "claim_limit": "Integrity/reveal demonstration only; reviewer independence is not established."
+  },
+  "revealed_bytes_equal_original": true,
+  "tampered_submission": {
+    "status": "FAIL",
+    "sealed_hash_ok": false,
+    "metadata_ok": true,
+    "decrypt_ok": false,
+    "plaintext_commitment_ok": false,
+    "error": "InvalidTag",
+    "claim_limit": "Integrity/reveal demonstration only; reviewer independence is not established."
+  },
+  "tampered_submission_rejected": true,
+  "release_contains_no_key": true,
+  "errors": [],
+  "epistemic_limit": "Self-test proves only local authenticated-encryption round-trip, byte commitment and tamper rejection; it does not establish reviewer independence, authorship, key custody, deadline integrity or absence of off-protocol coordination."
+}

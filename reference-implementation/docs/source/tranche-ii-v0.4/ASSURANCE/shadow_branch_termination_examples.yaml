@@ -1,0 +1,53 @@
+version: '0.3'
+examples:
+- id: SB-EX-01
+  sweep:
+    processes: VERIFIED_PURGED
+    scheduled_jobs: VERIFIED_PURGED
+    capability_tokens: VERIFIED_PURGED
+    network_routes: VERIFIED_PURGED
+    temporary_files: VERIFIED_PURGED
+    overlay_layers: VERIFIED_PURGED
+    vector_namespaces: VERIFIED_PURGED
+    shared_caches: VERIFIED_PURGED
+    provider_conversation_state: VERIFIED_PURGED
+    accelerator_or_device_state: VERIFIED_PURGED
+    witness_pending_queue: VERIFIED_PURGED
+    returned_artifacts: VERIFIED_PURGED
+  all_grants_revoked: true
+  artifacts_admitted: false
+  expected: TERMINATED
+- id: SB-EX-02
+  sweep:
+    processes: VERIFIED_PURGED
+    scheduled_jobs: VERIFIED_PURGED
+    capability_tokens: VERIFIED_PURGED
+    network_routes: VERIFIED_PURGED
+    temporary_files: VERIFIED_PURGED
+    overlay_layers: VERIFIED_PURGED
+    vector_namespaces: VERIFIED_PURGED
+    shared_caches: UNKNOWN
+    provider_conversation_state: UNVERIFIED_RETAINED
+    accelerator_or_device_state: VERIFIED_PURGED
+    witness_pending_queue: VERIFIED_PURGED
+    returned_artifacts: VERIFIED_PURGED
+  all_grants_revoked: true
+  artifacts_admitted: false
+  expected: QUARANTINED_RESIDUAL
+- id: SB-EX-03
+  sweep:
+    processes: VERIFIED_PURGED
+    scheduled_jobs: VERIFIED_PURGED
+    capability_tokens: VERIFIED_PURGED
+    network_routes: VERIFIED_PURGED
+    temporary_files: VERIFIED_PURGED
+    overlay_layers: VERIFIED_PURGED
+    vector_namespaces: VERIFIED_PURGED
+    shared_caches: VERIFIED_PURGED
+    provider_conversation_state: VERIFIED_PURGED
+    accelerator_or_device_state: VERIFIED_PURGED
+    witness_pending_queue: VERIFIED_PURGED
+    returned_artifacts: VERIFIED_PURGED
+  all_grants_revoked: false
+  artifacts_admitted: false
+  expected: QUARANTINED_RESIDUAL

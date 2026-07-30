@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schemas/remote-witness-config.schema.json",
+  "title": "Katy M4 remote witness server configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "lineage_id",
+    "node_binding",
+    "listen_host",
+    "listen_port",
+    "store_path",
+    "signing_provider",
+    "tls",
+    "hash_only_payload",
+    "verify_full_chain_on_startup",
+    "allow_lookup",
+    "allow_latest"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": 1
+    },
+    "lineage_id": {
+      "const": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782"
+    },
+    "node_binding": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "listen_host": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 253
+    },
+    "listen_port": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "store_path": {
+      "type": "string",
+      "pattern": "^/var/lib/katy-remote-witness/"
+    },
+    "signing_provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "public_key_path"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "independent_software_key",
+            "physical_hardware_key"
+          ]
+        },
+        "private_key_path": {
+          "type": "string",
+          "pattern": "^/etc/katy-remote-witness/"
+        },
+        "public_key_path": {
+          "type": "string",
+          "pattern": "^/etc/katy-remote-witness/"
+        }
+      }
+    },
+    "tls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "certificate_path",
+        "private_key_path",
+        "ca_certificate_path",
+        "server_certificate_sha256",
+        "allowed_client_certificate_sha256",
+        "minimum_version"
+      ],
+      "properties": {
+        "certificate_path": {
+          "type": "string",
+          "pattern": "^/etc/katy-remote-witness/"
+        },
+        "private_key_path": {
+          "type": "string",
+          "pattern": "^/etc/katy-remote-witness/"
+        },
+        "ca_certificate_path": {
+          "type": "string",
+          "pattern": "^/etc/katy-remote-witness/"
+        },
+        "server_certificate_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "allowed_client_certificate_sha256": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "minimum_version": {
+          "const": "TLSv1.3"
+        }
+      }
+    },
+    "hash_only_payload": {
+      "const": true
+    },
+    "verify_full_chain_on_startup": {
+      "const": true
+    },
+    "allow_lookup": {
+      "const": true
+    },
+    "allow_latest": {
+      "const": true
+    }
+  }
+}

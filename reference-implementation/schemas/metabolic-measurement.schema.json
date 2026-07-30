@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schema/metabolic-measurement.schema.json",
+  "title": "Metabolic Measurement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "measurement_id",
+    "energy_status",
+    "incremental_energy_j",
+    "weighted_latency_ms",
+    "entropy_prior_bits",
+    "entropy_post_bits",
+    "lost_verified_goodput_bits",
+    "window_seconds"
+  ],
+  "properties": {
+    "kind": {
+      "const": "metabolic-measurement"
+    },
+    "measurement_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "energy_status": {
+      "enum": [
+        "ENERGY_DIRECT",
+        "ENERGY_EXTERNAL_METER",
+        "ENERGY_VENDOR_TELEMETRY",
+        "ENERGY_PROXY_ONLY",
+        "ENERGY_UNAVAILABLE"
+      ]
+    },
+    "incremental_energy_j": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "weighted_latency_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "entropy_prior_bits": {
+      "type": "number",
+      "minimum": 0
+    },
+    "entropy_post_bits": {
+      "type": "number",
+      "minimum": 0
+    },
+    "lost_verified_goodput_bits": {
+      "type": "number",
+      "minimum": 0
+    },
+    "window_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "witness_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "energy_status": {
+            "const": "ENERGY_UNAVAILABLE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "incremental_energy_j": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "energy_status": {
+            "enum": [
+              "ENERGY_DIRECT",
+              "ENERGY_EXTERNAL_METER",
+              "ENERGY_VENDOR_TELEMETRY"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "incremental_energy_j": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  ]
+}

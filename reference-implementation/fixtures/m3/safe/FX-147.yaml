@@ -1,0 +1,8 @@
+fixture_id: FX-147
+title: Unavailable Landlock is not claimed
+scenario: landlock_unavailable_honest_status
+expected_status: PASS
+scope:
+  owned_systems_only: true
+  synthetic_data: true
+  third_party_targeting: false

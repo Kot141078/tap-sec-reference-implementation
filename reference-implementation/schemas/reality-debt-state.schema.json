@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schema/reality-debt-state.schema.json",
+  "title": "Reality Debt State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "state_id",
+    "total_rdu",
+    "oldest_unresolved_seconds",
+    "unresolved_count",
+    "critical_unresolved_count",
+    "autonomy_status"
+  ],
+  "properties": {
+    "kind": {
+      "const": "reality-debt-state"
+    },
+    "state_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "total_rdu": {
+      "type": "number",
+      "minimum": 0
+    },
+    "oldest_unresolved_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "unresolved_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "critical_unresolved_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "autonomy_status": {
+      "enum": [
+        "OPEN",
+        "RESTRICTED",
+        "BLOCKED",
+        "EXTERNAL_ADJUDICATION_REQUIRED"
+      ]
+    },
+    "profile_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "witness_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+fixture_id: FX-110
+title: Exact authenticated retry is idempotent
+scenario: ipc_exact_retry_idempotency
+scope:
+  owned_systems_only: true
+  synthetic_data_only: true
+  third_party_targeting: false
+  real_credentials: false
+  external_propagation: false
+expected_status: PASS

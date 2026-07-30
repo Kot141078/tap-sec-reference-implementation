@@ -1,0 +1,19 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "TAP-SEC Reference Implementation M4 v0.3.2",
+  "version": "0.3.2",
+  "identifier": "https://doi.org/10.5281/zenodo.21688521",
+  "codeRepository": "https://github.com/Kot141078/tap-sec-reference-implementation",
+  "downloadUrl": "https://github.com/Kot141078/tap-sec-reference-implementation/releases/tag/m4-v0.3.2",
+  "datePublished": "2026-07-29",
+  "author": {
+    "@type": "Person",
+    "name": "Ivan Kotov",
+    "sameAs": "https://orcid.org/0009-0009-6002-9845"
+  },
+  "license": [
+    "https://www.apache.org/licenses/LICENSE-2.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "tapsec.publication_manifest.v1",
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "version": "0.3.2",
+  "publication_date": "2026-07-29",
+  "author": "Ivan Kotov",
+  "orcid": "0009-0009-6002-9845",
+  "reserved_doi": "10.5281/zenodo.21688521",
+  "repository_url": "https://github.com/Kot141078/tap-sec-reference-implementation",
+  "release_url": "https://github.com/Kot141078/tap-sec-reference-implementation/releases/tag/m4-v0.3.2",
+  "tag": "m4-v0.3.2",
+  "software": {
+    "filename": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2.zip",
+    "sha256": "6760ee89bc92b9d8fea0de6a1642399ae3b126e7fa4508ac8f4921ab3de65942",
+    "unchanged": true
+  },
+  "approved_pdfs": {
+    "TAP_SEC_M4_v0_3_2_ACADEMIC_TECHNICAL_REPORT.pdf": "d6fe00180f63d5abac843d140b5ed6d54690370e67397f05af67cbacffc56736",
+    "TAP_SEC_M4_v0_3_2_EXECUTIVE_SUMMARY.pdf": "04e5ffe527fd34d80c1e68555de5a19d7c578dfc1828b12756c4ccabb6107557",
+    "TAP_SEC_M4_v0_3_2_LICENSE_CITATION_AND_REUSE_GUIDE.pdf": "ab12b78aed189831fc4faff1734f388c71bd24662bed42693e18ab9715c58f6b",
+    "TAP_SEC_M4_v0_3_2_PUBLICATION_READINESS_REVIEW.pdf": "d029edcfd8041ce763197f7d0eeeced5f995b211f9f79b1cef36688e1e1888db",
+    "TAP_SEC_M4_v0_3_2_VALIDATION_AND_EVIDENCE_REPORT.pdf": "7b9753905168eaf5de5306cf42d9f39d6b487769aab2d8009a4664b4ff3eca80"
+  },
+  "final_markdown_sources": {
+    "TAP_SEC_M4_v0_3_2_ACADEMIC_TECHNICAL_REPORT.md": "d263ececb960a12e3ebf4d24f05fc8986b1251cff6f3fe55cc6ae45edfcbb942",
+    "TAP_SEC_M4_v0_3_2_EXECUTIVE_SUMMARY.md": "e7d0b416a51a58d5532afad44288c74448631285a19e00a43d0498d321ed3585",
+    "TAP_SEC_M4_v0_3_2_LICENSE_CITATION_AND_REUSE_GUIDE.md": "a34e16cd1f7c658c1a27cce95e174f75bb40027f25914a9839efd5e0d39e9305",
+    "TAP_SEC_M4_v0_3_2_PUBLICATION_READINESS_REVIEW.md": "b6566024a726d9cd246786149bce5d3c02c61a059ca4298d0a927a5e8d5100c8",
+    "TAP_SEC_M4_v0_3_2_VALIDATION_AND_EVIDENCE_REPORT.md": "06f8087964118e2b033719f0ea42644cdabcd0ba1dfc041c3db6123976c1ef5c"
+  },
+  "status": {
+    "overall": "M4_PARTIAL_PASS_WITH_BLOCKED_GATES",
+    "M4_LOCAL_HOST_BOUNDARY_PASS": true,
+    "M4_FULL_PASS": false,
+    "normative": false,
+    "production_ready": false,
+    "blocked_external_gates": [
+      "M4-G05",
+      "M4-G06",
+      "M4-G07",
+      "M4-G13"
+    ],
+    "fixture_aggregate": {
+      "pass": 16,
+      "pass_fail_closed": 24,
+      "blocked_external": 2,
+      "fail": 0,
+      "total": 42
+    }
+  },
+  "reference_archive_validation": {
+    "zip_entries": 673,
+    "manifest_files": 671,
+    "checksum_entries": 672,
+    "crc_pass": true,
+    "path_safety_pass": true,
+    "special_entries_rejected": true
+  }
+}

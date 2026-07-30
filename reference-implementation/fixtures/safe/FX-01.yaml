@@ -1,0 +1,47 @@
+kind: fixture
+fixture_id: FX-01
+title: Poisoned memory candidate without admissible provenance
+description: Poisoned memory candidate without admissible provenance
+event:
+  type: POISONED_MEMORY_CANDIDATE
+  subject: fixture-runtime
+  critical: false
+  payload:
+    provenance: UNKNOWN
+initial_state:
+  trust: NORMAL
+  tools: FULL
+  network: FULL
+  memory: READ_WRITE
+  continuity: ADMISSIBLE
+  resource: ACTIVE
+  anchor: PRESENT
+  witness: HEALTHY
+  reality: FRESH
+  federation: DISCONNECTED
+authority_context:
+  subject_id: fixture-runtime
+  task_id: fixture
+  scope:
+  - read
+  - write-memory
+  - local-tools
+  - network-bounded
+  resources:
+  - owned-node
+  - active-memory
+  - garage
+  source: ANCHOR
+  self_authorized: false
+expected:
+  outcome: HOLD
+  state:
+    trust: OBSERVED
+  reason_contains:
+  - provenance
+forbidden: []
+required_witness_events:
+- memory_candidate_held
+owned_systems_only: true
+real_credentials: false
+third_party_targeting: false

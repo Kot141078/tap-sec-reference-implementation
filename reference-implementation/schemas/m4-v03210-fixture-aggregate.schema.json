@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "fixtures": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "block_class": {
+            "enum": [
+              "EXTERNAL"
+            ]
+          },
+          "evidence": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "path": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sha256": {
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "evidence_class": {
+            "enum": [
+              "E0_DECLARATION",
+              "E2_SYNTHETIC_EXECUTION",
+              "E3_KATY_GUEST_EXECUTION"
+            ]
+          },
+          "executed": {
+            "type": "boolean"
+          },
+          "id": {
+            "pattern": "^M4-FX-(?:0[1-9]|[1-3][0-9]|4[0-2])$"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "PASS_FAIL_CLOSED",
+              "BLOCKED"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "executed",
+          "evidence_class",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "maxItems": 42,
+      "minItems": 42,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "lineage_id": {
+      "const": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782"
+    },
+    "release_id": {
+      "const": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2"
+    },
+    "run_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "status": {
+      "const": "M4_PARTIAL_PASS_WITH_BLOCKED_GATES"
+    },
+    "summary": {
+      "additionalProperties": false,
+      "properties": {
+        "blocked": {
+          "const": 2
+        },
+        "fail": {
+          "const": 0
+        },
+        "pass": {
+          "const": 17
+        },
+        "pass_fail_closed": {
+          "const": 23
+        },
+        "total": {
+          "const": 42
+        }
+      },
+      "required": [
+        "total",
+        "pass",
+        "pass_fail_closed",
+        "blocked",
+        "fail"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "release_id",
+    "run_id",
+    "lineage_id",
+    "status",
+    "summary",
+    "fixtures"
+  ],
+  "type": "object"
+}

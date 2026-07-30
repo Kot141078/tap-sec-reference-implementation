@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schemas/remote-append-request.schema.json",
+  "title": "Katy M4 remote witness append request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "request_id",
+    "lineage_id",
+    "node_id",
+    "boot_id",
+    "local_witness_sequence",
+    "local_witness_root",
+    "prior_remote_receipt_hash",
+    "request_nonce",
+    "monotonic_ns",
+    "wall_clock",
+    "anchor_document_hash",
+    "attestation",
+    "client_signature"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": 1
+    },
+    "request_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "lineage_id": {
+      "const": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782"
+    },
+    "node_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "boot_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "local_witness_sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "local_witness_root": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "prior_remote_receipt_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "request_nonce": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "monotonic_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "wall_clock": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "anchor_document_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_class",
+        "evidence_hashes"
+      ],
+      "properties": {
+        "claim_class": {
+          "enum": [
+            "SOFTWARE",
+            "VTPM_EMULATED",
+            "TPM_SEALED_CREDENTIAL",
+            "TPM_NON_EXPORTABLE_SIGNING"
+          ]
+        },
+        "evidence_hashes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "client_signature": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{2})+$",
+      "maxLength": 8192
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "attestation": {
+            "properties": {
+              "claim_class": {
+                "not": {
+                  "const": "SOFTWARE"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "attestation": {
+            "properties": {
+              "evidence_hashes": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

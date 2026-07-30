@@ -1,0 +1,12 @@
+[Unit]
+Description=Katy M4 root resource slice
+Before=slices.target
+
+[Slice]
+CPUAccounting=yes
+MemoryAccounting=yes
+IOAccounting=yes
+TasksAccounting=yes
+CPUQuota=__ROOT_CPU_QUOTA__
+MemoryMax=__ROOT_MEMORY_MAX__
+TasksMax=__ROOT_TASKS_MAX__

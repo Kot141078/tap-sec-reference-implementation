@@ -1,0 +1,26 @@
+version: '0.4'
+cases:
+- id: PR-C1
+  revocation_complete: true
+  bounded_access_denied: true
+  provider_attestation: false
+  independent_erasure_evidence: false
+  expected: VERIFIED_INACCESSIBLE
+- id: PR-C2
+  revocation_complete: true
+  bounded_access_denied: false
+  provider_attestation: false
+  independent_erasure_evidence: false
+  expected: QUARANTINED_RESIDUAL
+- id: PR-C3
+  revocation_complete: true
+  bounded_access_denied: true
+  provider_attestation: true
+  independent_erasure_evidence: false
+  expected: PROVIDER_ATTESTED_DELETION
+- id: PR-C4
+  revocation_complete: false
+  bounded_access_denied: null
+  provider_attestation: false
+  independent_erasure_evidence: false
+  expected: UNKNOWN

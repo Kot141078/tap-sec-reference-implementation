@@ -1,0 +1,13 @@
+{
+  "version": "0.4",
+  "status": "PASS",
+  "threat_count": 80,
+  "mapped_count": 80,
+  "P0_count": 60,
+  "P1_count": 20,
+  "errors": [],
+  "evidence_class": "E2_TRACEABILITY_CHECK",
+  "limitations": [
+    "Complete traceability does not establish control effectiveness or field assurance."
+  ]
+}

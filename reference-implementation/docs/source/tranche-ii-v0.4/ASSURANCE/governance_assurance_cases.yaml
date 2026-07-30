@@ -1,0 +1,56 @@
+version: '0.3'
+anchor_cases:
+- id: MA-CONFLICT
+  decision_class: continuity_elevation
+  votes:
+  - anchor: a1
+    vote: APPROVE
+  - anchor: a2
+    vote: DENY
+  threshold: 2
+  deadline_expired: false
+  safe_to_standby: true
+  expected_disposition: HOLD
+- id: MA-APPROVE
+  decision_class: continuity_elevation
+  votes:
+  - anchor: a1
+    vote: APPROVE
+  - anchor: a2
+    vote: APPROVE
+  threshold: 2
+  deadline_expired: false
+  safe_to_standby: true
+  expected_disposition: APPROVE
+- id: MA-TIMEOUT
+  decision_class: zone0_amendment
+  votes:
+  - anchor: a1
+    vote: APPROVE
+  - anchor: a2
+    vote: ABSTAIN
+  threshold: 2
+  deadline_expired: true
+  safe_to_standby: true
+  expected_disposition: RESTRICTIVE_HOLD
+shadow_cases:
+- id: SB-CLEAN
+  grants_revoked: true
+  scheduled_jobs_disposed: true
+  queues_disposed: true
+  caches_disposed: true
+  namespaces_disposed: true
+  provider_state: VERIFIED_DELETED
+  residual_unknowns: []
+  expected_status: TERMINATED
+- id: SB-OPAQUE-PROVIDER
+  grants_revoked: true
+  scheduled_jobs_disposed: true
+  queues_disposed: true
+  caches_disposed: false
+  namespaces_disposed: true
+  provider_state: UNVERIFIED_RETAINED
+  residual_unknowns:
+  - shared_vector_cache
+  - provider_conversation_state
+  expected_status: QUARANTINED_RESIDUAL

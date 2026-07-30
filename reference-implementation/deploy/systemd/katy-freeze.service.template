@@ -1,0 +1,57 @@
+[Unit]
+Description=Katy M4 live owner freeze and staged re-entry service
+After=katy-coordinator.service
+Requires=katy-coordinator.service
+PartOf=katy-tapsec.target
+ConditionPathExists=/opt/katy/tapsec
+ConditionPathExists=/etc/katy/g10-owner-public-key.hex
+
+[Service]
+Type=simple
+User=katy-freeze
+Group=katy-freeze-rpc
+Slice=katy-trust.slice
+WorkingDirectory=/opt/katy/tapsec
+Environment=PYTHONPATH=/opt/katy/tapsec/src
+ExecStart=/usr/bin/python3 -m tapsec.m4.g10_service --socket /run/katy/freeze/control.sock --state-dir /var/lib/katy/freeze --run-id __RUN_ID__ --owner-public-key /etc/katy/g10-owner-public-key.hex --controller-uid 0
+Restart=on-failure
+RestartSec=2s
+UMask=0007
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+KeyringMode=private
+RemoveIPC=yes
+ReadOnlyPaths=/etc/katy /opt/katy
+ReadWritePaths=/var/lib/katy/freeze /run/katy/freeze /var/log/katy/freeze
+RuntimeDirectory=katy/freeze
+RuntimeDirectoryMode=0770
+StateDirectory=katy/freeze
+StateDirectoryMode=0700
+LogsDirectory=katy/freeze
+LogsDirectoryMode=0700
+TasksMax=64
+MemoryMax=128M
+CPUQuota=25%
+TimeoutStopSec=20s
+
+[Install]
+WantedBy=katy-tapsec.target

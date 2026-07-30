@@ -1,0 +1,102 @@
+{
+  "M4_FULL_PASS": false,
+  "M4_LOCAL_HOST_BOUNDARY_PASS": true,
+  "authoritative_predecessor": "katy_m4_20260725_162031",
+  "claim_boundary": {
+    "direct_joule_telemetry_claimed": false,
+    "full_m4_pass": false,
+    "normative": false,
+    "physical_remote_witness_claimed": false,
+    "physical_tpm_hsm_claimed": false,
+    "production_ready": false
+  },
+  "contractual_overall": "M4_PARTIAL_PASS_WITH_BLOCKED_GATES",
+  "external_blocked_gates": [
+    "M4-G05",
+    "M4-G06",
+    "M4-G07",
+    "M4-G13"
+  ],
+  "fixture_summary": {
+    "blocked_external": 2,
+    "blocked_fixture_ids": [
+      "M4-FX-14",
+      "M4-FX-38"
+    ],
+    "fail": 0,
+    "pass": 16,
+    "pass_fail_closed": 24,
+    "total": 42
+  },
+  "full_repository_wide_pytest_claimed": false,
+  "independent_execution": {
+    "PyYAML": "6.0.3",
+    "contract_bound_modules": 38,
+    "cryptography": "46.0.4",
+    "jsonschema": "4.26.0",
+    "junit_sha256": "60072f157dcaba77dfca6276211dd2dc864df565d69ec720fa33d3f9c8008c6b",
+    "log_sha256": "82482b52e11ca0f3e28ee92e286a78b081f628422f0026ab2cef161ff7303b54",
+    "pydantic": "2.13.4",
+    "pytest": "9.0.2",
+    "python": "3.13.5",
+    "tests_errors": 0,
+    "tests_failed": 0,
+    "tests_passed": 183,
+    "tests_skipped": 0,
+    "tests_total": 183
+  },
+  "independent_validators": {
+    "final_g14_release_validator": "PASS",
+    "protected_execution_surfaces": "7/7 PASS",
+    "protected_runtime_surfaces": "62/62 PASS",
+    "public_evidence_projection": "PASS",
+    "public_safety": "PASS",
+    "release_mode_source_surface": "PASS"
+  },
+  "independent_verdict": "PUBLICATION_READY_AS_IMMUTABLE_LOCAL_PARTIAL_RELEASE_ARTIFACT",
+  "non_blocking_owner_decisions_before_distribution": [
+    "LICENSE_NOTICE.md states that a final distribution license has not been selected.",
+    "The package is unsigned and not externally timestamped, as truthfully declared.",
+    "The retained GitHub Actions workflow is M2-focused; publish the tested ZIP as an immutable release asset unless a later metadata/CI revision is explicitly authorized."
+  ],
+  "notes": [
+    "The independent verdict covers the exact contract-bound 183-test publication profile, manifests, evidence bindings, public-safety boundary, and final validators.",
+    "No new VM, TPM, witness, energy, publication, promotion, or predecessor-changing action was performed during this review."
+  ],
+  "predecessor_changed": false,
+  "promotion_performed": false,
+  "public_release": {
+    "filename": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2.zip",
+    "fixture_reference_hash_failures": 0,
+    "fixture_reference_hashes_checked": 40,
+    "generated_cache_files": 0,
+    "internal_validation_hash_binding": "PASS",
+    "json_files_parsed": 143,
+    "package_manifest_failures": 0,
+    "package_manifest_records": 671,
+    "private_key_files_or_markers_detected": 0,
+    "public_summary_hash_binding": "PASS",
+    "qcow2_files": 0,
+    "regular_files": 673,
+    "sha256": "6760ee89bc92b9d8fea0de6a1642399ae3b126e7fa4508ac8f4921ab3de65942",
+    "sha256sum_failures": 0,
+    "sha256sum_records": 672,
+    "structured_parse_failures": 0,
+    "symlink_or_special_entries": 0,
+    "yaml_files_parsed": 154,
+    "zip_entries": 673
+  },
+  "publication_performed": false,
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "review_id": "M4_V0_3_2_FINAL_INDEPENDENT_PUBLICATION_READINESS_REVIEW",
+  "reviewed_at_utc": "2026-07-29T19:03:06.565211+00:00",
+  "run_id": "katy_m4_g14_publication_readiness_selftest_closure_20260729_173516",
+  "schema_version": 1,
+  "transfer": {
+    "sha256": "56dc6bccfebb166718e1e2c7b16b62f80339283c02ff55e83d66d7e156151982",
+    "sha256sum_failures": 0,
+    "sha256sum_records": 84,
+    "unsafe_or_special_entries": 0,
+    "zip_entries": 85
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "fixture_id": "M4-FX-42",
+  "preliminary": false,
+  "public_payload_included": true,
+  "raw_source_path_disclosed": false,
+  "schema_version": 1,
+  "source_artifact_sha256": "5befb3b0a81ad78769c072feba4ea105eafc5020a0b62d4d30407267753691b3",
+  "source_evidence_class": "E2_SYNTHETIC_EXECUTION",
+  "source_kind": "FRESH_G14_CLEAN_EXTRACTION",
+  "status": "PASS"
+}

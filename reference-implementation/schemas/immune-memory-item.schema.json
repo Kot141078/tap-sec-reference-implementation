@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schema/immune-memory-item.schema.json",
+  "title": "Immune Memory Item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "item_id",
+    "candidate_ref",
+    "locus_scope",
+    "response_profile",
+    "first_seen",
+    "last_confirmed",
+    "decay_policy",
+    "witness_ref",
+    "rollback_ref"
+  ],
+  "properties": {
+    "kind": {
+      "const": "immune-memory-item"
+    },
+    "item_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "candidate_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "locus_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "response_profile": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "false_positive_history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "first_seen": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_confirmed": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decay_policy": {
+      "enum": [
+        "GRADUAL",
+        "REVIEW",
+        "FIXED"
+      ]
+    },
+    "witness_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rollback_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "active": {
+      "type": "boolean"
+    },
+    "raw_garage_object_ref": {
+      "const": null
+    }
+  }
+}

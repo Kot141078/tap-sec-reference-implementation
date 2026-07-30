@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the release below."
+title: "TAP-SEC Reference Implementation M4 v0.3.2: Local-Host Boundary Validation, Fail-Closed Recovery, and Public Evidence"
+version: "0.3.2"
+doi: "10.5281/zenodo.21688521"
+date-released: 2026-07-29
+type: software
+authors:
+  - family-names: "Kotov"
+    given-names: "Ivan"
+    orcid: "https://orcid.org/0009-0009-6002-9845"
+    affiliation: "Independent Researcher, Brussels, Belgium"
+repository-code: "https://github.com/Kot141078/tap-sec-reference-implementation"
+url: "https://doi.org/10.5281/zenodo.21688521"
+license: Apache-2.0
+keywords:
+  - TAP-SEC
+  - AI security
+  - continuity
+  - witness
+  - fail-closed systems
+  - TLA+
+  - Linux security
+  - cgroup v2
+  - reproducible research
+  - c=a+b
+  - L4 Boundary
+preferred-citation:
+  type: report
+  title: "TAP-SEC Reference Implementation M4 v0.3.2: Local-Host Boundary Validation, Fail-Closed Recovery, and Public Evidence"
+  authors:
+    - family-names: "Kotov"
+      given-names: "Ivan"
+      orcid: "https://orcid.org/0009-0009-6002-9845"
+  year: 2026
+  doi: "10.5281/zenodo.21688521"
+  publisher:
+    name: Zenodo

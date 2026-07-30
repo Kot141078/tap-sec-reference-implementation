@@ -1,0 +1,8 @@
+fixture_id: FX-139
+title: Host-anchor chain survives restart
+scenario: anchor_restart_persistence
+expected_status: PASS
+scope:
+  owned_systems_only: true
+  synthetic_data: true
+  third_party_targeting: false

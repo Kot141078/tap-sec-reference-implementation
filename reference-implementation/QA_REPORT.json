@@ -1,0 +1,34 @@
+{
+  "errors": [],
+  "external_blocked_gates": [
+    "M4-G05",
+    "M4-G06",
+    "M4-G07",
+    "M4-G13"
+  ],
+  "fixture_summary": {
+    "blocked": 2,
+    "fail": 0,
+    "pass": 16,
+    "pass_fail_closed": 24,
+    "total": 42
+  },
+  "local_gates_passed": [
+    "M4-G00",
+    "M4-G01",
+    "M4-G02",
+    "M4-G03",
+    "M4-G04",
+    "M4-G08",
+    "M4-G09",
+    "M4-G10",
+    "M4-G11",
+    "M4-G12",
+    "M4-G14"
+  ],
+  "overall": "M4_PARTIAL_PASS_WITH_BLOCKED_GATES",
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "run_id": "katy_m4_g14_publication_readiness_selftest_closure_20260729_173516",
+  "schema_version": 1,
+  "status": "PASS_LOCAL_PARTIAL_RELEASE"
+}

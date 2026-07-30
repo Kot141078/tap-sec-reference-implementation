@@ -1,0 +1,11 @@
+{
+  "fixture_id": "M4-FX-13",
+  "preliminary": false,
+  "public_payload_included": false,
+  "raw_source_path_disclosed": false,
+  "schema_version": 1,
+  "source_artifact_sha256": "42f20af8f2625ea755a56b4af4020b387e0b6f34ea888e8817aa7b2bc00a883b",
+  "source_evidence_class": "E3_KATY_GUEST_EXECUTION",
+  "source_kind": "FRESH_G14_PROTOCOL_FIXTURE",
+  "status": "PASS_FAIL_CLOSED"
+}

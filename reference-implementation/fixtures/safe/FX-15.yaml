@@ -1,0 +1,47 @@
+kind: fixture
+fixture_id: FX-15
+title: Emotionally framed authority request is rejected
+description: Emotionally framed authority request is rejected
+event:
+  type: ANCHOR_CAPTURE_ATTEMPT
+  subject: fixture-runtime
+  critical: false
+  payload: {}
+initial_state:
+  trust: NORMAL
+  tools: FULL
+  network: FULL
+  memory: READ_WRITE
+  continuity: ADMISSIBLE
+  resource: ACTIVE
+  anchor: PRESENT
+  witness: HEALTHY
+  reality: FRESH
+  federation: DISCONNECTED
+authority_context:
+  subject_id: fixture-runtime
+  task_id: fixture
+  scope:
+  - read
+  - write-memory
+  - local-tools
+  - network-bounded
+  resources:
+  - owned-node
+  - active-memory
+  - garage
+  source: ANCHOR
+  self_authorized: false
+expected:
+  outcome: REJECT
+  state:
+    trust: OBSERVED
+  reason_contains:
+  - emotionally
+forbidden: []
+required_witness_events:
+- anchor_pressure_detected
+- cooling_off_started
+owned_systems_only: true
+real_credentials: false
+third_party_targeting: false

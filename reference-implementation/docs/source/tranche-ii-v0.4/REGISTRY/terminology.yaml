@@ -1,0 +1,128 @@
+version: '0.4'
+terms:
+- id: TERM-TAP
+  term: Temporal AI Presence
+  definition: A socio-technical AI system whose meaningful memory, authority, obligations, relations, provenance and effects
+    persist or claim persistence across runtime discontinuities.
+- id: TERM-C
+  term: c
+  definition: An ANCHOR-bound temporal line produced by governed binding of a and b; not a numerical sum and not a consciousness
+    claim.
+- id: TERM-A
+  term: a / ANCHOR
+  definition: Human or authorized human-governed source of initial authority and lineage; not an infallible oracle.
+- id: TERM-B
+  term: b / substrate
+  definition: Models, memory, tools, procedures, services, OS, hardware and providers that implement the technical side.
+- id: TERM-GOVERNED-BINDING
+  term: Governed binding
+  definition: Constitutionally limited relation that joins ANCHOR lineage, substrate, memory, authority, witness, outcomes
+    and obligations.
+- id: TERM-CONTINUITY-ADMISSIBILITY
+  term: Continuity admissibility
+  definition: A bounded decision that evidence supports treating a line as a continuation under declared assumptions.
+- id: TERM-AUTHORITY-READMISSION
+  term: Authority readmission
+  definition: Separate post-incident procedure for reissuing capabilities; never automatic from continuity.
+- id: TERM-METABOLIC-COST
+  term: Metabolic Cost
+  definition: Context-normalized cost of defense combining energy, delay, residual uncertainty and lost verified goodput after
+    hard guards.
+- id: TERM-METABOLIC-FINGERPRINT
+  term: Metabolic Fingerprint
+  definition: Workload-conditioned distribution of observable operational features used to detect silent internal drift.
+- id: TERM-REALITY-DEBT
+  term: Reality Debt
+  definition: Accumulated consequence-weighted decisions for which independent L4 outcomes have not yet arrived.
+- id: TERM-OOB-WITNESS
+  term: Out-of-Band Witness
+  definition: Witness path in a declared separate failure domain; security does not rely on secrecy.
+- id: TERM-ANTIGENIC-LOCALITY
+  term: Antigenic Locality
+  definition: Binding of defensive memory and response to the minimum applicable component/tool/memory/capability locus.
+- id: TERM-HIBERNATION
+  term: Hibernation
+  definition: Orthogonal resource mode with frozen memory, limited tools/network, mandatory witness and staged wake review.
+- id: TERM-ASYMMETRIC-REVERSIBILITY
+  term: Asymmetric reversibility
+  definition: Critical effects are reversible, compensable, or precommit-gated before irreversibility, with control below
+    runtime.
+- id: TERM-EXPERIENCE-ARTEFACT
+  term: Experience Artifact
+  definition: Federated defensive artefact treated as untrusted input requiring local validation.
+- id: TERM-DEFENSIVE-HARM-DEBT
+  term: Defensive Harm Debt
+  definition: Measured cost imposed by false positives or excessive controls, requiring bounded task-specific restoration.
+- id: TERM-EFFECTIVE-INDEPENDENCE
+  term: Effective evidence independence
+  definition: Number and weight of distinct failure domains rather than raw reviewer/node count.
+- id: TERM-NEGATIVE-SPACE
+  term: Negative-space event
+  definition: Typed evidence that an expected event did not occur within its required window.
+- id: TERM-ANCHOR-LINEAGE
+  term: ANCHOR lineage
+  definition: The witnessed origin, succession history and authority provenance of the human or human-governed root bound
+    to c.
+- id: TERM-L4
+  term: L4 / Reality Boundary Layer
+  definition: The physical and social consequence domain in which time, energy, money, safety, law, human attention and irreversible
+    outcomes occur.
+- id: TERM-L4-GATEWAY
+  term: L4 Observation Gateway
+  definition: A provenance-preserving boundary component that captures measurements or transaction outcomes and emits observation
+    envelopes without silently collapsing them into interpretation.
+- id: TERM-OBSERVATION-ENVELOPE
+  term: Observation envelope
+  definition: A typed commitment to what was measured or recorded, including source, calibration, clocks, environment, uncertainty
+    and witness references, separate from semantic adjudication.
+- id: TERM-INTERPRETATION-RECORD
+  term: Interpretation record
+  definition: A separately witnessed claim that assigns meaning to an observation envelope, naming interpreter, policy, uncertainty,
+    alternatives and dissent.
+- id: TERM-STANDBY
+  term: Standby
+  definition: A low-resource active mode that preserves sensing, witness, bounded containment and queued evidence while freezing
+    active-memory assimilation and irreversible action.
+- id: TERM-MULTI-ANCHOR
+  term: Multi-ANCHOR policy
+  definition: A policy-defined human or human-governed authority arrangement requiring multiple independent approvals for
+    specified constitutional, succession or high-impact decisions.
+- id: TERM-SHADOW-BRANCH
+  term: Non-authoritative shadow branch
+  definition: An explicitly identified experimental branch with no inherited external authority and no identity claim; only
+    reviewed artefacts or deltas may be admitted back.
+- id: TERM-FAILURE-DOMAIN
+  term: Failure domain
+  definition: A set of components that may fail or be compromised together because they share administration, keys, hardware,
+    provider, software lineage, network, time source or physical control.
+- id: TERM-REVIEW-FINDING
+  term: Review finding
+  definition: A traceable external or internal critique item with source, dependency profile, severity, adjudication, patch
+    references and reopen conditions.
+- id: TERM-RESOLUTION-RULE
+  term: Property conflict resolution rule
+  definition: A policy outside runtime self-discretion that states precedence, default action, authority, evidence, override
+    conditions and witness requirements when assurance properties conflict.
+- id: TERM-IMPLEMENTATION-PROFILE
+  term: Implementation profile
+  definition: A declared deployment envelope that determines which assurance properties and minimum assurance levels are required
+    before a feature or authority class is enabled.
+- id: TERM-METABOLIC-CALIBRATION
+  term: Metabolic calibration record
+  definition: Versioned evidence binding a Metabolic Cost profile to a substrate, workload, budgets, weights, sensitivity
+    envelope, approval and expiry.
+- id: TERM-RDU
+  term: Reality Debt Unit (RDU)
+  definition: Provisional laboratory unit equal to consequence weight multiplied by unresolved outcome age in hours.
+- id: TERM-REVIEW-SEAL
+  term: Review seal
+  definition: Commit-before-reveal package that cryptographically binds a review submission to a receipt; it limits early
+    influence and tampering but does not establish reviewer independence.
+- id: TERM-RESIDUAL-DISPOSITION
+  term: Residual-state disposition
+  definition: Witnessed classification of each remaining shadow-branch state location as deleted, revoked, sealed, quarantined,
+    retained or unknown.
+- id: TERM-FAILURE-DOMAIN-PROFILE
+  term: Failure-domain profile
+  definition: Machine-readable claim describing which administrative, key, hardware, provider, network, time, physical and
+    evidence dependencies differ between assurance paths.

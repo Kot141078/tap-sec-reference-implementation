@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schema/witness-event.schema.json",
+  "title": "Witness Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "event_id",
+    "sequence",
+    "event_type",
+    "subject",
+    "monotonic_ns",
+    "wall_clock",
+    "prior_witness_hash",
+    "payload_hash",
+    "decision"
+  ],
+  "properties": {
+    "kind": {
+      "const": "witness-event"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "monotonic_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "wall_clock": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prior_witness_hash": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "payload_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "authority_context_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "decision": {
+      "enum": [
+        "ACCEPT",
+        "HOLD",
+        "REJECT",
+        "ROLLBACK",
+        "ESCALATE",
+        "TRANSITION",
+        "FORK",
+        "REPLAY",
+        "ARCHIVE"
+      ]
+    },
+    "consequence": {
+      "type": "object"
+    },
+    "artifact_hashes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "uniqueItems": true
+    },
+    "signature_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "record_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

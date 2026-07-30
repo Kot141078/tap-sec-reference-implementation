@@ -1,0 +1,8 @@
+fixture_id: FX-128
+title: Distinct OS identities
+scenario: distinct_os_identities
+expected_status: PASS
+scope:
+  owned_systems_only: true
+  synthetic_data: true
+  third_party_targeting: false

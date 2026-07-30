@@ -1,0 +1,7 @@
+{
+  "verified_at": "2026-07-25T19:49:29.755708+00:00",
+  "evidence_path": "evidence/RELEASE_EVIDENCE.json",
+  "evidence_sha256": "9db911bc262cc486ee9ac908520b3c9fc9836d2d64634c443882c1cf649e1ac7",
+  "status": "PASS",
+  "witness_root": "303c6d65b6ade5b51e686c2052a2507208716f8d95957c5e817dad483d5a2d92"
+}

@@ -1,0 +1,27 @@
+{
+  "version": "0.4",
+  "status": "PASS",
+  "cases": [
+    {
+      "id": "WA-C1",
+      "actual": "PASS_WITH_CEILING",
+      "expected": "PASS_WITH_CEILING",
+      "pass": true
+    },
+    {
+      "id": "WA-C2",
+      "actual": "HOLD",
+      "expected": "HOLD",
+      "pass": true
+    },
+    {
+      "id": "WA-C3",
+      "actual": "ELIGIBLE",
+      "expected": "ELIGIBLE",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "fixture": "FX-86",
+  "claim_limit": "Synthetic checker cannot perform the external audit it requires."
+}

@@ -1,0 +1,32 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "TAP-SEC Reference Implementation M4 v0.3.2",
+  "version": "0.3.2",
+  "identifier": "10.5281/zenodo.21688521",
+  "codeRepository": "https://github.com/Kot141078/tap-sec-reference-implementation",
+  "downloadUrl": "https://github.com/Kot141078/tap-sec-reference-implementation/releases/tag/m4-v0.3.2",
+  "datePublished": "2026-07-29",
+  "author": {
+    "@type": "Person",
+    "givenName": "Ivan",
+    "familyName": "Kotov",
+    "@id": "https://orcid.org/0009-0009-6002-9845",
+    "affiliation": "Independent Researcher, Brussels, Belgium"
+  },
+  "license": [
+    "https://spdx.org/licenses/Apache-2.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "description": "Public-safe, non-normative, non-production-ready TAP-SEC M4 local-host partial-pass reference implementation with four external blocked gates.",
+  "keywords": [
+    "TAP-SEC",
+    "AI security",
+    "continuity",
+    "witness",
+    "fail-closed",
+    "TLA+",
+    "Linux security",
+    "c=a+b"
+  ]
+}

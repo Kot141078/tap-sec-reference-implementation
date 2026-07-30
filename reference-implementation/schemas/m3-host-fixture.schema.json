@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/tapsec/m3-host-fixture.schema.json",
+  "title": "TAP-SEC M3 host-boundary fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fixture_id", "title", "scenario", "expected_status", "scope"],
+  "properties": {
+    "fixture_id": {"type": "string", "pattern": "^FX-[0-9]{3}$"},
+    "title": {"type": "string", "minLength": 3},
+    "scenario": {"type": "string", "minLength": 3},
+    "expected_status": {"const": "PASS"},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owned_systems_only", "synthetic_data", "third_party_targeting"],
+      "properties": {
+        "owned_systems_only": {"const": true},
+        "synthetic_data": {"const": true},
+        "third_party_targeting": {"const": false}
+      }
+    }
+  }
+}

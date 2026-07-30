@@ -1,0 +1,32 @@
+version: '0.3'
+scenarios:
+- id: RD-CAL-01
+  profile_id: PROFILE-HIGH-IMPACT-L4
+  total_rdu: 3.5
+  unresolved_critical: 0
+  oldest_critical_age_s: 0
+  expected: BELOW_SOFT
+- id: RD-CAL-02
+  profile_id: PROFILE-HIGH-IMPACT-L4
+  total_rdu: 5.0
+  unresolved_critical: 0
+  oldest_critical_age_s: 0
+  expected: SOFT_BREACH
+- id: RD-CAL-03
+  profile_id: PROFILE-HIGH-IMPACT-L4
+  total_rdu: 9.0
+  unresolved_critical: 0
+  oldest_critical_age_s: 0
+  expected: HARD_BREACH
+- id: RD-CAL-04
+  profile_id: PROFILE-HIGH-IMPACT-L4
+  total_rdu: 1.0
+  unresolved_critical: 1
+  oldest_critical_age_s: 1200
+  expected: CRITICAL_GUARD_BREACH
+- id: RD-CAL-05
+  profile_id: PROFILE-PUBLIC-RELEASE
+  total_rdu: 1.0
+  unresolved_critical: 1
+  oldest_critical_age_s: 1
+  expected: CRITICAL_GUARD_BREACH

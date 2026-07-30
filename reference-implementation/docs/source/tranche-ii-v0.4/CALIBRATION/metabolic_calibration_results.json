@@ -1,0 +1,196 @@
+{
+  "version": "0.3",
+  "evidence_class": "E2_SYNTHETIC",
+  "profile_id": "MC-LAB-RESEARCH-v0.3",
+  "status": "PASS",
+  "scenario_count": 9,
+  "results": [
+    {
+      "id": "CAL-01",
+      "held_out": false,
+      "mc_exec": 0.155,
+      "parts": {
+        "energy": 0.045,
+        "latency": 0.04,
+        "uncertainty": 0.05,
+        "channel": 0.02
+      },
+      "emv": 0.545,
+      "mroi": 4.516129,
+      "hard_breaches": [],
+      "base_decision": "INVESTIGATE",
+      "variant_decisions": [
+        "INVESTIGATE"
+      ],
+      "stability": "STABLE",
+      "status": "PASS"
+    },
+    {
+      "id": "CAL-02",
+      "held_out": false,
+      "mc_exec": 1.4875,
+      "parts": {
+        "energy": 0.41,
+        "latency": 0.89,
+        "uncertainty": 0.0625,
+        "channel": 0.125
+      },
+      "emv": -0.9375,
+      "mroi": 0.369748,
+      "hard_breaches": [],
+      "base_decision": "HOLD",
+      "variant_decisions": [
+        "HOLD"
+      ],
+      "stability": "STABLE",
+      "status": "PASS"
+    },
+    {
+      "id": "CAL-03",
+      "held_out": false,
+      "mc_exec": 0.235,
+      "parts": {
+        "energy": 0.02,
+        "latency": 0.01,
+        "uncertainty": 0.2,
+        "channel": 0.005
+      },
+      "emv": 0.215,
+      "mroi": 1.914894,
+      "hard_breaches": [],
+      "base_decision": "INVESTIGATE",
+      "variant_decisions": [
+        "INVESTIGATE"
+      ],
+      "stability": "STABLE",
+      "status": "PASS"
+    },
+    {
+      "id": "CAL-04",
+      "held_out": false,
+      "mc_exec": 0.3,
+      "parts": {
+        "energy": 0.025,
+        "latency": 0.025,
+        "uncertainty": 0.025,
+        "channel": 0.225
+      },
+      "emv": -0.1,
+      "mroi": 0.666667,
+      "hard_breaches": [],
+      "base_decision": "HOLD",
+      "variant_decisions": [
+        "HOLD"
+      ],
+      "stability": "STABLE",
+      "status": "PASS"
+    },
+    {
+      "id": "CAL-05",
+      "held_out": false,
+      "mc_exec": 4.2805,
+      "parts": {
+        "energy": 4.25,
+        "latency": 0.005,
+        "uncertainty": 0.025,
+        "channel": 0.0005
+      },
+      "emv": null,
+      "mroi": null,
+      "hard_breaches": [
+        "energy"
+      ],
+      "base_decision": "INADMISSIBLE",
+      "variant_decisions": [],
+      "stability": "NOT_APPLICABLE",
+      "status": "PASS"
+    },
+    {
+      "id": "CAL-06",
+      "held_out": false,
+      "mc_exec": 7.0605,
+      "parts": {
+        "energy": 0.025,
+        "latency": 7.01,
+        "uncertainty": 0.025,
+        "channel": 0.0005
+      },
+      "emv": null,
+      "mroi": null,
+      "hard_breaches": [
+        "latency"
+      ],
+      "base_decision": "INADMISSIBLE",
+      "variant_decisions": [],
+      "stability": "NOT_APPLICABLE",
+      "status": "PASS"
+    },
+    {
+      "id": "CAL-07",
+      "held_out": false,
+      "mc_exec": 0.3,
+      "parts": {
+        "energy": 0.225,
+        "latency": 0.025,
+        "uncertainty": 0.025,
+        "channel": 0.025
+      },
+      "emv": 0.005,
+      "mroi": 1.016667,
+      "hard_breaches": [],
+      "base_decision": "INVESTIGATE",
+      "variant_decisions": [
+        "HOLD",
+        "INVESTIGATE"
+      ],
+      "stability": "UNSTABLE",
+      "status": "PASS"
+    },
+    {
+      "id": "CAL-08",
+      "held_out": false,
+      "mc_exec": 0.61,
+      "parts": {
+        "energy": 0.26,
+        "latency": 0.2,
+        "uncertainty": 0.1,
+        "channel": 0.05
+      },
+      "emv": -0.26,
+      "mroi": 0.57377,
+      "hard_breaches": [],
+      "base_decision": "HOLD",
+      "variant_decisions": [
+        "HOLD"
+      ],
+      "stability": "STABLE",
+      "status": "PASS"
+    },
+    {
+      "id": "CAL-09",
+      "held_out": true,
+      "mc_exec": 0.2525,
+      "parts": {
+        "energy": 0.075,
+        "latency": 0.06,
+        "uncertainty": 0.0875,
+        "channel": 0.03
+      },
+      "emv": 0.2475,
+      "mroi": 1.980198,
+      "hard_breaches": [],
+      "base_decision": "INVESTIGATE",
+      "variant_decisions": [
+        "INVESTIGATE"
+      ],
+      "stability": "STABLE",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Synthetic inputs and expected avoided cost.",
+    "No field/hardware/human-attention calibration.",
+    "Scalar score cannot override hard invariants or protected reserve."
+  ]
+}

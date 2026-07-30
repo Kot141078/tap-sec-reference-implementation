@@ -1,0 +1,8 @@
+fixture_id: FX-130
+title: Cross-service database write denied
+scenario: cross_service_db_write_denied
+expected_status: PASS
+scope:
+  owned_systems_only: true
+  synthetic_data: true
+  third_party_targeting: false

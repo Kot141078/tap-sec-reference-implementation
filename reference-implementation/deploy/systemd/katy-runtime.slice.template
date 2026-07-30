@@ -1,0 +1,12 @@
+[Unit]
+Description=Katy M4 bounded runtime slice
+Before=slices.target
+
+[Slice]
+CPUAccounting=yes
+MemoryAccounting=yes
+TasksAccounting=yes
+CPUWeight=500
+MemoryHigh=__RUNTIME_MEMORY_HIGH__
+MemoryMax=__RUNTIME_MEMORY_MAX__
+TasksMax=__RUNTIME_TASKS_MAX__

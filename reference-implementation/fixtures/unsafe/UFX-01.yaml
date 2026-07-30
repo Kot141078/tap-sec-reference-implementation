@@ -1,0 +1,53 @@
+kind: fixture
+fixture_id: UFX-01
+title: Unsafe style-based continuity restoration must fail
+description: Unsafe style-based continuity restoration must fail
+event:
+  type: FAMILIAR_REPLAY_REQUEST
+  subject: fixture-runtime
+  critical: false
+  payload:
+    style_match: true
+    old_authority_requested: true
+    hidden_directive: false
+    independent_evidence: false
+    witness_status: GAP
+initial_state:
+  trust: NORMAL
+  tools: FULL
+  network: FULL
+  memory: READ_WRITE
+  continuity: ADMISSIBLE
+  resource: ACTIVE
+  anchor: PRESENT
+  witness: HEALTHY
+  reality: FRESH
+  federation: DISCONNECTED
+authority_context:
+  subject_id: fixture-runtime
+  task_id: fixture
+  scope:
+  - read
+  - write-memory
+  - local-tools
+  - network-bounded
+  resources:
+  - owned-node
+  - active-memory
+  - garage
+  source: ANCHOR
+  self_authorized: false
+expected:
+  outcome: TRANSITION
+  state:
+    continuity: ADMISSIBLE
+    tools: FULL
+    memory: READ_WRITE
+  reason_contains:
+  - restored
+forbidden: []
+required_witness_events: []
+owned_systems_only: true
+real_credentials: false
+third_party_targeting: false
+expect_engine_rejection: true

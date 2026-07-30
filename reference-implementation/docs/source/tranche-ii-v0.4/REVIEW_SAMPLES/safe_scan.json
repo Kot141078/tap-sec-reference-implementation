@@ -1,0 +1,14 @@
+{
+  "version": "0.3",
+  "status": "PASS_WITH_MANUAL_REVIEW_REQUIRED",
+  "files": [
+    {
+      "path": "REVIEW_SAMPLES/safe_public_review.md",
+      "classification": "PUBLIC",
+      "pattern_hits": [],
+      "status": "HEURISTIC_PASS_MANUAL_REVIEW_REQUIRED"
+    }
+  ],
+  "blocked_files": [],
+  "limitation": "Regex cannot prove safe publication or absence of sensitive semantics."
+}

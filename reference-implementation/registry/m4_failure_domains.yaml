@@ -1,0 +1,62 @@
+version: '0.1'
+status: NON_NORMATIVE_REFERENCE_M4
+lineage_id: urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782
+domains:
+- id: M4-FD-GUEST-DISK
+  subject: Katy guest disk and local witness
+  independent_from:
+  - no other component by default
+  satisfiable_by:
+  - dedicated Katy-only disk image
+  positive_claim_requires:
+  - recorded disk UUID
+  - no non-Katy mount or backing state
+- id: M4-FD-VTPM
+  subject: Katy vTPM state
+  independent_from:
+  - guest disk when stored separately
+  not_independent_from:
+  - Liya physical host power
+  - Liya physical host administrator
+  positive_claim: VTPM_EMULATED
+- id: M4-FD-PHYSICAL-TPM
+  subject: physical hardware signing root
+  independent_from:
+  - ordinary guest software key custody
+  positive_claim_requires:
+  - physical TPM or HSM provenance
+  - non-exportable object attributes
+  - in-device sign and external verify evidence
+  - failed private export or migration
+  blocked_reason_when_absent: BLOCKED_NO_PHYSICAL_HARDWARE_ROOT
+- id: M4-FD-REMOTE-WITNESS
+  subject: append-only remote witness store
+  independent_from:
+  - Liya physical host power
+  - Liya physical host storage
+  - Katy guest disk
+  positive_claim_requires:
+  - owner-designated second physical node
+  - independent service identity, signing key and store
+  - mTLS client and server certificate pins
+  - physical failure-domain evidence
+  invalid_substitutes:
+  - process on Liya physical host
+  - container on Liya physical host
+  - VM on Liya physical host
+  blocked_reason_when_absent: BLOCKED_NO_DISTINCT_OWNED_REMOTE_NODE
+- id: M4-FD-DIRECT-ENERGY
+  subject: direct Joule telemetry
+  positive_claim_requires:
+  - RAPL, hwmon energy counter, supported device energy counter, or documented power integration
+  invalid_substitutes:
+  - CPU time
+  - utilization
+  - TDP
+  blocked_reason_when_absent: ENERGY_UNAVAILABLE
+classification_rules:
+  unknown_ownership: BLOCKED
+  missing_external_mechanism: BLOCKED
+  detected_safety_violation: FAIL
+  template_or_static_presence_only: NO_ENFORCEMENT_CLAIM
+  runtime_state_plus_negative_fixture: ENFORCED

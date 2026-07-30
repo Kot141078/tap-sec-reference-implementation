@@ -1,0 +1,19 @@
+version: '0.1'
+status: NON_NORMATIVE_REFERENCE_M2
+protocol:
+  - PREPARE_LOCAL_INTENT
+  - REQUEST_EXTERNAL_WITNESS
+  - VERIFY_SERVICE_SIGNED_RECEIPT
+  - RECHECK_BASE_VERSION_AND_HASH
+  - COMMIT_LOCAL_MUTATION
+  - PERSIST_LOCAL_EVENT
+failure_outcomes:
+  witness_unavailable: WITNESS_HOLD
+  crash_before_witness: RECOVERY_HOLD_ON_RESTART
+  crash_after_witness_before_commit: RECOVERY_HOLD_ON_RESTART
+  optimistic_version_conflict: CONFLICT_HOLD
+  owner_resolution: COMMIT_OR_ABORT
+forbidden:
+  - silent_commit_after_uncertain_delivery
+  - client_forged_witness_receipt
+  - automatic_recovery_hold_release

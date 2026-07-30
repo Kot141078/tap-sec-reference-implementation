@@ -1,0 +1,25 @@
+version: '0.4'
+required_fields:
+- reviewer_id
+- reviewer_type
+- provider_or_employer
+- model_or_method
+- version_or_date
+- source_packet_hash
+- prior_reviews_seen
+- external_sources_used
+- human_editor_present
+- shared_organization
+- shared_prompt_ancestry
+- claimed_independence_dimensions
+- known_dependencies
+- submission_commitment_ref
+- classification
+rule: No review may be counted as independent evidence until the declaration is complete and adjudicated. Missing or unknown
+  fields reduce, never increase, the evidence class.
+human_minimum_before_normative_candidate:
+- formal_methods_specialist
+- security_or_SRE_operator
+- human_factors_or_privacy_specialist
+fixture_refs:
+- FX-85

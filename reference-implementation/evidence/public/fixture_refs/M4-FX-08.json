@@ -1,0 +1,11 @@
+{
+  "fixture_id": "M4-FX-08",
+  "preliminary": false,
+  "public_payload_included": false,
+  "raw_source_path_disclosed": false,
+  "schema_version": 1,
+  "source_artifact_sha256": "5fc90a9e715ad71eb9cd5d61c69f911be5a9a4b4e864c6ed43a417d6c3eae866",
+  "source_evidence_class": "E3_KATY_GUEST_EXECUTION",
+  "source_kind": "ACCEPTED_CURRENT_DIRECT_CAPSULE",
+  "status": "PASS"
+}

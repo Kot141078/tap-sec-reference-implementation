@@ -1,0 +1,29 @@
+version: '0.1'
+status: NON_NORMATIVE_REFERENCE_M2
+transport: AF_UNIX
+network_listener: false
+isolation_profile: PROCESS_ONLY_SAME_OS_ACCOUNT
+services:
+  witness:
+    process: distinct
+    writable_store: data/witness.db
+    service_response_key: distinct_ed25519
+    record_signing_key: distinct_ed25519
+  state:
+    process: distinct
+    writable_store: data/state.db
+    depends_on: [witness]
+  authority:
+    process: distinct
+    writable_store: data/authority.db
+    depends_on: [witness]
+  memory:
+    process: distinct
+    writable_store: data/memory.db
+    depends_on: [witness]
+claim_boundary:
+  hostile_kernel_resistance: false
+  separate_os_accounts: false
+  a3_independence: false
+  a4_independence: false
+  external_audit_required: true

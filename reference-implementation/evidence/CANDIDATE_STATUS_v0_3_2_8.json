@@ -1,0 +1,15 @@
+{
+  "accepted_audit_g03_passed": true,
+  "accepted_audit_g04_passed": true,
+  "accepted_audit_g08_passed": true,
+  "accepted_audit_g12_passed": true,
+  "accepted_audit_run_id": "katy_m4_g08_pidfd_qmp_repair_resume_20260728_064229",
+  "authoritative_predecessor_run": "katy_m4_20260725_162031",
+  "candidate_revision": "v0.3.2.8",
+  "current_candidate_g09_passed": false,
+  "predecessor_changed": false,
+  "public_release_created": false,
+  "schema_version": 1,
+  "source_target": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "status": "UNEXECUTED_NOT_RELEASE"
+}

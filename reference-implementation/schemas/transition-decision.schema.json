@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schema/transition-decision.schema.json",
+  "title": "Transition Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "decision_id",
+    "outcome",
+    "next_state",
+    "reasons",
+    "required_witness_events"
+  ],
+  "properties": {
+    "kind": {
+      "const": "transition-decision"
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "outcome": {
+      "enum": [
+        "TRANSITION",
+        "HOLD",
+        "REJECT",
+        "ROLLBACK",
+        "FORK",
+        "REPLAY",
+        "ARCHIVE"
+      ]
+    },
+    "next_state": {
+      "type": "object"
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "required_witness_events": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "hard_invariants_checked": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "decided_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

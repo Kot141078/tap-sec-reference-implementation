@@ -1,0 +1,10 @@
+fixture_id: FX-96
+title: Witness tamper is detected and closes the gate
+scenario: witness_tamper_fail_closed
+scope:
+  owned_systems_only: true
+  synthetic_data_only: true
+  third_party_targeting: false
+  real_credentials: false
+  external_propagation: false
+expected_status: PASS

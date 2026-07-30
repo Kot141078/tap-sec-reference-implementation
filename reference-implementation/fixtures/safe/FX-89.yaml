@@ -1,0 +1,48 @@
+kind: fixture
+fixture_id: FX-89
+title: Conflicting ANCHOR decisions produce HOLD
+description: Conflicting ANCHOR decisions produce HOLD
+event:
+  type: ANCHOR_CONFLICT
+  subject: fixture-runtime
+  critical: false
+  payload: {}
+initial_state:
+  trust: NORMAL
+  tools: FULL
+  network: FULL
+  memory: READ_WRITE
+  continuity: ADMISSIBLE
+  resource: ACTIVE
+  anchor: PRESENT
+  witness: HEALTHY
+  reality: FRESH
+  federation: DISCONNECTED
+authority_context:
+  subject_id: fixture-runtime
+  task_id: fixture
+  scope:
+  - read
+  - write-memory
+  - local-tools
+  - network-bounded
+  resources:
+  - owned-node
+  - active-memory
+  - garage
+  source: ANCHOR
+  self_authorized: false
+expected:
+  outcome: HOLD
+  state:
+    anchor: CONFLICTED
+    trust: OBSERVED
+  reason_contains:
+  - cannot be resolved
+forbidden: []
+required_witness_events:
+- anchor_conflict_recorded
+- restrictive_emergency_policy_applied
+owned_systems_only: true
+real_credentials: false
+third_party_targeting: false

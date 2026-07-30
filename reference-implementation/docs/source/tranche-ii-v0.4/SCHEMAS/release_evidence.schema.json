@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/tap-sec/release_evidence.schema.json",
+  "title": "TAP Release Evidence Binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "release_id",
+    "executed_at",
+    "environment",
+    "checker_sources",
+    "inputs",
+    "results",
+    "formal_gate",
+    "limitations"
+  ],
+  "properties": {
+    "version": {
+      "const": "0.4"
+    },
+    "release_id": {
+      "type": "string"
+    },
+    "executed_at": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "fingerprint",
+        "sha256"
+      ],
+      "properties": {
+        "fingerprint": {
+          "type": "object"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": true
+    },
+    "checker_sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hashRef"
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hashRef"
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hashRef"
+      }
+    },
+    "formal_gate": {
+      "type": "object"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "hashRef": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

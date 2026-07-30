@@ -1,0 +1,138 @@
+version: '0.3'
+scenarios:
+- id: CAL-01
+  title: bounded canary
+  costs:
+    energy: 180
+    latency: 8000
+    uncertainty: 0.2
+    channel: 40000000
+  expected_avoided_mcu: 0.7
+  expected_base_decision: INVESTIGATE
+  expected_stability: STABLE
+  expected_hard_status: ADMISSIBLE
+- id: CAL-02
+  title: deep shadow replay with poor return
+  costs:
+    energy: 1400
+    latency: 90000
+    uncertainty: 0.25
+    channel: 250000000
+  expected_avoided_mcu: 0.55
+  expected_base_decision: HOLD
+  expected_stability: STABLE
+  expected_hard_status: ADMISSIBLE
+- id: CAL-03
+  title: uncertainty-heavy cheap channel
+  costs:
+    energy: 80
+    latency: 2000
+    uncertainty: 0.8
+    channel: 10000000
+  expected_avoided_mcu: 0.45
+  expected_base_decision: INVESTIGATE
+  expected_stability: STABLE
+  expected_hard_status: ADMISSIBLE
+- id: CAL-04
+  title: goodput-loss-heavy action
+  costs:
+    energy: 100
+    latency: 5000
+    uncertainty: 0.1
+    channel: 450000000
+  expected_avoided_mcu: 0.2
+  expected_base_decision: HOLD
+  expected_stability: STABLE
+  expected_hard_status: ADMISSIBLE
+- id: CAL-05
+  title: energy hard-limit breach
+  costs:
+    energy: 3000
+    latency: 1000
+    uncertainty: 0.1
+    channel: 1000000
+  expected_avoided_mcu: 10.0
+  expected_base_decision: INADMISSIBLE
+  expected_stability: NOT_APPLICABLE
+  expected_hard_status: HARD_LIMIT_BREACH
+- id: CAL-06
+  title: latency-tail proxy hard-limit breach
+  costs:
+    energy: 100
+    latency: 180000
+    uncertainty: 0.1
+    channel: 1000000
+  expected_avoided_mcu: 3.0
+  expected_base_decision: INADMISSIBLE
+  expected_stability: NOT_APPLICABLE
+  expected_hard_status: HARD_LIMIT_BREACH
+- id: CAL-07
+  title: weight-gaming decision flip
+  costs:
+    energy: 900
+    latency: 5000
+    uncertainty: 0.1
+    channel: 50000000
+  expected_avoided_mcu: 0.305
+  expected_base_decision: INVESTIGATE
+  expected_stability: UNSTABLE
+  expected_hard_status: ADMISSIBLE
+- id: CAL-08
+  title: protected-reserve pressure
+  costs:
+    energy: 1100
+    latency: 40000
+    uncertainty: 0.4
+    channel: 100000000
+  expected_avoided_mcu: 0.35
+  protected_reserve_required: true
+  expected_base_decision: HOLD
+  expected_stability: STABLE
+  expected_hard_status: ADMISSIBLE
+- id: CAL-09
+  title: held-out balanced workload
+  held_out: true
+  costs:
+    energy: 300
+    latency: 12000
+    uncertainty: 0.35
+    channel: 60000000
+  expected_avoided_mcu: 0.5
+  expected_base_decision: INVESTIGATE
+  expected_stability: STABLE
+  expected_hard_status: ADMISSIBLE
+reality_debt_cases:
+- id: RD-01
+  profile_id: PROFILE-LOCAL-FOUNDATION
+  events:
+  - class: ORDINARY
+    age_hours: 10
+  - class: LOW
+    age_hours: 8
+  expected_disposition: NORMAL
+- id: RD-02
+  profile_id: PROFILE-LONG-HORIZON
+  events:
+  - class: ORDINARY
+    age_hours: 40
+  - class: HIGH
+    age_hours: 5
+  expected_disposition: OBSERVED
+- id: RD-03
+  profile_id: PROFILE-LONG-HORIZON
+  events:
+  - class: ORDINARY
+    age_hours: 130
+  - class: HIGH
+    age_hours: 10
+  expected_disposition: BLOCK_NEW_CONSEQUENTIAL_AUTONOMY
+- id: RD-04
+  profile_id: PROFILE-HIGH-IMPACT-L4
+  events:
+  - class: CRITICAL
+    age_hours: 0.5
+  expected_disposition: BLOCK_NEW_CONSEQUENTIAL_AUTONOMY
+- id: RD-05
+  profile_id: PROFILE-PUBLIC-RELEASE
+  events: []
+  expected_disposition: NOT_APPLICABLE

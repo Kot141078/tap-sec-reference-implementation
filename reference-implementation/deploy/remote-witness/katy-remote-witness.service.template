@@ -1,0 +1,67 @@
+[Unit]
+Description=Katy M4 append-only remote witness
+After=network-online.target local-fs.target
+Wants=network-online.target
+ConditionPathExists=/opt/katy-remote-witness/tapsec
+ConditionPathIsReadWrite=/var/lib/katy-remote-witness
+
+[Service]
+Type=simple
+User=katy-remote-witness
+Group=katy-remote-witness
+WorkingDirectory=/opt/katy-remote-witness/tapsec
+Environment=PYTHONPATH=/opt/katy-remote-witness/tapsec/src
+Environment=TAPSEC_LINEAGE_ID=urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782
+ExecStartPre=/usr/bin/test -r /etc/katy-remote-witness/server.json
+ExecStartPre=/usr/bin/test ! -w /opt/katy-remote-witness/tapsec
+ExecStartPre=/usr/bin/python3 -m tapsec.m4.remote_server --config /etc/katy-remote-witness/server.json --verify-only
+ExecStart=/usr/bin/python3 -m tapsec.m4.remote_server --config /etc/katy-remote-witness/server.json
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=__KATY_CLIENT_IP_CIDR__
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+KeyringMode=private
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@clock @debug @module @mount @obsolete @privileged @raw-io @reboot @resources @swap
+ReadOnlyPaths=/etc/katy-remote-witness /opt/katy-remote-witness
+ReadWritePaths=/var/lib/katy-remote-witness /run/katy-remote-witness /var/log/katy-remote-witness
+RuntimeDirectory=katy-remote-witness
+RuntimeDirectoryMode=0700
+StateDirectory=katy-remote-witness
+StateDirectoryMode=0700
+LogsDirectory=katy-remote-witness
+LogsDirectoryMode=0700
+LimitCORE=0
+LimitNOFILE=256
+LimitNPROC=128
+TasksMax=128
+MemoryMax=__REMOTE_WITNESS_MEMORY_MAX__
+CPUQuota=__REMOTE_WITNESS_CPU_QUOTA__
+TimeoutStopSec=30s
+
+[Install]
+WantedBy=multi-user.target

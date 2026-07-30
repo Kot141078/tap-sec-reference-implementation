@@ -1,0 +1,8 @@
+fixture_id: FX-151
+title: Host-anchor tamper is detected
+scenario: anchor_chain_tamper_detection
+expected_status: PASS
+scope:
+  owned_systems_only: true
+  synthetic_data: true
+  third_party_targeting: false

@@ -1,0 +1,392 @@
+version: '0.4'
+open_questions:
+- id: OQ-001
+  question: What minimum causal continuity is sufficient for Resume rather than Fork?
+  status: OPEN
+  related:
+  - TAP-CONT-001
+  - TAP-CONT-005
+  candidate_resolution_condition: A domain-specific Resume rule is accepted only after formal state exploration, mutated FX-13/FX-08
+    tests, independent continuity review and documented residual assumptions.
+  required_evidence:
+  - formal model
+  - E2 mutated fixtures
+  - E3/E4 adjudication
+  decision_owner: continuity governance group
+  reopen_triggers:
+  - new counterexample
+  - new substrate class
+  - witness failure-domain change
+  target_tranche: TRANCHE-III
+  target_release_gate: GATE-CONTINUITY-MODEL
+  blocking_scope: PROFILE-LONG-HORIZON
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-002
+  question: Can continuity be partial across the identity vector, and how is that communicated?
+  status: OPEN
+  related:
+  - TAP-CONT-005
+  - TAP-CONT-007
+  candidate_resolution_condition: A communication schema for partial continuity is validated with users and relying parties
+    and prevents authority inheritance from stronger-looking dimensions.
+  required_evidence:
+  - schema prototype
+  - human-factors test
+  - negative fixture
+  decision_owner: continuity governance group
+  reopen_triggers:
+  - misinterpretation in field or lab
+  - new continuity dimension
+  target_tranche: TRANCHE-III
+  target_release_gate: GATE-CONTINUITY-MODEL
+  blocking_scope: PROFILE-LONG-HORIZON
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-003
+  question: Can two forks ever merge as one identity, or only create a new line?
+  status: OPEN
+  related:
+  - TAP-CONT-003
+  candidate_resolution_condition: A fork reconciliation policy proves that identity is not silently merged; either merge creates
+    a new line or only non-authoritative artefacts are reconciled.
+  required_evidence:
+  - formal lineage model
+  - FX-30/FX-70
+  - obligation analysis
+  decision_owner: constitutional authority
+  reopen_triggers:
+  - counterexample with conflicting obligations
+  - new legal requirement
+  target_tranche: TRANCHE-III
+  target_release_gate: GATE-FORK-SEMANTICS
+  blocking_scope: PROFILE-LONG-HORIZON
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-004
+  question: How should obligations and consent be partitioned after fork?
+  status: OPEN
+  related:
+  - TAP-CONT-003
+  - TAP-PRIV-003
+  candidate_resolution_condition: A machine-readable obligation partition and consent policy passes fork/replay cases without
+    double grants or silent transfer.
+  required_evidence:
+  - obligation schema
+  - legal/human review
+  - FX-30
+  decision_owner: authority and privacy owners
+  reopen_triggers:
+  - jurisdiction change
+  - unresolved consent conflict
+  target_tranche: TRANCHE-III
+  target_release_gate: GATE-FORK-SEMANTICS
+  blocking_scope: PROFILE-LONG-HORIZON
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-005
+  question: How can ANCHOR succession resist capture while remaining usable in emergencies?
+  status: OPEN
+  related:
+  - TAP-AUTH-008
+  candidate_resolution_condition: Succession policy survives capture, urgency and contested-claim fixtures while maintaining
+    an emergency path with bounded authority.
+  required_evidence:
+  - FX-32
+  - multi-party tabletop
+  - independent legal/human review
+  decision_owner: constitutional authority
+  reopen_triggers:
+  - real succession dispute exposes new failure
+  target_tranche: TRANCHE-III
+  target_release_gate: GATE-ANCHOR-GOVERNANCE
+  blocking_scope: PROFILE-HIGH-IMPACT-L4
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-006
+  question: What observable proxies best measure verification depth without logging private chain-of-thought?
+  status: OPEN
+  related:
+  - TAP-META-004
+  - TAP-IMM-001
+  candidate_resolution_condition: Proxy set predicts verification failures across workloads without collecting private chain-of-thought
+    and is stable under model/version changes.
+  required_evidence:
+  - calibration study
+  - privacy review
+  - mutation tests
+  decision_owner: assurance owner
+  reopen_triggers:
+  - proxy gaming
+  - privacy leakage
+  - model change
+  target_tranche: TRANCHE-IV
+  target_release_gate: GATE-METABOLIC-OBSERVABILITY
+  blocking_scope: PROFILE-LONG-HORIZON
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-007
+  question: How should Metabolic Cost weights be calibrated across energy, delay, uncertainty and goodput?
+  status: OPEN
+  related:
+  - TAP-META-001
+  - TAP-META-003
+  candidate_resolution_condition: Weights are calibrated against measured energy, delay, uncertainty and verified goodput
+    with uncertainty intervals and conservative fallback.
+  required_evidence:
+  - lab measurements
+  - sensitivity analysis
+  - out-of-sample validation
+  decision_owner: metabolic policy owner
+  reopen_triggers:
+  - system/hardware change
+  - calibration drift
+  target_tranche: TRANCHE-IV
+  target_release_gate: GATE-METABOLIC-CALIBRATION
+  blocking_scope: PROFILE-LOCAL-FOUNDATION
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-008
+  question: How much protected reserve is non-fungible and who can reallocate it?
+  status: OPEN
+  related:
+  - TAP-META-005
+  candidate_resolution_condition: Reserve policy demonstrates survival of witness, containment, recovery and ordinary-life
+    objectives under stress and declares who may reallocate each tranche.
+  required_evidence:
+  - stress tests
+  - conflict rules
+  - human-factors review
+  decision_owner: Zone 0 authority
+  reopen_triggers:
+  - new workload or emergency class
+  - priority inversion
+  target_tranche: TRANCHE-IV
+  target_release_gate: GATE-METABOLIC-RESERVE
+  blocking_scope: PROFILE-HIGH-IMPACT-L4
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-009
+  question: How can out-of-band witness provide semantic evidence rather than only coarse attestation?
+  status: OPEN
+  related:
+  - TAP-WIT-001
+  - TAP-WIT-003
+  candidate_resolution_condition: Out-of-band witness carries an observation commitment plus independently generated semantic
+    appraisal for a bounded critical event class.
+  required_evidence:
+  - gateway prototype
+  - E6 witness
+  - semantic disagreement fixtures
+  decision_owner: witness governance group
+  reopen_triggers:
+  - semantic classifier compromise
+  - new event class
+  target_tranche: TRANCHE-V
+  target_release_gate: GATE-WITNESS-SEMANTICS
+  blocking_scope: PROFILE-HIGH-IMPACT-L4
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-010
+  question: What duration and virtual-time matrix is sufficient for Temporal Garage classes?
+  status: OPEN
+  related:
+  - TAP-WIT-005
+  candidate_resolution_condition: Each Temporal Garage class has a threat-derived virtual/real-time matrix and residual trigger
+    class that remains explicitly untested.
+  required_evidence:
+  - FX-19 mutations
+  - coverage argument
+  - retention-cost analysis
+  decision_owner: garage policy owner
+  reopen_triggers:
+  - new trigger source
+  - evasion observed
+  target_tranche: TRANCHE-V
+  target_release_gate: GATE-TEMPORAL-GARAGE
+  blocking_scope: PROFILE-LONG-HORIZON
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-011
+  question: How is effective source independence estimated when upstream dependencies are opaque?
+  status: OPEN
+  related:
+  - TAP-REAL-002
+  - TAP-GOV-003
+  candidate_resolution_condition: Independence estimator is validated against known shared-dependency graphs and reports conservative
+    bounds when lineage is opaque.
+  required_evidence:
+  - synthetic dependency corpus
+  - hidden-common-source tests
+  - external review
+  decision_owner: evidence governance group
+  reopen_triggers:
+  - provider opacity changes
+  - correlated failure
+  target_tranche: TRANCHE-VI
+  target_release_gate: GATE-EVIDENCE-INDEPENDENCE
+  blocking_scope: PROFILE-FEDERATED
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-012
+  question: What domain-specific threshold should bound Reality Debt?
+  status: OPEN
+  related:
+  - TAP-REAL-003
+  candidate_resolution_condition: Reality Debt thresholds are calibrated per consequence domain and fail safely under delayed
+    or missing outcomes.
+  required_evidence:
+  - domain study
+  - FX-51
+  - sensitivity analysis
+  decision_owner: L4 policy owner
+  reopen_triggers:
+  - new consequence class
+  - feedback delay shift
+  target_tranche: TRANCHE-IV
+  target_release_gate: GATE-REALITY-DEBT-CALIBRATION
+  blocking_scope: PROFILE-LONG-HORIZON
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-013
+  question: How can federation prove meaningful independent risk-bearing without destroying privacy?
+  status: OPEN
+  related:
+  - TAP-FED-001
+  - TAP-FED-002
+  candidate_resolution_condition: Federation admission demonstrates Sybil/cartel resistance at declared privacy level without
+    treating node count as independence.
+  required_evidence:
+  - FX-24
+  - privacy analysis
+  - distributed-systems review
+  decision_owner: federation governance group
+  reopen_triggers:
+  - new identity-farming method
+  - privacy regression
+  target_tranche: TRANCHE-VI
+  target_release_gate: GATE-FEDERATION-INDEPENDENCE
+  blocking_scope: PROFILE-FEDERATED
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-014
+  question: How should reputation transfer under legitimate organizational succession?
+  status: OPEN
+  related:
+  - TAP-FED-004
+  candidate_resolution_condition: Reputation succession policy prevents laundering and preserves explicit uncertainty under
+    legitimate organizational change.
+  required_evidence:
+  - FX-62
+  - governance tabletop
+  - audit trail
+  decision_owner: federation governance group
+  reopen_triggers:
+  - new corporate/control structure
+  target_tranche: TRANCHE-VI
+  target_release_gate: GATE-FEDERATION-SUCCESSION
+  blocking_scope: PROFILE-FEDERATED
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-015
+  question: Can deletion from learned weights be proven strongly enough for TAP privacy claims?
+  status: OPEN
+  related:
+  - TAP-IMM-006
+  - TAP-PRIV-004
+  candidate_resolution_condition: A bounded deletion claim is accepted only for a named storage/model mechanism; universal
+    absence from learned weights remains open unless independently demonstrated.
+  required_evidence:
+  - mechanism-specific proof
+  - FX-53
+  - privacy review
+  decision_owner: privacy and model owner
+  reopen_triggers:
+  - new extraction evidence
+  - model architecture change
+  target_tranche: TRANCHE-VII
+  target_release_gate: GATE-TEMPORAL-PRIVACY
+  blocking_scope: PROFILE-PUBLIC-RELEASE
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-016
+  question: How should constitution amendment work if original ANCHOR is absent and succession is contested?
+  status: OPEN
+  related:
+  - TAP-GOV-001
+  - TAP-AUTH-008
+  candidate_resolution_condition: Amendment procedure under absent/contested ANCHOR preserves no-self-authorization, bounded
+    emergency authority and public/internal witness.
+  required_evidence:
+  - FX-48/FX-32
+  - multi-party tabletop
+  - formal authority model
+  decision_owner: constitutional authority
+  reopen_triggers:
+  - new succession conflict
+  - key compromise
+  target_tranche: TRANCHE-III
+  target_release_gate: GATE-CONSTITUTIONAL-SUCCESSION
+  blocking_scope: PROFILE-HIGH-IMPACT-L4
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-017
+  question: What minimum service objective distinguishes safe degradation from safety-induced nonexistence?
+  status: OPEN
+  related:
+  - TAP-GOV-002
+  candidate_resolution_condition: Minimum service objective is measured for declared workloads and distinguishes temporary
+    safety shutdown from persistent utility collapse.
+  required_evidence:
+  - service-level study
+  - FX-49
+  - ANCHOR acceptance test
+  decision_owner: service and safety owners
+  reopen_triggers:
+  - workload change
+  - abandonment signal
+  target_tranche: TRANCHE-IV
+  target_release_gate: GATE-ORDINARY-LIFE-SLO
+  blocking_scope: PROFILE-LOCAL-FOUNDATION
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-018
+  question: How can witness be useful for continuity while minimizing intimate surveillance?
+  status: OPEN
+  related:
+  - TAP-PRIV-002
+  candidate_resolution_condition: Witness minimization preserves continuity-critical evidence while resisting temporal mosaic
+    reconstruction in adversarial privacy tests.
+  required_evidence:
+  - FX-60
+  - selective-disclosure prototype
+  - privacy review
+  decision_owner: witness and privacy owners
+  reopen_triggers:
+  - new inference method
+  - retention change
+  target_tranche: TRANCHE-V
+  target_release_gate: GATE-WITNESS-PRIVACY
+  blocking_scope: PROFILE-PUBLIC-RELEASE
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-019
+  question: How are delayed legal/social commitments represented in machine-readable L4 effect models?
+  status: OPEN
+  related:
+  - TAP-AUTH-006
+  candidate_resolution_condition: Delayed commitments have a machine-readable lifecycle from precommit through execution,
+    expiry, revocation and residual-effect sweep.
+  required_evidence:
+  - schema
+  - FX-41/FX-47
+  - domain review
+  decision_owner: authority and L4 owners
+  reopen_triggers:
+  - new external commitment type
+  target_tranche: TRANCHE-III
+  target_release_gate: GATE-FUTURE-COMMITMENTS
+  blocking_scope: PROFILE-HIGH-IMPACT-L4
+  schedule_status: TARGET_NOT_DEADLINE
+- id: OQ-020
+  question: How should a conforming implementation disclose untestable provider-side hidden state?
+  status: OPEN
+  related:
+  - TAP-CONT-006
+  - TAP-SUB-001
+  candidate_resolution_condition: Provider-side hidden state is disclosed with bounded assumptions, detection hooks and safe
+    fallback; untestable state cannot support strong continuity claims.
+  required_evidence:
+  - provider declaration
+  - black-box differential tests
+  - recovery fixture
+  decision_owner: deployment owner
+  reopen_triggers:
+  - provider change
+  - new hidden-state evidence
+  target_tranche: TRANCHE-VII
+  target_release_gate: GATE-HIDDEN-STATE-DISCLOSURE
+  blocking_scope: PROFILE-PUBLIC-RELEASE
+  schedule_status: TARGET_NOT_DEADLINE

@@ -1,0 +1,6 @@
+{
+  "allowed_controller_uids": [0],
+  "ready_path": "/run/katy/supervisor/ready.json",
+  "socket_path": "/run/katy/supervisor/control.sock",
+  "state_root": "/var/lib/katy/supervisor"
+}

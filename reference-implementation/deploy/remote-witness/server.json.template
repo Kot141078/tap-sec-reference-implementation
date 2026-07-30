@@ -1,0 +1,27 @@
+{
+  "protocol_version": 1,
+  "lineage_id": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782",
+  "node_binding": "__KATY_NODE_UUID__",
+  "listen_host": "__OWNER_DESIGNATED_LISTEN_ADDRESS__",
+  "listen_port": 9443,
+  "store_path": "/var/lib/katy-remote-witness/records.sqlite3",
+  "signing_provider": {
+    "kind": "independent_software_key",
+    "private_key_path": "/etc/katy-remote-witness/remote-signing.key",
+    "public_key_path": "/etc/katy-remote-witness/remote-signing.pub"
+  },
+  "tls": {
+    "certificate_path": "/etc/katy-remote-witness/server.crt",
+    "private_key_path": "/etc/katy-remote-witness/server.key",
+    "ca_certificate_path": "/etc/katy-remote-witness/katy-client-ca.crt",
+    "server_certificate_sha256": "__64_HEX_SERVER_CERTIFICATE_FINGERPRINT__",
+    "allowed_client_certificate_sha256": [
+      "__64_HEX_KATY_CLIENT_CERTIFICATE_FINGERPRINT__"
+    ],
+    "minimum_version": "TLSv1.3"
+  },
+  "hash_only_payload": true,
+  "verify_full_chain_on_startup": true,
+  "allow_lookup": true,
+  "allow_latest": true
+}

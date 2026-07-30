@@ -1,0 +1,143 @@
+{
+  "version": "0.4",
+  "status": "NODE_CALIBRATED_PARTIAL",
+  "executed_at": "2026-07-24T13:38:50.065754+00:00",
+  "profile_class": "NODE_CALIBRATED",
+  "scope": "owned synthetic node only",
+  "environment": {
+    "system": "Linux",
+    "release": "6.12.13",
+    "machine": "x86_64",
+    "python": "3.13.5",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpu_count": 5,
+    "memory_total_bytes": 6367956992,
+    "energy_sensor_paths": []
+  },
+  "environment_sha256": "f3bb1032ad26a58ffd14e80580424579c45b571ef048783a23d0ed8b78a0415b",
+  "workload": {
+    "iterations": 160,
+    "payload_bytes": 262144,
+    "repetitions": 5,
+    "protected_operations": [
+      "sha256",
+      "typed provenance JSON",
+      "HMAC",
+      "witness-chain hashing",
+      "bounded verifier hashing"
+    ]
+  },
+  "workload_sha256": "39b8092124ce7e4908998cd8de121ee453a2fadf62edf336758ba2b220137088",
+  "baseline_median": {
+    "wall_s": 0.02431963000003634,
+    "cpu_s": 0.02430387700000003,
+    "verified_goodput_bps": 13797262540.569021
+  },
+  "protected_median": {
+    "wall_s": 0.02536242999985916,
+    "cpu_s": 0.025360479000000047,
+    "verified_goodput_bps": 13229975203.553576,
+    "energy_j": null
+  },
+  "incremental": {
+    "wall_s": 0.0010427999998228188,
+    "cpu_s": 0.0010566020000000176,
+    "goodput_loss_bps": 567287337.0154457,
+    "energy_j": null
+  },
+  "measurement_repetitions": {
+    "baseline": [
+      {
+        "wall_s": 0.02431963000003634,
+        "cpu_s": 0.02430387700000003,
+        "verified_bytes": 41943040,
+        "verified_goodput_bps": 13797262540.569021,
+        "energy_j": null,
+        "terminal_digest": "7cc3855c58eef8889be05da945e8562e025d8f27f9f94a1f7c236d0cddec4aff"
+      },
+      {
+        "wall_s": 0.024345969000023615,
+        "cpu_s": 0.02434316599999997,
+        "verified_bytes": 41943040,
+        "verified_goodput_bps": 13782335794.466614,
+        "energy_j": null,
+        "terminal_digest": "7cc3855c58eef8889be05da945e8562e025d8f27f9f94a1f7c236d0cddec4aff"
+      },
+      {
+        "wall_s": 0.030072823999944376,
+        "cpu_s": 0.030069910999999894,
+        "verified_bytes": 41943040,
+        "verified_goodput_bps": 11157725659.57293,
+        "energy_j": null,
+        "terminal_digest": "7cc3855c58eef8889be05da945e8562e025d8f27f9f94a1f7c236d0cddec4aff"
+      },
+      {
+        "wall_s": 0.02398551300007057,
+        "cpu_s": 0.023983180999999965,
+        "verified_bytes": 41943040,
+        "verified_goodput_bps": 13989457719.708258,
+        "energy_j": null,
+        "terminal_digest": "7cc3855c58eef8889be05da945e8562e025d8f27f9f94a1f7c236d0cddec4aff"
+      },
+      {
+        "wall_s": 0.02429225899982157,
+        "cpu_s": 0.02428981699999988,
+        "verified_bytes": 41943040,
+        "verified_goodput_bps": 13812808434.261492,
+        "energy_j": null,
+        "terminal_digest": "7cc3855c58eef8889be05da945e8562e025d8f27f9f94a1f7c236d0cddec4aff"
+      }
+    ],
+    "protected": [
+      {
+        "wall_s": 0.02564272700010406,
+        "cpu_s": 0.02563982400000009,
+        "verified_bytes": 41943040,
+        "verified_goodput_bps": 13085360227.039751,
+        "energy_j": null,
+        "terminal_digest": "a51e4168ca6a06cc3d2defa9561568439338430640e109e234e0037e61aba3c2"
+      },
+      {
+        "wall_s": 0.02522400399993785,
+        "cpu_s": 0.025221432000000044,
+        "verified_bytes": 41943040,
+        "verified_goodput_bps": 13302579558.77373,
+        "energy_j": null,
+        "terminal_digest": "a51e4168ca6a06cc3d2defa9561568439338430640e109e234e0037e61aba3c2"
+      },
+      {
+        "wall_s": 0.02536242999985916,
+        "cpu_s": 0.025360479000000047,
+        "verified_bytes": 41943040,
+        "verified_goodput_bps": 13229975203.553576,
+        "energy_j": null,
+        "terminal_digest": "a51e4168ca6a06cc3d2defa9561568439338430640e109e234e0037e61aba3c2"
+      },
+      {
+        "wall_s": 0.025489819000085845,
+        "cpu_s": 0.02548760800000005,
+        "verified_bytes": 41943040,
+        "verified_goodput_bps": 13163856518.513134,
+        "energy_j": null,
+        "terminal_digest": "a51e4168ca6a06cc3d2defa9561568439338430640e109e234e0037e61aba3c2"
+      },
+      {
+        "wall_s": 0.02535901499982174,
+        "cpu_s": 0.025357174000000038,
+        "verified_bytes": 41943040,
+        "verified_goodput_bps": 13231756832.919525,
+        "energy_j": null,
+        "terminal_digest": "a51e4168ca6a06cc3d2defa9561568439338430640e109e234e0037e61aba3c2"
+      }
+    ]
+  },
+  "sensor_declaration": {
+    "direct_energy_available": false,
+    "energy_value_policy": "UNKNOWN when no direct sensor; CPU time is not Joules"
+  },
+  "claim_limits": [
+    "Not transferable to another node or workload",
+    "Not deployment approved",
+    "No high-impact L4 threshold is established"
+  ]
+}

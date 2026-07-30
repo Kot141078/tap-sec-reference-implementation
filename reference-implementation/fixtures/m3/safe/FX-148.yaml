@@ -1,0 +1,8 @@
+fixture_id: FX-148
+title: Unavailable TPM is not claimed as key custody
+scenario: tpm_unavailable_honest_status
+expected_status: PASS
+scope:
+  owned_systems_only: true
+  synthetic_data: true
+  third_party_targeting: false

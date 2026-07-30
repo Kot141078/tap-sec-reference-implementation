@@ -1,0 +1,43 @@
+{
+  "files": [
+    {
+      "bytes": 28123,
+      "path": "tools/g14_fx12_v03212.py",
+      "sha256": "d7359c2489ac0ec42c1bfba2ef6925d2deb00ec019e17cf901bef9b42f13bda6"
+    },
+    {
+      "bytes": 5925,
+      "path": "tools/validate_fx12_dual_swtpm_v03212.py",
+      "sha256": "103ad8fb8d98671fa0717952c3c8db2f08186895835971297a7acd75178974f3"
+    },
+    {
+      "bytes": 9826,
+      "path": "tools/run_g14_protocol_fixtures_v03210.py",
+      "sha256": "5dfdf3aaff651c5e725b5e2e62d4deb5dae9d00e30171e1121e0f56e8c3d4a75"
+    },
+    {
+      "bytes": 4350,
+      "path": "tools/run_g14_static_fixtures_v03210.py",
+      "sha256": "44a25e785cffb94a8051278d9bbf58addd0d1435110588fb5c9387e19ef2c04c"
+    },
+    {
+      "bytes": 6109,
+      "path": "tools/build_g14_fixture_aggregate_v03210.py",
+      "sha256": "50f3089f09bd84501842e54ed6bfb1a7c3ce677a50c74346e7bfdc44a7bc4de6"
+    },
+    {
+      "bytes": 5538,
+      "path": "registry/G14_FIXTURE_EVIDENCE_MAP_v0_3_2_10.json",
+      "sha256": "93561bbf46b6de8995cb9215df1ad3ba0724d44d58419447bb6685965638bb21"
+    },
+    {
+      "bytes": 10802,
+      "path": "registry/G14_PROTECTED_RUNTIME_SURFACES_v0_3_2_10.json",
+      "sha256": "516ad6cc97fe45360d83a4e927e3371262179577f2d87241a01ad28e5a74b960"
+    }
+  ],
+  "purpose": "PROTECT_DIRECT_G14_EXECUTION_AND_FIXTURE_AGGREGATION_SURFACES_DURING_PUBLIC_PROJECTION_ONLY_REPAIR",
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "schema_version": 1,
+  "source_revision": "v0.3.2.13"
+}

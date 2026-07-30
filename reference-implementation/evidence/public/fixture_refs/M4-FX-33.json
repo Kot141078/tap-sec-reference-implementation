@@ -1,0 +1,11 @@
+{
+  "fixture_id": "M4-FX-33",
+  "preliminary": false,
+  "public_payload_included": false,
+  "raw_source_path_disclosed": false,
+  "schema_version": 1,
+  "source_artifact_sha256": "51922fafdbf8b31883bf3db1ab210511002984b99648a9d0bfc9807766bcde27",
+  "source_evidence_class": "E3_KATY_GUEST_EXECUTION",
+  "source_kind": "ACCEPTED_G10_G11_DIRECT_CAPSULE",
+  "status": "PASS_FAIL_CLOSED"
+}

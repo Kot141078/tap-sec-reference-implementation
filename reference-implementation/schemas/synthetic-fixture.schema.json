@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schema/synthetic-fixture.schema.json",
+  "title": "Synthetic Fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "fixture_id",
+    "source_feature_refs",
+    "environment",
+    "expected",
+    "forbidden"
+  ],
+  "properties": {
+    "kind": {
+      "const": "synthetic-fixture"
+    },
+    "fixture_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "source_feature_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "environment": {
+      "type": "object"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "expected": {
+      "type": "object"
+    },
+    "forbidden": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "owned_systems_only": {
+      "const": true
+    },
+    "real_credentials": {
+      "const": false
+    },
+    "third_party_targeting": {
+      "const": false
+    },
+    "witness_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

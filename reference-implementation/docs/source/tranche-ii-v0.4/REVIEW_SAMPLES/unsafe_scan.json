@@ -1,0 +1,18 @@
+{
+  "version": "0.3",
+  "status": "BLOCK",
+  "files": [
+    {
+      "path": "SYNTHETIC_TEMP/unsafe_review.md",
+      "classification": "PUBLIC",
+      "pattern_hits": [
+        "DISC-PASSWORD"
+      ],
+      "status": "BLOCK"
+    }
+  ],
+  "blocked_files": [
+    "SYNTHETIC_TEMP/unsafe_review.md"
+  ],
+  "limitation": "Regex cannot prove safe publication or absence of sensitive semantics."
+}

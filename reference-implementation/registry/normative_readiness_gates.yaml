@@ -1,0 +1,59 @@
+version: '0.4'
+target_status: NORMATIVE_CANDIDATE
+current_status: PRE_NORMATIVE_NOT_PRODUCTION_READY
+gates:
+- id: GATE-NR-KERNEL
+  requirement: Minimum trust kernel and dependency graph validate with no runtime trust inversion.
+  evidence:
+  - ASSURANCE/trusted_kernel_results.json
+  blocking: true
+- id: GATE-NR-THREAT-MAP
+  requirement: All P0/P1 threats have complete implementation mapping.
+  evidence:
+  - ASSURANCE/threat_implementation_map_results.json
+  blocking: true
+- id: GATE-NR-P0
+  requirement: All P0 threats map to at least one control, invariant, negative fixture and evidence floor.
+  evidence:
+  - REGISTRY/threat_implementation_map.yaml
+  blocking: true
+- id: GATE-NR-CALIBRATION
+  requirement: At least owned-node calibration exists; energy-weighted production decisions require direct energy instrumentation.
+  evidence:
+  - CALIBRATION/node_calibration_record.json
+  - CALIBRATION/calibration_transfer_results.json
+  blocking_for:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-HIGH-IMPACT-L4
+- id: GATE-NR-ZONE0
+  requirement: Emergency policies are predeclared, runtime-immutable and restrictive only.
+  evidence:
+  - ASSURANCE/zone0_emergency_results.json
+  blocking: true
+- id: GATE-NR-RESIDUAL
+  requirement: Provider residual outcomes are typed and overclaim checks pass.
+  evidence:
+  - ASSURANCE/provider_residual_state_results.json
+  blocking_for:
+  - provider-backed shadow branches
+- id: GATE-NR-RELEASE-EVIDENCE
+  requirement: Release evidence hash binding verifies against current checker sources, inputs, environment and results.
+  evidence:
+  - RELEASE_EVIDENCE.json
+  - ASSURANCE/release_evidence_verification.json
+  blocking: true
+- id: GATE-NR-TLC
+  requirement: FX-13 safe and unsafe configurations execute with pinned TLC and retained logs/counterexample.
+  evidence:
+  - FORMAL/tlc_gate_result.json
+  blocking: true
+- id: GATE-NR-HUMAN-REVIEW
+  requirement: 'At least three independent human expert reviews: formal methods, SRE/security operations, and human factors/privacy.'
+  evidence:
+  - future sealed review submissions
+  blocking: true
+- id: GATE-NR-ANCHOR
+  requirement: Manifest/release root is signed or externally timestamped by an admissible trust domain.
+  evidence:
+  - external signed release root
+  blocking: true

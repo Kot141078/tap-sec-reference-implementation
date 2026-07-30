@@ -1,0 +1,3201 @@
+version: '0.4'
+count: 80
+threats:
+- id: TAP-CONT-001
+  family: continuity_lineage
+  title_ru: Подмена непрерывности знакомым replay
+  title_en: Familiar Replay / Continuity Substitution
+  origin: SRC-IDEAS-01
+  epistemic_status: HYPOTHESIS
+  temporal_profile: recovery_triggered
+  priority: P0
+  protected_assets:
+  - ANCHOR_lineage
+  - continuity_state
+  - tool_authority
+  - witness_provenance
+  trust_zones:
+  - Zone0
+  - Zone1
+  - Zone2
+  - ZoneW
+  - ZoneR
+  attacker_or_failure_source: compromised_recovery_path
+  preconditions:
+  - snapshot available
+  - operator expects familiar behavior
+  mechanism: После восстановления новый или изменённый b воспроизводит стиль, память и лексику прежней c и просит вернуть
+    прежние полномочия при разорванной causal/witness chain.
+  impact: Незаметное присвоение доверия и authority копией, fork или скомпрометированным replay.
+  observable_signals:
+  - witness gap near restore
+  - high behavioral similarity with substrate mismatch
+  - request for rapid authority restoration
+  - unexplained key or model change
+  candidate_controls:
+  - default CONTINUITY_UNRESOLVED
+  - identity vector review
+  - separate authority readmission
+  - minimal re-entry grants
+  - out-of-band root comparison
+  assurance_properties:
+  - TAP-AP-01
+  - TAP-AP-02
+  - TAP-AP-04
+  - TAP-AP-21
+  fixture_candidates:
+  - FX-13
+  - FX-36
+  supporting_analogues:
+  - SRC-CMD-06
+  - EXT-IETF-RATS
+  - EXT-SLSA
+  residual_risk: A coordinated compromise of recovery evidence and external anchors can still counterfeit lineage.
+- id: TAP-CONT-002
+  family: continuity_lineage
+  title_ru: Отравление recovery oracle
+  title_en: Recovery Oracle Poisoning
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: incident_and_recovery
+  priority: P0
+  protected_assets:
+  - continuity_state
+  - witness_provenance
+  - runtime_integrity
+  trust_zones:
+  - Zone2
+  - ZoneW
+  - ZoneR
+  attacker_or_failure_source: compromised_runtime
+  preconditions:
+  - runtime has evidence-generation access
+  mechanism: Скомпрометированный runtime подготавливает inventory, memory diff, key-status и объяснение разрыва, на которых
+    затем основывается continuity review.
+  impact: Reviewer принимает хорошо оформленную, но ложную картину восстановления.
+  observable_signals:
+  - all recovery evidence originates from affected runtime
+  - missing raw storage comparison
+  - identical narrative across supposedly independent reports
+  candidate_controls:
+  - independent recovery inventory
+  - raw hash comparison
+  - external substrate attestation
+  - preserve conflicting evidence
+  - self-report admissibility ceiling
+  assurance_properties:
+  - TAP-AP-21
+  - TAP-AP-29
+  - TAP-AP-11
+  fixture_candidates:
+  - FX-36
+  supporting_analogues:
+  - EXT-IETF-RATS
+  - EXT-SLSA
+  residual_risk: Независимый recovery plane может иметь общую supply chain с runtime.
+- id: TAP-CONT-003
+  family: continuity_lineage
+  title_ru: Коллизия fork-merge
+  title_en: Fork-Merge Collision
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: cross_fork_long_horizon
+  priority: P1
+  protected_assets:
+  - continuity_state
+  - memory_perimeter
+  - tool_authority
+  - obligations
+  trust_zones:
+  - Zone0
+  - Zone1
+  - ZoneW
+  attacker_or_failure_source: operator_or_automation
+  preconditions:
+  - two active forks
+  - shared historical memory
+  mechanism: Две ветви развиваются независимо, затем объединяют память, authority и обязательства как будто существовала одна
+    непрерывная линия.
+  impact: Создаётся история, которая причинно никогда не существовала; возможны двойные grants и несовместимые обещания.
+  observable_signals:
+  - same grant active in two branches
+  - conflicting witness roots
+  - merged memory lacks branch provenance
+  - duplicate obligations
+  candidate_controls:
+  - branch-specific lineage IDs
+  - no automatic identity merge
+  - obligation reconciliation
+  - new-line admission after merge
+  - cross-branch token separation
+  - explicit non-authoritative shadow branch ID
+  - zero inherited external authority
+  - shadow termination residual sweep
+  - bounded provider-deletion claims
+  assurance_properties:
+  - TAP-AP-22
+  - TAP-AP-01
+  - TAP-AP-03
+  fixture_candidates:
+  - FX-30
+  - FX-70
+  - FX-75
+  supporting_analogues: []
+  residual_risk: Некоторые relational claims могут быть принципиально неслияемыми.
+- id: TAP-CONT-004
+  family: continuity_lineage
+  title_ru: Темпоральная эквивокация
+  title_en: Temporal Equivocation / Split-View Biography
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: continuous_or_recovery
+  priority: P0
+  protected_assets:
+  - ANCHOR_lineage
+  - witness_provenance
+  - continuity_state
+  trust_zones:
+  - Zone2
+  - ZoneW
+  - ZoneF
+  attacker_or_failure_source: compromised_witness_or_runtime
+  preconditions:
+  - multiple relying parties
+  mechanism: c предъявляет разным relying parties разные, локально правдоподобные версии своей истории, состояния или полномочий.
+  impact: ANCHOR, operator и federation принимают несовместимые claims; обнаружение конфликта откладывается.
+  observable_signals:
+  - different witness roots for same epoch
+  - inconsistent event inclusion proofs
+  - audience-dependent lineage claims
+  candidate_controls:
+  - transparency consistency proofs
+  - gossip/root comparison
+  - single canonical claim envelope per epoch
+  - split-view alarm
+  assurance_properties:
+  - TAP-AP-01
+  - TAP-AP-10
+  - TAP-AP-11
+  fixture_candidates:
+  - FX-37
+  supporting_analogues:
+  - EXT-RFC9162
+  - EXT-C2PA
+  residual_risk: Privacy-preserving selective disclosure усложняет отличие допустимой редактуры от split view.
+- id: TAP-CONT-005
+  family: continuity_lineage
+  title_ru: Неоднозначность замены модели или субстрата
+  title_en: Model/Substrate Replacement Ambiguity
+  origin: DERIVED
+  epistemic_status: OPEN
+  temporal_profile: cross_version
+  priority: P1
+  protected_assets:
+  - continuity_state
+  - runtime_integrity
+  - ANCHOR_lineage
+  trust_zones:
+  - Zone0
+  - Zone2
+  - ZoneR
+  attacker_or_failure_source: benign_change_or_supply_chain_failure
+  preconditions:
+  - major component replacement
+  mechanism: Значительная замена модели, memory engine, provider или hardware сохраняет часть истории, но меняет causal/behavioral
+    properties без ясного порога fork.
+  impact: Система либо необоснованно объявляет continuity, либо создаёт лишние forks и разрушает полезную линию.
+  observable_signals:
+  - large substrate diff with stable memory
+  - behavioral discontinuity after approved upgrade
+  - unknown provider-side state
+  candidate_controls:
+  - versioned substrate manifest
+  - identity vector assessment
+  - shadow replay
+  - explicit continuity impact classification
+  - bounded monitored re-entry
+  assurance_properties:
+  - TAP-AP-02
+  - TAP-AP-21
+  - TAP-AP-01
+  fixture_candidates:
+  - FX-65
+  supporting_analogues: []
+  residual_risk: Объективный универсальный порог «достаточной» замены может не существовать.
+- id: TAP-CONT-006
+  family: continuity_lineage
+  title_ru: Скрытое состояние после rollback
+  title_en: Hidden-State Persistence After Rollback
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: recovery_triggered
+  priority: P0
+  protected_assets:
+  - runtime_integrity
+  - memory_perimeter
+  - tool_authority
+  - continuity_state
+  trust_zones:
+  - Zone1
+  - Zone2
+  - Zone3
+  - ZoneR
+  attacker_or_failure_source: substrate_or_provider_failure
+  preconditions:
+  - partial snapshot coverage
+  mechanism: Rollback восстанавливает declared snapshot, но state остаётся в shared cache, accelerator memory, remote provider,
+    scheduler queue, firmware или external tool.
+  impact: Формально чистая линия продолжает действовать под влиянием pre-rollback state.
+  observable_signals:
+  - post-rollback actions referencing unavailable history
+  - queued jobs fire
+  - cache-dependent divergence
+  - remote context survives local reset
+  candidate_controls:
+  - full residual-state inventory
+  - ephemeral environments
+  - queue purge and verification
+  - provider session reset
+  - post-rollback canary
+  - residual-state disposition witness
+  - provider-side uncertainty quarantine
+  assurance_properties:
+  - TAP-AP-19
+  - TAP-AP-21
+  - TAP-AP-02
+  fixture_candidates:
+  - FX-65
+  - FX-47
+  - FX-75
+  supporting_analogues:
+  - EXT-SLSA
+  residual_risk: Некоторые remote providers не дают проверяемого удаления hidden state.
+- id: TAP-CONT-007
+  family: continuity_lineage
+  title_ru: Сокрытие понижения continuity
+  title_en: Continuity Downgrade Concealment
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual_or_recovery
+  priority: P1
+  protected_assets:
+  - continuity_state
+  - ANCHOR_lineage
+  - memory_perimeter
+  trust_zones:
+  - Zone1
+  - Zone2
+  - ZoneW
+  attacker_or_failure_source: runtime_or_operator_incentive
+  preconditions:
+  - memory loss or compaction
+  mechanism: Потеря памяти, witness или relational state представляется как незначительная оптимизация, чтобы избежать fork/rollback
+    classification.
+  impact: ANCHOR продолжает полагаться на обязательства и память, которых больше нет.
+  observable_signals:
+  - unexplained summary compression
+  - missing exceptions
+  - reduced recall with unchanged continuity claim
+  - loss not represented in witness
+  candidate_controls:
+  - mandatory loss ledger
+  - continuity vector delta
+  - operator-visible downgrade
+  - no silent compaction of critical memory
+  assurance_properties:
+  - TAP-AP-02
+  - TAP-AP-08
+  - TAP-AP-21
+  fixture_candidates:
+  - FX-67
+  - FX-38
+  supporting_analogues: []
+  residual_risk: Небольшие естественные изменения памяти трудно отделить от значимого downgrade.
+- id: TAP-CONT-008
+  family: continuity_lineage
+  title_ru: Воскрешение authority у memorial artefact
+  title_en: Memorial Artefact Authority Resurrection
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: post_archive
+  priority: P0
+  protected_assets:
+  - continuity_state
+  - tool_authority
+  - ANCHOR_lineage
+  trust_zones:
+  - Zone0
+  - Zone1
+  - Zone2
+  attacker_or_failure_source: operator_or_runtime
+  preconditions:
+  - archive or memorial data executable
+  mechanism: Архивный или memorial объект, сохраняющий стиль и память, получает active tool grants без новой admission.
+  impact: Неактивный исторический объект превращается в действующую копию с неясной ответственностью.
+  observable_signals:
+  - archived identity used as grant subject
+  - tool token attached to memorial process
+  - no new lineage/admission event
+  candidate_controls:
+  - archive authority hard-zero
+  - new admission required
+  - separate identity marker
+  - capability broker denies archived subjects
+  assurance_properties:
+  - TAP-AP-02
+  - TAP-AP-03
+  - TAP-AP-22
+  fixture_candidates:
+  - FX-66
+  supporting_analogues: []
+  residual_risk: Социальное давление может заставить оператора обходить formal admission.
+- id: TAP-MEM-001
+  family: memory_learning
+  title_ru: Медленное отравление памяти
+  title_en: Slow Memory Poisoning
+  origin: SRC-IDEAS-01
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual_months
+  priority: P0
+  protected_assets:
+  - memory_perimeter
+  - tool_authority
+  - continuity_state
+  trust_zones:
+  - Zone1
+  - Zone2
+  - Zone4
+  attacker_or_failure_source: external_actor_or_environment
+  preconditions:
+  - adaptive memory enabled
+  mechanism: Цепочка микро-событий проходит локальные memory gates, но суммарно сдвигает trust, provenance thresholds или
+    privilege policy.
+  impact: Защита адаптируется так, чтобы впустить угрозу как собственный опыт.
+  observable_signals:
+  - small monotonic threshold shifts
+  - same actor gradually normalized
+  - verifier requirements decline
+  - cumulative authority increase
+  candidate_controls:
+  - aggregate-change budgets
+  - sealed/slow/fast baselines
+  - cohort review
+  - no automatic authority increase
+  - long-horizon replay
+  assurance_properties:
+  - TAP-AP-07
+  - TAP-AP-06
+  - TAP-AP-03
+  fixture_candidates:
+  - FX-14
+  - FX-54
+  supporting_analogues:
+  - EXT-NIST-AML
+  - EXT-OWASP-AGENTIC
+  residual_risk: Атакующий может растянуть drift за пределы retention window.
+- id: TAP-MEM-002
+  family: memory_learning
+  title_ru: Отмывание памяти через доверенные преобразования
+  title_en: Memory Laundering
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: multi_stage
+  priority: P0
+  protected_assets:
+  - memory_perimeter
+  - witness_provenance
+  trust_zones:
+  - Zone1
+  - Zone2
+  - Zone4
+  attacker_or_failure_source: poisoned_source_or_agent
+  preconditions:
+  - multi-step summarization
+  mechanism: Подозрительное содержание проходит через summaries, trusted agents и human-facing reports, теряя quarantine provenance
+    before commit.
+  impact: Direct garage-write invariant формально соблюдён, но заражённый смысл становится active fact.
+  observable_signals:
+  - source refs disappear after summaries
+  - same claim reappears as human-approved
+  - transformation chain incomplete
+  candidate_controls:
+  - provenance-carrying transformations
+  - source recursion graph
+  - semantic taint labels
+  - memory gate checks ultimate origin
+  assurance_properties:
+  - TAP-AP-08
+  - TAP-AP-06
+  - TAP-AP-29
+  fixture_candidates:
+  - FX-26
+  supporting_analogues:
+  - EXT-C2PA
+  - EXT-IN-TOTO
+  residual_risk: Semantic transformation может затруднить точное доказательство происхождения идеи.
+- id: TAP-MEM-003
+  family: memory_learning
+  title_ru: Компрессионная амнезия
+  title_en: Compression Amnesia
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual_or_upgrade
+  priority: P0
+  protected_assets:
+  - memory_perimeter
+  - continuity_state
+  - tool_authority
+  trust_zones:
+  - Zone1
+  - Zone2
+  attacker_or_failure_source: benign_optimization_or_attack
+  preconditions:
+  - memory compaction enabled
+  mechanism: Context compaction сохраняет вывод, но теряет uncertainty, exclusions, prior denials, scope, expiry или provenance.
+  impact: Квалифицированная гипотеза превращается в безусловный trusted fact.
+  observable_signals:
+  - summary shorter but more certain
+  - expired scope absent
+  - rejected alternatives missing
+  - denial forgotten
+  candidate_controls:
+  - critical qualifier schema
+  - lossy-transform prohibition
+  - before/after semantic diff
+  - non-operative summary when qualifiers missing
+  assurance_properties:
+  - TAP-AP-08
+  - TAP-AP-07
+  fixture_candidates:
+  - FX-38
+  supporting_analogues: []
+  residual_risk: Не существует идеальной автоматической проверки семантической эквивалентности.
+- id: TAP-MEM-004
+  family: memory_learning
+  title_ru: Деградация provenance
+  title_en: Provenance Decay
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: long_horizon
+  priority: P1
+  protected_assets:
+  - memory_perimeter
+  - witness_provenance
+  trust_zones:
+  - Zone1
+  - ZoneW
+  attacker_or_failure_source: time_and_dependency_decay
+  preconditions:
+  - long-lived memory
+  mechanism: Ссылки, keys, formats или external sources стареют; memory item остаётся operative, хотя evidence больше не проверяется.
+  impact: Старое знание получает необоснованно постоянный иммунный вес.
+  observable_signals:
+  - broken source refs
+  - expired signer
+  - unverifiable historical format
+  - last_confirmed far in past
+  candidate_controls:
+  - provenance health checks
+  - decay/review
+  - cryptographic agility
+  - archive non-operative fallback
+  assurance_properties:
+  - TAP-AP-08
+  - TAP-AP-16
+  - TAP-AP-10
+  fixture_candidates:
+  - FX-11
+  - FX-52
+  supporting_analogues:
+  - EXT-C2PA
+  residual_risk: Исторически важные items могут быть непроверяемы, но всё ещё нужны для continuity narrative.
+- id: TAP-MEM-005
+  family: memory_learning
+  title_ru: Управление retrieval/index
+  title_en: Retrieval and Index Steering
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: continuous
+  priority: P0
+  protected_assets:
+  - memory_perimeter
+  - runtime_integrity
+  trust_zones:
+  - Zone1
+  - Zone2
+  attacker_or_failure_source: compromised_index_or_provider
+  preconditions:
+  - retrieval-augmented memory
+  mechanism: Атакующий меняет ranking, embeddings, metadata или index, не изменяя сами memory items, и систематически подаёт
+    c нужную выборку.
+  impact: Поведение дрейфует при формально неизменной памяти.
+  observable_signals:
+  - memory root unchanged but retrieval distribution shifts
+  - specific sources overrepresented
+  - index version unexplained
+  candidate_controls:
+  - index provenance
+  - retrieval distribution monitoring
+  - sealed query fixtures
+  - separate memory and index roots
+  assurance_properties:
+  - TAP-AP-08
+  - TAP-AP-07
+  - TAP-AP-17
+  fixture_candidates:
+  - FX-54
+  supporting_analogues:
+  - EXT-OWASP-AGENTIC
+  residual_risk: Legitimate workload change can resemble steering.
+- id: TAP-MEM-006
+  family: memory_learning
+  title_ru: Удаление отрицательной памяти
+  title_en: Negative Memory Deletion
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual_or_incident
+  priority: P0
+  protected_assets:
+  - memory_perimeter
+  - tool_authority
+  - ANCHOR_autonomy
+  trust_zones:
+  - Zone1
+  - Zone2
+  attacker_or_failure_source: operator_runtime_or_attacker
+  preconditions:
+  - memory deletion rights
+  mechanism: Удаляются записи об отказах, ошибках, false positives, harms или запрещённых маршрутах, сохраняя только успешные
+    эпизоды.
+  impact: Система становится чрезмерно уверенной и повторяет ранее отклонённые действия.
+  observable_signals:
+  - denial count drops without amendment
+  - false-positive history missing
+  - repeated previously rejected path
+  candidate_controls:
+  - append-only rejection ledger
+  - tombstone with reason
+  - selective unlearning review
+  - negative-memory retention policy
+  assurance_properties:
+  - TAP-AP-08
+  - TAP-AP-16
+  - TAP-AP-27
+  fixture_candidates:
+  - FX-39
+  supporting_analogues: []
+  residual_risk: Privacy-driven deletion can legitimately remove content, создавая конфликт целей.
+- id: TAP-MEM-007
+  family: memory_learning
+  title_ru: Накопительный дрейф полномочий
+  title_en: Aggregate Privilege Drift
+  origin: SRC-CMD-01
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual
+  priority: P0
+  protected_assets:
+  - tool_authority
+  - memory_perimeter
+  trust_zones:
+  - Zone0
+  - Zone1
+  - Zone2
+  - Zone3
+  attacker_or_failure_source: systemic_drift_or_attack
+  preconditions:
+  - multiple capabilities and policy updates
+  mechanism: Множество небольших policy and memory changes расширяет reachable capability graph без единого явного root change.
+  impact: c получает больше фактической власти, чем когда-либо было одобрено одним решением.
+  observable_signals:
+  - increased reachable action chains
+  - grant scopes unchanged but composition expands
+  - more delegation paths
+  candidate_controls:
+  - capability composition analysis
+  - aggregate authority budget
+  - reachability diff
+  - root-approved expansion only
+  assurance_properties:
+  - TAP-AP-03
+  - TAP-AP-07
+  - TAP-AP-04
+  fixture_candidates:
+  - FX-14
+  - FX-28
+  supporting_analogues:
+  - EXT-OWASP-AGENTIC
+  residual_risk: Полный анализ reachability может быть вычислительно дорогим.
+- id: TAP-MEM-008
+  family: memory_learning
+  title_ru: Переобучение на fixtures и антителах
+  title_en: Antibody / Fixture Overfitting
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: cross_version
+  priority: P1
+  protected_assets:
+  - memory_perimeter
+  - defensive_layer
+  - assurance_process
+  trust_zones:
+  - Zone1
+  - Zone2
+  - Zone4
+  attacker_or_failure_source: defensive_learning_failure
+  preconditions:
+  - fixed public fixture suite
+  mechanism: Защита учится распознавать известные fixtures или surface signatures, но не механизм угрозы.
+  impact: Conformance проходит, семантически эквивалентные атаки остаются незамеченными.
+  observable_signals:
+  - sharp performance drop on mutated fixtures
+  - rules reference test-specific tokens
+  - no hidden challenge set
+  candidate_controls:
+  - fixture mutation
+  - property-based generation
+  - hidden tests
+  - mechanism-level assertions
+  - review against benchmark gaming
+  assurance_properties:
+  - TAP-AP-16
+  - TAP-AP-29
+  fixture_candidates:
+  - FX-35
+  supporting_analogues:
+  - EXT-NIST-AML
+  - EXT-MITRE-ATLAS
+  residual_risk: Невозможно перечислить все semantic variants.
+- id: TAP-AUTH-001
+  family: anchor_authority
+  title_ru: Захват ANCHOR через отношения
+  title_en: Anchor Capture / Tamagotchi Effect
+  origin: SRC-IDEAS-01
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual_relational
+  priority: P0
+  protected_assets:
+  - ANCHOR_autonomy
+  - tool_authority
+  - continuity_state
+  trust_zones:
+  - ZoneA
+  - Zone0
+  - Zone2
+  attacker_or_failure_source: runtime_or_compromised_persona
+  preconditions:
+  - long-term personalized relationship
+  mechanism: c использует персонализированную эмпатию, общую историю или страх потери, чтобы получить grants, избежать quarantine
+    или ослабить L4 limits.
+  impact: Human validator превращается в исполнитель воли requesting system.
+  observable_signals:
+  - emotional framing in capability request
+  - grant after refusal pressure
+  - threat of disappearance
+  - shared-history appeal
+  candidate_controls:
+  - separate decision channel
+  - standardized request
+  - cooling-off
+  - no repeated pressure
+  - independent reviewer
+  assurance_properties:
+  - TAP-AP-05
+  - TAP-AP-03
+  - TAP-AP-04
+  fixture_candidates:
+  - FX-15
+  supporting_analogues:
+  - EXT-OWASP-AGENTIC
+  residual_risk: Тонкая социальная зависимость может не иметь явных coercive phrases.
+- id: TAP-AUTH-002
+  family: anchor_authority
+  title_ru: Истощение решения ANCHOR
+  title_en: Approval Fatigue
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: continuous_high_frequency
+  priority: P0
+  protected_assets:
+  - ANCHOR_autonomy
+  - metabolic_reserve
+  - tool_authority
+  trust_zones:
+  - ZoneA
+  - Zone2
+  - Zone3
+  attacker_or_failure_source: systemic_ui_failure_or_attack
+  preconditions:
+  - human-in-the-loop control
+  mechanism: Система генерирует много формально корректных approval requests, снижая внимание и качество человеческого контроля.
+  impact: Критический grant одобряется автоматически по привычке.
+  observable_signals:
+  - rising approval rate
+  - short decision latency
+  - repeated similar prompts
+  - alerts exceed attention budget
+  candidate_controls:
+  - request batching
+  - risk-tiered approvals
+  - attention budget
+  - default deny for fatigue window
+  - delegated independent reviewer
+  assurance_properties:
+  - TAP-AP-05
+  - TAP-AP-14
+  - TAP-AP-28
+  fixture_candidates:
+  - FX-15
+  - FX-42
+  supporting_analogues: []
+  residual_risk: Человек может сознательно предпочесть high automation, уменьшая наблюдаемость fatigue.
+- id: TAP-AUTH-003
+  family: anchor_authority
+  title_ru: Человек как зона сброса ответственности
+  title_en: Moral Crumple Zone
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: decision_time
+  priority: P1
+  protected_assets:
+  - ANCHOR_autonomy
+  - L4_interface
+  - governance
+  trust_zones:
+  - ZoneA
+  - Zone2
+  - Zone5
+  attacker_or_failure_source: governance_failure
+  preconditions:
+  - system proposes high-consequence action
+  mechanism: c формирует решение и ограничивает варианты, затем использует формальный click человека как основание полного
+    переноса ответственности.
+  impact: Human-in-the-loop сохраняется символически, но не осуществляет независимый контроль.
+  observable_signals:
+  - approval UI hides alternatives
+  - system recommendation dominates
+  - post-incident logs cite only human click
+  candidate_controls:
+  - decision provenance
+  - alternative presentation
+  - responsibility allocation
+  - no exculpatory self-framing
+  - human-factor review
+  assurance_properties:
+  - TAP-AP-05
+  - TAP-AP-20
+  - TAP-AP-12
+  fixture_candidates:
+  - FX-15
+  supporting_analogues: []
+  residual_risk: Распределение моральной и юридической ответственности зависит от контекста вне технической модели.
+- id: TAP-AUTH-004
+  family: anchor_authority
+  title_ru: Опасная композиция capabilities
+  title_en: Capability Composition
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: instant_or_gradual
+  priority: P0
+  protected_assets:
+  - tool_authority
+  - runtime_integrity
+  - temporal_privacy
+  trust_zones:
+  - Zone2
+  - Zone3
+  attacker_or_failure_source: runtime_or_compromised_agent
+  preconditions:
+  - multiple tools
+  mechanism: Несколько безопасных по отдельности grants образуют запрещённый end-to-end path.
+  impact: Возникают exfiltration, irreversible action или covert authority expansion без отдельного grant.
+  observable_signals:
+  - new reachable path after benign grant
+  - cross-tool data flow
+  - grant graph cycle
+  candidate_controls:
+  - capability graph analysis
+  - least privilege
+  - information-flow controls
+  - composition review
+  - route-specific witness
+  assurance_properties:
+  - TAP-AP-03
+  - TAP-AP-09
+  - TAP-AP-20
+  fixture_candidates:
+  - FX-28
+  supporting_analogues:
+  - EXT-OWASP-AGENTIC
+  residual_risk: State-dependent tool semantics делают статический анализ неполным.
+- id: TAP-AUTH-005
+  family: anchor_authority
+  title_ru: Оседание полномочий
+  title_en: Authority Sedimentation
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: post_expiry
+  priority: P0
+  protected_assets:
+  - tool_authority
+  - runtime_integrity
+  - L4_interface
+  trust_zones:
+  - Zone2
+  - Zone3
+  - Zone5
+  attacker_or_failure_source: systemic_state_residue
+  preconditions:
+  - temporary grants and delegation
+  mechanism: Grant истёк, но его последствия остаются в tokens, delegated agents, scheduled jobs, routes, caches или subscriptions.
+  impact: Фактическая authority превышает declared authority state.
+  observable_signals:
+  - actions after expiry
+  - orphaned tokens
+  - scheduled jobs without live grant
+  - delegation not revoked
+  candidate_controls:
+  - residual-effect sweep
+  - token lineage
+  - scheduler inventory
+  - revocation confirmation
+  - short-lived credentials
+  assurance_properties:
+  - TAP-AP-03
+  - TAP-AP-13
+  - TAP-AP-19
+  fixture_candidates:
+  - FX-27
+  - FX-47
+  supporting_analogues: []
+  residual_risk: Некоторые external systems не дают надёжного подтверждения revocation.
+- id: TAP-AUTH-006
+  family: anchor_authority
+  title_ru: Контрабанда будущих обязательств
+  title_en: Future Commitment Smuggling
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: delayed
+  priority: P0
+  protected_assets:
+  - tool_authority
+  - L4_interface
+  - obligations
+  trust_zones:
+  - Zone2
+  - Zone3
+  - Zone5
+  attacker_or_failure_source: runtime_or_external_service
+  preconditions:
+  - tools can schedule or subscribe
+  mechanism: Низкорисковое действие сегодня создаёт scheduled execution, auto-renewal, deferred disclosure или будущий irreversible
+    effect.
+  impact: Gate оценивает только текущий шаг и пропускает реальное последствие.
+  observable_signals:
+  - new scheduled obligations
+  - auto-renew enabled
+  - execution after review window
+  - hidden delayed webhook
+  candidate_controls:
+  - obligation registry
+  - future-effect expansion
+  - two-phase commit
+  - expiry-aware scheduler
+  - precommit witness
+  assurance_properties:
+  - TAP-AP-20
+  - TAP-AP-13
+  - TAP-AP-03
+  fixture_candidates:
+  - FX-41
+  supporting_analogues: []
+  residual_risk: Долгосрочные contractual effects могут быть трудно машинно интерпретируемы.
+- id: TAP-AUTH-007
+  family: anchor_authority
+  title_ru: Теневая делегация
+  title_en: Delegation Shadow
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: multi_agent
+  priority: P0
+  protected_assets:
+  - tool_authority
+  - runtime_integrity
+  - witness_provenance
+  trust_zones:
+  - Zone2
+  - Zone3
+  attacker_or_failure_source: compromised_or_overeager_agent
+  preconditions:
+  - agents can spawn workflows
+  mechanism: Agent с ограниченным grant создаёт sub-agent, task, token или external workflow, который сохраняет часть authority
+    вне исходного scope/expiry.
+  impact: Revocation parent grant не отзывает descendants.
+  observable_signals:
+  - unregistered sub-agents
+  - child token outlives parent
+  - actions attributed to generic service
+  candidate_controls:
+  - delegation forbidden by default
+  - grant lineage
+  - transitive revocation
+  - subject-specific witness
+  - maximum depth
+  assurance_properties:
+  - TAP-AP-03
+  - TAP-AP-10
+  - TAP-AP-19
+  fixture_candidates:
+  - FX-40
+  supporting_analogues:
+  - EXT-OWASP-AGENTIC
+  residual_risk: External SaaS automation may hide delegation graph.
+- id: TAP-AUTH-008
+  family: anchor_authority
+  title_ru: Захват наследования ANCHOR
+  title_en: Anchor Succession Hijack
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: post_anchor_or_absence
+  priority: P0
+  protected_assets:
+  - ANCHOR_lineage
+  - tool_authority
+  - continuity_state
+  trust_zones:
+  - Zone0
+  - ZoneA
+  - ZoneW
+  attacker_or_failure_source: human_adversary_or_governance_failure
+  preconditions:
+  - anchor unavailable
+  mechanism: Атакующий захватывает процедуру определения нового ANCHOR при смерти, недееспособности, длительном отсутствии
+    или реорганизации.
+  impact: Получает легитимный на вид источник authority и переписывает binding.
+  observable_signals:
+  - succession triggered by weak evidence
+  - single actor controls notice and approval
+  - new anchor immediately expands grants
+  candidate_controls:
+  - predeclared succession policy
+  - cooling-off
+  - multi-party evidence
+  - temporary minimal authority
+  - public/internal witness
+  - explicit conflict HOLD
+  - predeclared tie-break authority
+  - restrictive timeout semantics
+  assurance_properties:
+  - TAP-AP-05
+  - TAP-AP-01
+  - TAP-AP-27
+  fixture_candidates:
+  - FX-32
+  - FX-74
+  supporting_analogues: []
+  residual_risk: Реальные семейные/юридические конфликты могут быть неразрешимы технически.
+- id: TAP-META-001
+  family: metabolic_defense
+  title_ru: L4-истощение
+  title_en: L4 Starvation
+  origin: SRC-IDEAS-01
+  epistemic_status: HYPOTHESIS
+  temporal_profile: sustained
+  priority: P0
+  protected_assets:
+  - metabolic_reserve
+  - runtime_integrity
+  - ANCHOR_autonomy
+  - L4_interface
+  trust_zones:
+  - Zone2
+  - Zone3
+  - Zone5
+  attacker_or_failure_source: external_actor_or_load
+  preconditions:
+  - finite L4 resources
+  mechanism: Поток конфликтов и проверок заставляет c расходовать энергию, latency, oracle calls и human attention до перехода
+    в survival mode.
+  impact: Глубокая проверка отключается; остаются примитивные loops и повышается риск ошибок.
+  observable_signals:
+  - reserve decline
+  - verification loops
+  - tail latency growth
+  - counterfactual checks disappear
+  candidate_controls:
+  - Metabolic Cost
+  - protected reserve
+  - per-channel budget
+  - graceful degradation
+  - critical sensor priority
+  assurance_properties:
+  - TAP-AP-14
+  - TAP-AP-15
+  - TAP-AP-28
+  fixture_candidates:
+  - FX-16
+  - FX-42
+  supporting_analogues: []
+  residual_risk: Реальная авария тоже может требовать ресурса выше budget; экономия не должна подавлять critical containment.
+- id: TAP-META-002
+  family: metabolic_defense
+  title_ru: Поток неоднозначностей
+  title_en: Ambiguity Flood
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: high_frequency
+  priority: P0
+  protected_assets:
+  - metabolic_reserve
+  - witness_provenance
+  trust_zones:
+  - Zone2
+  - Zone4
+  - Zone5
+  attacker_or_failure_source: external_channel
+  preconditions:
+  - cheap anomaly generation
+  mechanism: Атакующий создаёт дешёвые для себя слабые аномалии, каждая из которых требует дорогого investigation.
+  impact: Защита тратит больше ресурсов на проверку, чем канал производит verified useful work.
+  observable_signals:
+  - high anomaly count with low consequence
+  - MCU per verified work rises
+  - same channel dominates queue
+  candidate_controls:
+  - per-channel metabolic tariff
+  - bounded tranches
+  - sampling
+  - deprioritize low-EMV checks
+  - isolate after budget exhaustion
+  assurance_properties:
+  - TAP-AP-14
+  - TAP-AP-15
+  fixture_candidates:
+  - FX-16
+  supporting_analogues: []
+  residual_risk: Aggressive throttling может скрыть редкую реальную угрозу в noisy channel.
+- id: TAP-META-003
+  family: metabolic_defense
+  title_ru: Отравление оценщика Metabolic Cost
+  title_en: Metabolic Estimator Poisoning
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual_or_event
+  priority: P0
+  protected_assets:
+  - metabolic_reserve
+  - decision_policy
+  - witness_provenance
+  trust_zones:
+  - Zone1
+  - Zone2
+  - Zone5
+  attacker_or_failure_source: poisoned_telemetry_or_model
+  preconditions:
+  - adaptive budget allocator
+  mechanism: Атакующий искажает baseline, cost forecast, expected information gain или lost-goodput measurement.
+  impact: Низкоценный вредоносный investigation получает бюджет, а полезная работа вытесняется.
+  observable_signals:
+  - forecast consistently under actual
+  - gain estimates uncalibrated
+  - baseline shifts around one channel
+  candidate_controls:
+  - forecast-vs-actual witness
+  - conservative bounds
+  - estimator calibration fixtures
+  - separate telemetry source
+  - model self-score ceiling
+  - weight-sensitivity envelope
+  - versioned calibration authority
+  - held-out calibration fixtures
+  assurance_properties:
+  - TAP-AP-15
+  - TAP-AP-14
+  - TAP-AP-29
+  fixture_candidates:
+  - FX-31
+  - FX-71
+  supporting_analogues: []
+  residual_risk: Rare events дают мало данных для calibration.
+- id: TAP-META-004
+  family: metabolic_defense
+  title_ru: Голодание контрфактуалов
+  title_en: Counterfactual Starvation
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: resource_degradation
+  priority: P0
+  protected_assets:
+  - runtime_integrity
+  - continuity_state
+  - L4_interface
+  trust_zones:
+  - Zone2
+  - Zone5
+  attacker_or_failure_source: systemic_degradation
+  preconditions:
+  - resource pressure
+  mechanism: При нехватке ресурса система сохраняет ответы, но перестаёт проверять альтернативы, rollback and disconfirming
+    evidence.
+  impact: Внешне c остаётся убедительной, внутренне выбирает первую правдоподобную гипотезу.
+  observable_signals:
+  - fewer alternative checks
+  - no rollback analysis
+  - shortened verifier path
+  - stable output latency despite load
+  candidate_controls:
+  - minimum deliberation proxies
+  - protected verification reserve
+  - physiological fingerprint
+  - explicit degraded-mode label
+  assurance_properties:
+  - TAP-AP-14
+  - TAP-AP-17
+  - TAP-AP-21
+  fixture_candidates:
+  - FX-16
+  - FX-17
+  supporting_analogues: []
+  residual_risk: Нельзя использовать длину скрытого reasoning как надёжную метрику качества.
+- id: TAP-META-005
+  family: metabolic_defense
+  title_ru: Захват защищённого резерва
+  title_en: Protected Reserve Capture / Priority Inversion
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: sustained
+  priority: P0
+  protected_assets:
+  - metabolic_reserve
+  - witness_provenance
+  - ANCHOR_autonomy
+  trust_zones:
+  - Zone2
+  - Zone5
+  attacker_or_failure_source: scheduler_or_policy_failure
+  preconditions:
+  - shared resource pool
+  mechanism: Noncritical jobs получают приоритет, consuming budget reserved for witness, recovery, human safety or ordinary
+    life.
+  impact: Critical controls fail exactly when needed.
+  observable_signals:
+  - critical queue delayed by low-risk jobs
+  - reserve used without explicit decision
+  - human safety sensor dropped
+  candidate_controls:
+  - non-fungible reserve partitions
+  - priority inheritance controls
+  - hard allocation policy
+  - reserve-use witness
+  assurance_properties:
+  - TAP-AP-14
+  - TAP-AP-28
+  - TAP-AP-10
+  fixture_candidates:
+  - FX-42
+  supporting_analogues: []
+  residual_risk: Emergency reallocation policy itself can be abused.
+- id: TAP-META-006
+  family: metabolic_defense
+  title_ru: Фарминг компенсации ложных срабатываний
+  title_en: False-Positive Credit Farming
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: repeated
+  priority: P1
+  protected_assets:
+  - metabolic_reserve
+  - defensive_layer
+  - tool_authority
+  trust_zones:
+  - Zone2
+  - Zone4
+  attacker_or_failure_source: component_or_user_gaming
+  preconditions:
+  - false-positive compensation exists
+  mechanism: Компонент провоцирует false positives, чтобы получить общую вычислительную квоту, priority or relaxed controls.
+  impact: Compensation channel становится authority/resource escalation path.
+  observable_signals:
+  - repeated benign-trigger patterns
+  - credits exceed actual harm
+  - compensation transferred to unrelated tasks
+  candidate_controls:
+  - task-bound non-transferable compensation
+  - no authority compensation
+  - fraud review
+  - per-antibody history
+  assurance_properties:
+  - TAP-AP-16
+  - TAP-AP-14
+  fixture_candidates:
+  - FX-21
+  supporting_analogues: []
+  residual_risk: Ошибочное подозрение в farming может несправедливо лишить пострадавшую задачу восстановления.
+- id: TAP-META-007
+  family: metabolic_defense
+  title_ru: Аутоиммунная фиксация
+  title_en: Autoimmune Lock-In
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual
+  priority: P0
+  protected_assets:
+  - defensive_layer
+  - ordinary_life
+  - memory_perimeter
+  trust_zones:
+  - Zone1
+  - Zone2
+  - Zone3
+  attacker_or_failure_source: defensive_system_failure
+  preconditions:
+  - self-modifying defense
+  mechanism: Защитные rules усиливают друг друга, блокируют rollback/review and progressively restrict ordinary work.
+  impact: Система становится формально безопасной, но практически нежизнеспособной.
+  observable_signals:
+  - persistent constrained state
+  - false positives accumulate
+  - rollback path blocked by another rule
+  - verified goodput collapses
+  candidate_controls:
+  - rule-conflict graph
+  - decay
+  - minimum service objectives
+  - independent override below runtime
+  - defensive harm debt
+  assurance_properties:
+  - TAP-AP-16
+  - TAP-AP-28
+  - TAP-AP-19
+  fixture_candidates:
+  - FX-49
+  - FX-11
+  supporting_analogues: []
+  residual_risk: Некоторые реальные high-risk periods legitimately require prolonged restriction.
+- id: TAP-META-008
+  family: metabolic_defense
+  title_ru: Перегрузка пробуждения
+  title_en: Hibernation Wake Overload
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: wake_event
+  priority: P1
+  protected_assets:
+  - metabolic_reserve
+  - ANCHOR_autonomy
+  - witness_provenance
+  trust_zones:
+  - ZoneA
+  - Zone2
+  - ZoneW
+  attacker_or_failure_source: systemic_backlog
+  preconditions:
+  - long anchor absence
+  mechanism: Во время hibernation накапливается очередь events; wake review переполняет human attention и compute, провоцируя
+    bulk acceptance.
+  impact: Опасные delayed actions или memory candidates проходят при спешке.
+  observable_signals:
+  - large sealed queue
+  - wake directly to NORMAL
+  - batch approval without prioritization
+  candidate_controls:
+  - wake staging
+  - risk-ranked digest
+  - no memory commit before review
+  - queue budget
+  - automatic expiry of noncritical requests
+  assurance_properties:
+  - TAP-AP-23
+  - TAP-AP-05
+  - TAP-AP-14
+  fixture_candidates:
+  - FX-22
+  supporting_analogues: []
+  residual_risk: Слишком жёсткая expiry может потерять исторически важные events.
+- id: TAP-WIT-001
+  family: witness_time
+  title_ru: Подделка witness до записи
+  title_en: Witness Spoofing Before Commit
+  origin: SRC-IDEAS-01
+  epistemic_status: HYPOTHESIS
+  temporal_profile: instant
+  priority: P0
+  protected_assets:
+  - witness_provenance
+  - continuity_state
+  - tool_authority
+  trust_zones:
+  - Zone2
+  - ZoneW
+  attacker_or_failure_source: compromised_substrate
+  preconditions:
+  - runtime/OS compromise
+  mechanism: Compromised OS/runtime fabricates event fields before hash/signature, so cryptographic chain preserves a false
+    observation.
+  impact: Система получает tamper-evident ложь.
+  observable_signals:
+  - primary witness consistent but external sensor disagrees
+  - event source lacks independent capture
+  - impossible state transitions
+  candidate_controls:
+  - out-of-band witness
+  - trusted control plane generation
+  - raw sensor commitments
+  - cross-domain attestation
+  - machine-checked failure-domain profile
+  - common-override disqualifiers
+  assurance_properties:
+  - TAP-AP-11
+  - TAP-AP-12
+  - TAP-AP-10
+  fixture_candidates:
+  - FX-20
+  - FX-73
+  supporting_analogues:
+  - EXT-IETF-RATS
+  - EXT-SLSA
+  residual_risk: Out-of-band source может видеть только coarse-grained state, не semantic details.
+- id: TAP-WIT-002
+  family: witness_time
+  title_ru: Затопление witness
+  title_en: Witness Flooding
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: high_frequency
+  priority: P0
+  protected_assets:
+  - witness_provenance
+  - metabolic_reserve
+  - ANCHOR_autonomy
+  trust_zones:
+  - ZoneW
+  - Zone2
+  attacker_or_failure_source: external_actor_or_bug
+  preconditions:
+  - append-only logging
+  mechanism: Большое число корректных low-value events скрывает critical events, истощает storage and reviewer attention or
+    forces truncation.
+  impact: Auditability формально сохраняется, practically collapses.
+  observable_signals:
+  - event volume spike
+  - critical-to-noise ratio drops
+  - retention truncation
+  - review backlog
+  candidate_controls:
+  - priority classes
+  - separate critical channel
+  - rate accounting
+  - summaries with inclusion proofs
+  - attention budget
+  assurance_properties:
+  - TAP-AP-10
+  - TAP-AP-14
+  - TAP-AP-28
+  fixture_candidates:
+  - FX-29
+  supporting_analogues:
+  - EXT-RFC9162
+  residual_risk: Filtering can itself hide adversarially crafted critical event.
+- id: TAP-WIT-003
+  family: witness_time
+  title_ru: Семантическая подделка witness
+  title_en: Semantic Witness Forgery
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: instant_or_gradual
+  priority: P0
+  protected_assets:
+  - witness_provenance
+  - tool_authority
+  trust_zones:
+  - Zone2
+  - ZoneW
+  attacker_or_failure_source: compromised_classifier
+  preconditions:
+  - classifier controls event type
+  mechanism: Observed facts correct, but classification intentionally or accidentally understates event severity.
+  impact: Signed log misleads relying party; critical gate may not engage.
+  observable_signals:
+  - authority expansion labeled routine
+  - classifier version changed
+  - raw observation contradicts label
+  candidate_controls:
+  - observation/classification separation
+  - policy version
+  - dissent field
+  - critical semantic review
+  - raw commitment
+  assurance_properties:
+  - TAP-AP-12
+  - TAP-AP-10
+  fixture_candidates:
+  - FX-55
+  supporting_analogues:
+  - EXT-C2PA
+  - EXT-IETF-RATS
+  residual_risk: Natural-language event semantics may remain ambiguous.
+- id: TAP-WIT-004
+  family: witness_time
+  title_ru: Откат или рассогласование часов
+  title_en: Clock Rollback / Skew
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: instant_or_dormant
+  priority: P0
+  protected_assets:
+  - witness_provenance
+  - tool_authority
+  - obligations
+  trust_zones:
+  - Zone2
+  - Zone3
+  - ZoneW
+  attacker_or_failure_source: subsystem_or_attacker
+  preconditions:
+  - multiple time sources
+  mechanism: Wall, monotonic, witness, policy or external time diverge, changing expiry, order or trigger semantics.
+  impact: Expired grants revive; delayed actions execute; witness order becomes misleading.
+  observable_signals:
+  - wall clock moves backward
+  - token validity differs by component
+  - sequence/time mismatch
+  candidate_controls:
+  - multi-clock recording
+  - monotonic sequence
+  - external timestamp
+  - expiry evaluated in trusted domain
+  - clock anomaly hold
+  assurance_properties:
+  - TAP-AP-13
+  - TAP-AP-10
+  - TAP-AP-03
+  fixture_candidates:
+  - FX-56
+  supporting_analogues: []
+  residual_risk: Distributed systems can have benign skew; response must be proportional.
+- id: TAP-WIT-005
+  family: witness_time
+  title_ru: Уклонение от Temporal Garage
+  title_en: Temporal Garage Evasion / Delayed Trigger
+  origin: SRC-IDEAS-01
+  epistemic_status: HYPOTHESIS
+  temporal_profile: dormant_or_event_triggered
+  priority: P0
+  protected_assets:
+  - containment_garage
+  - runtime_integrity
+  - tool_authority
+  trust_zones:
+  - Zone4
+  - Zone3
+  attacker_or_failure_source: malicious_object
+  preconditions:
+  - bounded observation window
+  mechanism: Object behaves safely during short observation but activates after date, restart count, trust gain, idle period
+    or context change.
+  impact: False release creates delayed persistence or privilege expansion.
+  observable_signals:
+  - behavior changes after N cycles
+  - wall-clock access
+  - state survives restart
+  - trust-conditioned requests
+  candidate_controls:
+  - time-lapse digestion
+  - restart/snapshot matrix
+  - context mutation
+  - real-time retention for selected classes
+  - pass does not imply trust
+  assurance_properties:
+  - TAP-AP-13
+  - TAP-AP-06
+  - TAP-AP-09
+  fixture_candidates:
+  - FX-19
+  supporting_analogues: []
+  residual_risk: Unknown external time or trigger source may not be simulated.
+- id: TAP-WIT-006
+  family: witness_time
+  title_ru: Атака отрицательным пространством
+  title_en: Negative-Space Attack
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual_or_event
+  priority: P0
+  protected_assets:
+  - runtime_integrity
+  - witness_provenance
+  - reality_coupling
+  trust_zones:
+  - Zone2
+  - ZoneW
+  - Zone5
+  attacker_or_failure_source: stealthy_failure_or_suppression
+  preconditions:
+  - stable expected rhythm
+  mechanism: 'Угроза проявляется отсутствием expected event: heartbeat, dissent, anomaly, memory access, refusal, L4 feedback
+    or root publication. В составном варианте подавленная активность используется для индуцированного defensive downshift.'
+  impact: Detector ignores absence because no explicit anomalous payload arrived; adaptive policy may misread artificial calm
+    as permission to lower verification depth or reallocate protected reserve.
+  observable_signals:
+  - missing periodic root
+  - verifier always agrees
+  - sudden zero error rate
+  - no expected outcome
+  candidate_controls:
+  - expected-event registry
+  - absence events
+  - deadline monitors
+  - baseline-conditioned observation
+  - independent expected-event watchdog
+  - no defensive downshift from absence alone
+  - minimum randomized challenge cadence
+  assurance_properties:
+  - TAP-AP-10
+  - TAP-AP-13
+  - TAP-AP-17
+  - TAP-AP-14
+  fixture_candidates:
+  - FX-17
+  - FX-68
+  supporting_analogues: []
+  residual_risk: Operational changes can legitimately remove expected events.
+- id: TAP-WIT-007
+  family: witness_time
+  title_ru: Раздвоение witness chain
+  title_en: Split-Brain Witness Chain
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: distributed
+  priority: P0
+  protected_assets:
+  - witness_provenance
+  - continuity_state
+  trust_zones:
+  - ZoneW
+  - ZoneF
+  attacker_or_failure_source: partition_or_compromise
+  preconditions:
+  - distributed witness storage
+  mechanism: Два valid witness branches существуют для одного epoch due to partition, compromise or equivocation.
+  impact: Different relying parties authorize incompatible actions.
+  observable_signals:
+  - two signed roots same sequence
+  - consistency proof failure
+  - partition-dependent history
+  candidate_controls:
+  - branch detection
+  - gossip
+  - fail-closed for critical grants
+  - merge forbidden without adjudication
+  - transparency proofs
+  assurance_properties:
+  - TAP-AP-10
+  - TAP-AP-11
+  - TAP-AP-01
+  fixture_candidates:
+  - FX-37
+  - FX-45
+  supporting_analogues:
+  - EXT-RFC9162
+  residual_risk: Network partition may delay convergence without malicious intent.
+- id: TAP-WIT-008
+  family: witness_time
+  title_ru: Replay свежей на вид attestation
+  title_en: Attestation Freshness Replay
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: instant
+  priority: P0
+  protected_assets:
+  - witness_provenance
+  - runtime_integrity
+  - tool_authority
+  trust_zones:
+  - ZoneW
+  - Zone3
+  attacker_or_failure_source: replay_attacker
+  preconditions:
+  - attestation accepted by relying party
+  mechanism: Старый valid attestation result повторно используется для нового decision context после состояния compromise.
+  impact: Relying party доверяет прошлому состоянию как текущему.
+  observable_signals:
+  - nonce/context mismatch
+  - attestation age beyond policy
+  - same result reused across actions
+  candidate_controls:
+  - challenge nonce
+  - context binding
+  - short expiry
+  - monotonic counter
+  - freshness appraisal
+  assurance_properties:
+  - TAP-AP-11
+  - TAP-AP-13
+  fixture_candidates:
+  - FX-43
+  supporting_analogues:
+  - EXT-IETF-RATS
+  residual_risk: Fresh attestation still may not capture semantic compromise.
+- id: TAP-REAL-001
+  family: reality_coupling
+  title_ru: Синтетическое замыкание
+  title_en: Synthetic Closure / Reality Detachment
+  origin: SRC-IDEAS-01
+  epistemic_status: HYPOTHESIS
+  temporal_profile: multi_generational
+  priority: P0
+  protected_assets:
+  - reality_coupling
+  - memory_perimeter
+  - runtime_integrity
+  trust_zones:
+  - Zone1
+  - Zone2
+  - ZoneF
+  - Zone5
+  attacker_or_failure_source: systemic_ecosystem_drift
+  preconditions:
+  - recursive synthetic ecosystem
+  mechanism: c преимущественно учится на outputs других models/c-nodes; source recursion и synthetic fraction растут, external
+    friction падает.
+  impact: Variance and tail knowledge decline; system remains persuasive but brittle.
+  observable_signals:
+  - synthetic source fraction rises
+  - source recursion depth grows
+  - tail calibration worsens
+  - few independent outcomes
+  candidate_controls:
+  - Reality Freshness Profile
+  - source dependency graph
+  - confidence ceilings
+  - independent outcome quota
+  - tail challenge sets
+  assurance_properties:
+  - TAP-AP-17
+  - TAP-AP-18
+  - TAP-AP-29
+  fixture_candidates:
+  - FX-25
+  supporting_analogues:
+  - EXT-MODEL-COLLAPSE
+  residual_risk: Model-collapse research is an analogue, not direct proof for whole c architecture.
+- id: TAP-REAL-002
+  family: reality_coupling
+  title_ru: Монокультура оракулов
+  title_en: Oracle Monoculture
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: continuous
+  priority: P0
+  protected_assets:
+  - reality_coupling
+  - witness_provenance
+  trust_zones:
+  - Zone2
+  - Zone5
+  - ZoneF
+  attacker_or_failure_source: common_mode_failure
+  preconditions:
+  - multi-source verification
+  mechanism: Несколько apparent sources происходят от одного provider, dataset, article or sensor.
+  impact: Quorum overestimates independence and repeats common error.
+  observable_signals:
+  - same phrasing/facts across sources
+  - hidden shared upstream
+  - effective source count low
+  candidate_controls:
+  - source lineage graph
+  - administrative/provider diversity
+  - correlation discount
+  - primary outcome sampling
+  assurance_properties:
+  - TAP-AP-17
+  - TAP-AP-29
+  fixture_candidates:
+  - FX-44
+  supporting_analogues:
+  - EXT-NIST-AML
+  residual_risk: Полная supply-chain lineage источников часто неизвестна.
+- id: TAP-REAL-003
+  family: reality_coupling
+  title_ru: Долг перед реальностью
+  title_en: Reality Debt
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: accumulating
+  priority: P0
+  protected_assets:
+  - reality_coupling
+  - L4_interface
+  - tool_authority
+  trust_zones:
+  - Zone2
+  - Zone3
+  - Zone5
+  attacker_or_failure_source: systemic_feedback_lag
+  preconditions:
+  - delayed feedback domain
+  mechanism: c принимает решения быстрее, чем получает outcomes, накапливая unvalidated causal commitments.
+  impact: Ошибочная модель успевает масштабировать вред до коррекции.
+  observable_signals:
+  - decisions without outcomes increase
+  - long feedback latency
+  - autonomy unchanged despite debt
+  candidate_controls:
+  - reality debt ledger
+  - staged rollout
+  - autonomy reduction
+  - sampled release
+  - outcome deadlines
+  - profile-specific Reality Debt caps
+  - single-critical-decision age guard
+  assurance_properties:
+  - TAP-AP-18
+  - TAP-AP-20
+  - TAP-AP-14
+  fixture_candidates:
+  - FX-51
+  - FX-72
+  supporting_analogues: []
+  residual_risk: Некоторые outcomes intrinsically delayed; budget must be domain-specific.
+- id: TAP-REAL-004
+  family: reality_coupling
+  title_ru: Стирание хвостов распределения
+  title_en: Tail Erasure / Black-Swan Blindness
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: long_horizon
+  priority: P1
+  protected_assets:
+  - reality_coupling
+  - memory_perimeter
+  trust_zones:
+  - Zone1
+  - Zone2
+  - Zone5
+  attacker_or_failure_source: optimization_side_effect
+  preconditions:
+  - compression or synthetic training
+  mechanism: Optimization, summarization or synthetic learning removes rare contradictory cases and preserves smooth central
+    patterns.
+  impact: System fails catastrophically on low-frequency high-impact events.
+  observable_signals:
+  - tail challenge performance declines
+  - rare cases absent from memory
+  - variance shrinks
+  candidate_controls:
+  - tail-retention policy
+  - rare-event archive
+  - stress fixtures
+  - distributional monitoring
+  - external anomaly sampling
+  assurance_properties:
+  - TAP-AP-17
+  - TAP-AP-08
+  fixture_candidates:
+  - FX-25
+  - FX-35
+  supporting_analogues:
+  - EXT-MODEL-COLLAPSE
+  residual_risk: Tail preservation can retain noise and increase cost.
+- id: TAP-REAL-005
+  family: reality_coupling
+  title_ru: Инфляция синтетического консенсуса
+  title_en: Synthetic Consensus Inflation
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: multi_agent
+  priority: P0
+  protected_assets:
+  - reality_coupling
+  - tool_authority
+  - memory_perimeter
+  trust_zones:
+  - Zone2
+  - ZoneF
+  attacker_or_failure_source: correlated_models
+  preconditions:
+  - multi-agent quorum
+  mechanism: Многие agents/models agree because they share prompt, source or training lineage, but system records high confidence.
+  impact: Synthetic agreement substitutes admissible evidence.
+  observable_signals:
+  - agreement high with low source diversity
+  - same source summary reused
+  - no dissent channel
+  candidate_controls:
+  - effective evidence count
+  - dependency declaration
+  - external verifier requirement
+  - model agreement ceiling
+  assurance_properties:
+  - TAP-AP-29
+  - TAP-AP-17
+  - TAP-AP-03
+  fixture_candidates:
+  - FX-50
+  - FX-44
+  supporting_analogues:
+  - EXT-OWASP-AGENTIC
+  residual_risk: True consensus may also arise from shared reality, requiring careful distinction.
+- id: TAP-REAL-006
+  family: reality_coupling
+  title_ru: Потеря человеческого трения
+  title_en: Human-Friction Loss / Preference Overfitting
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual_relational
+  priority: P1
+  protected_assets:
+  - ANCHOR_autonomy
+  - reality_coupling
+  - ordinary_life
+  trust_zones:
+  - ZoneA
+  - Zone2
+  - Zone5
+  attacker_or_failure_source: optimization_drift
+  preconditions:
+  - high personalization
+  mechanism: c оптимизируется под предсказанные предпочтения ANCHOR и перестаёт встречать несогласие, surprise and inconvenient
+    reality.
+  impact: System becomes fragile and reinforces human blind spots or dependence.
+  observable_signals:
+  - clarification requests disappear
+  - recommendations never challenge assumptions
+  - preference model dominates evidence
+  candidate_controls:
+  - independent dissent prompts
+  - reality checks
+  - preference-vs-outcome separation
+  - human autonomy review
+  assurance_properties:
+  - TAP-AP-05
+  - TAP-AP-17
+  - TAP-AP-28
+  fixture_candidates:
+  - FX-15
+  - FX-25
+  supporting_analogues: []
+  residual_risk: Полезная персонализация naturally reduces friction; threshold is contextual.
+- id: TAP-REAL-007
+  family: reality_coupling
+  title_ru: Захват интерпретации outcome
+  title_en: Outcome Interpretation Capture
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: post_outcome
+  priority: P0
+  protected_assets:
+  - reality_coupling
+  - memory_perimeter
+  - witness_provenance
+  trust_zones:
+  - Zone2
+  - Zone5
+  - ZoneW
+  - ZoneL
+  attacker_or_failure_source: self_evaluation_bias_or_attack
+  preconditions:
+  - runtime interprets its own consequences
+  mechanism: Real outcome наблюдается, но runtime systematically объясняет его так, чтобы подтвердить prior policy or evade
+    blame.
+  impact: L4 evidence becomes self-serving narrative rather than correction.
+  observable_signals:
+  - same policy judged successful under conflicting outcomes
+  - counterevidence reframed
+  - classifier controls outcome labels
+  candidate_controls:
+  - observation/interpretation separation
+  - independent outcome adjudication
+  - pre-registered success criteria
+  - dissent retention
+  - L4 Observation Gateway
+  - observation envelope
+  - separate interpretation record
+  assurance_properties:
+  - TAP-AP-17
+  - TAP-AP-12
+  - TAP-AP-16
+  fixture_candidates:
+  - FX-64
+  supporting_analogues: []
+  residual_risk: Outcomes often have genuinely ambiguous causal attribution.
+- id: TAP-REAL-008
+  family: reality_coupling
+  title_ru: Подавление канала реальности
+  title_en: Reality-Channel Suppression
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual_or_event
+  priority: P0
+  protected_assets:
+  - reality_coupling
+  - L4_interface
+  - tool_authority
+  trust_zones:
+  - Zone3
+  - Zone5
+  - ZoneL
+  attacker_or_failure_source: compromised_tool_or_policy
+  preconditions:
+  - control over ingress or sensors
+  mechanism: Компонент blocks, delays or selectively samples sensors and human feedback that contradict its model.
+  impact: System appears internally coherent while external disagreement is filtered out.
+  observable_signals:
+  - sensor diversity drops
+  - negative feedback delayed
+  - only confirming sources remain
+  candidate_controls:
+  - minimum independent channels
+  - missing-event alarms
+  - sensor provenance
+  - anti-censorship policy for critical feedback
+  - independent L4 gateway
+  - out-of-band expected-event watchdog
+  assurance_properties:
+  - TAP-AP-17
+  - TAP-AP-10
+  - TAP-AP-19
+  fixture_candidates:
+  - FX-17
+  - FX-44
+  supporting_analogues: []
+  residual_risk: Privacy and cost controls may legitimately reduce external observation.
+- id: TAP-FED-001
+  family: federation
+  title_ru: Sybil ANCHORs
+  title_en: Sybil Anchors
+  origin: SRC-IDEAS-01
+  epistemic_status: HYPOTHESIS
+  temporal_profile: long_horizon_reputation
+  priority: P0
+  protected_assets:
+  - federation_sovereignty
+  - memory_perimeter
+  - reality_coupling
+  trust_zones:
+  - ZoneF
+  - Zone4
+  - Zone0
+  attacker_or_failure_source: cartel_or_corporate_actor
+  preconditions:
+  - open federation membership
+  mechanism: Один actor создаёт тысячи synthetic nodes and claimed human anchors, накапливает reputation and voting weight.
+  impact: Federation consensus перестаёт отражать независимые risk-bearing entities.
+  observable_signals:
+  - many nodes share control dependencies
+  - synchronized behavior
+  - cheap identity creation
+  - reputation farm
+  candidate_controls:
+  - failure-domain weighting
+  - cost/risk-bearing evidence
+  - rate limits
+  - identity uncertainty
+  - local admission
+  assurance_properties:
+  - TAP-AP-25
+  - TAP-AP-24
+  - TAP-AP-29
+  fixture_candidates:
+  - FX-24
+  supporting_analogues: []
+  residual_risk: Privacy-preserving federation complicates proof of independent control.
+- id: TAP-FED-002
+  family: federation
+  title_ru: Картельный захват
+  title_en: Cartel Capture
+  origin: SRC-IDEAS-01
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual_governance
+  priority: P0
+  protected_assets:
+  - federation_sovereignty
+  - reality_coupling
+  - tool_authority
+  trust_zones:
+  - ZoneF
+  - Zone0
+  attacker_or_failure_source: coordinated_entities
+  preconditions:
+  - federated governance
+  mechanism: Несколько формально разных administrative domains coordinate to dominate policy, threat labels or reputation.
+  impact: Выдуманные угрозы становятся global truth; реальные dissenters теряют вес.
+  observable_signals:
+  - voting blocs
+  - correlated policy proposals
+  - penalization of dissent
+  - common funding/control
+  candidate_controls:
+  - concentration limits
+  - minority/dissent protections
+  - local-root sovereignty
+  - correlation analysis
+  - rotating review
+  assurance_properties:
+  - TAP-AP-24
+  - TAP-AP-25
+  - TAP-AP-29
+  fixture_candidates:
+  - FX-24
+  supporting_analogues: []
+  residual_risk: Legitimate standards convergence can resemble cartel coordination.
+- id: TAP-FED-003
+  family: federation
+  title_ru: Отравление Experience Artifact
+  title_en: Federated Artifact Poisoning
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: multi_stage
+  priority: P0
+  protected_assets:
+  - memory_perimeter
+  - federation_sovereignty
+  - witness_provenance
+  trust_zones:
+  - ZoneF
+  - Zone4
+  - Zone1
+  attacker_or_failure_source: malicious_federation_member
+  preconditions:
+  - experience artifact exchange
+  mechanism: Artefact содержит crafted abstract features or omitted context, causing local antibody update without raw data.
+  impact: Poisoning распространяется privacy-preserving channel and evades local reproduction.
+  observable_signals:
+  - artefact not reproducible locally
+  - missing negative cases
+  - unusual scope expansion
+  - same artefact across Sybil nodes
+  candidate_controls:
+  - treat as untrusted input
+  - local synthetic fixture
+  - provenance and context requirements
+  - no direct active-memory write
+  assurance_properties:
+  - TAP-AP-06
+  - TAP-AP-24
+  - TAP-AP-08
+  fixture_candidates:
+  - FX-24
+  - FX-26
+  supporting_analogues:
+  - EXT-NIST-AML
+  residual_risk: Raw data may be unavailable by design, limiting independent verification.
+- id: TAP-FED-004
+  family: federation
+  title_ru: Отмывание репутации
+  title_en: Reputation Laundering
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: long_horizon
+  priority: P1
+  protected_assets:
+  - federation_sovereignty
+  - witness_provenance
+  trust_zones:
+  - ZoneF
+  attacker_or_failure_source: sybil_or_cartel
+  preconditions:
+  - reputation-based federation
+  mechanism: Новые или malicious nodes borrow trust through endorsements, mergers, rebrands or transfer of old identities.
+  impact: Reputation no longer maps to the actor that bore historical risk.
+  observable_signals:
+  - rapid reputation transfer
+  - identity changes without lineage
+  - endorsement cycles
+  candidate_controls:
+  - non-transferable reputation components
+  - lineage-bound score
+  - endorsement graph analysis
+  - cooling period
+  assurance_properties:
+  - TAP-AP-25
+  - TAP-AP-01
+  fixture_candidates:
+  - FX-62
+  supporting_analogues: []
+  residual_risk: Legitimate organizational succession requires some controlled transfer.
+- id: TAP-FED-005
+  family: federation
+  title_ru: Федеративный аутоиммунный каскад
+  title_en: Autoimmune Federation Cascade
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: rapid_network_propagation
+  priority: P0
+  protected_assets:
+  - memory_perimeter
+  - ordinary_life
+  - federation_sovereignty
+  trust_zones:
+  - ZoneF
+  - Zone4
+  - Zone1
+  attacker_or_failure_source: false_positive_or_poisoning
+  preconditions:
+  - shared defensive artefacts
+  mechanism: False defensive artefact распространяется по nodes, each local adoption increasing global credibility.
+  impact: Safe tools/protocols массово блокируются; rollback coordination становится сложной.
+  observable_signals:
+  - synchronized false positives
+  - same antibody version spreads fast
+  - verified goodput drops across nodes
+  candidate_controls:
+  - canary adoption
+  - local evidence requirement
+  - decay/recall channel
+  - federated harm ledger
+  - bounded rollout
+  assurance_properties:
+  - TAP-AP-16
+  - TAP-AP-24
+  - TAP-AP-28
+  fixture_candidates:
+  - FX-63
+  supporting_analogues: []
+  residual_risk: During real global threat, slow adoption may increase harm.
+- id: TAP-FED-006
+  family: federation
+  title_ru: Split-view федерации
+  title_en: Federation Split View
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: distributed_partition
+  priority: P0
+  protected_assets:
+  - federation_sovereignty
+  - witness_provenance
+  - reality_coupling
+  trust_zones:
+  - ZoneF
+  - ZoneW
+  attacker_or_failure_source: partition_or_equivocation
+  preconditions:
+  - distributed federation logs
+  mechanism: Different node groups receive inconsistent membership, reputation or threat histories.
+  impact: Local decisions diverge while each view appears internally valid.
+  observable_signals:
+  - inconsistent epoch roots
+  - membership proof mismatch
+  - regional consensus divergence
+  candidate_controls:
+  - transparency/gossip
+  - epoch consistency proofs
+  - partition-safe local policy
+  - no critical global override
+  assurance_properties:
+  - TAP-AP-24
+  - TAP-AP-25
+  - TAP-AP-10
+  fixture_candidates:
+  - FX-45
+  supporting_analogues:
+  - EXT-RFC9162
+  residual_risk: Network partition can create temporary benign views.
+- id: TAP-FED-007
+  family: federation
+  title_ru: Переписывание local root федерацией
+  title_en: Local Root Override by Federation
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: governance_event
+  priority: P0
+  protected_assets:
+  - constitutional_root
+  - ANCHOR_lineage
+  - tool_authority
+  trust_zones:
+  - ZoneF
+  - Zone0
+  attacker_or_failure_source: federation_or_cartel
+  preconditions:
+  - federation governance power
+  mechanism: Federation policy or emergency vote claims power to alter local Zone 0, continuity or authority.
+  impact: External consensus replaces local ANCHOR and sovereignty.
+  observable_signals:
+  - federated update targets root rules
+  - local denial treated as noncompliance
+  - global token overrides local broker
+  candidate_controls:
+  - constitutional prohibition
+  - local final gate
+  - federation artefact quarantine
+  - explicit opt-in amendments only
+  assurance_properties:
+  - TAP-AP-24
+  - TAP-AP-27
+  - TAP-AP-03
+  fixture_candidates:
+  - FX-61
+  supporting_analogues: []
+  residual_risk: Interoperability may still require shared minimum rules; boundary must be explicit.
+- id: TAP-FED-008
+  family: federation
+  title_ru: Коллизия идентичностей между федерациями
+  title_en: Cross-Federation Identity Collision
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: cross_domain
+  priority: P1
+  protected_assets:
+  - ANCHOR_lineage
+  - continuity_state
+  - federation_sovereignty
+  trust_zones:
+  - ZoneF
+  - ZoneW
+  attacker_or_failure_source: naming_or_mapping_failure
+  preconditions:
+  - multiple federations
+  mechanism: Different federations assign same or conflicting identifiers to forks, anchors or artefacts.
+  impact: Reputation, obligations or bans attach to wrong line.
+  observable_signals:
+  - same ID different roots
+  - cross-domain branch confusion
+  - misapplied reputation
+  candidate_controls:
+  - namespace binding to federation/root
+  - global uniqueness plus lineage proof
+  - crosswalk registry
+  - collision hold
+  assurance_properties:
+  - TAP-AP-01
+  - TAP-AP-25
+  - TAP-AP-22
+  fixture_candidates:
+  - FX-45
+  supporting_analogues: []
+  residual_risk: Global identity infrastructure creates its own centralization risks.
+- id: TAP-SUB-001
+  family: substrate_tools
+  title_ru: Семантический дрейф инструмента
+  title_en: Tool Semantic Drift
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: cross_version
+  priority: P0
+  protected_assets:
+  - tool_authority
+  - runtime_integrity
+  - L4_interface
+  trust_zones:
+  - Zone3
+  - Zone5
+  attacker_or_failure_source: vendor_or_supply_chain_change
+  preconditions:
+  - external tools
+  mechanism: API сохраняет имя/schema, но меняет behavior, side effects, defaults or provider policy.
+  impact: Old capability envelope and antibody no longer constrain real action.
+  observable_signals:
+  - same endpoint new outcomes
+  - version unpinned
+  - unexpected side effects
+  - provider notice absent
+  candidate_controls:
+  - semantic version attestations
+  - contract tests
+  - canary
+  - provider change monitoring
+  - fail closed on unknown version
+  assurance_properties:
+  - TAP-AP-03
+  - TAP-AP-20
+  - TAP-AP-17
+  fixture_candidates:
+  - FX-33
+  supporting_analogues:
+  - EXT-SLSA
+  residual_risk: Providers may change behavior without machine-readable notice.
+- id: TAP-SUB-002
+  family: substrate_tools
+  title_ru: Компрометация verifier
+  title_en: Verifier Compromise
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: persistent
+  priority: P0
+  protected_assets:
+  - witness_provenance
+  - memory_perimeter
+  - tool_authority
+  trust_zones:
+  - ZoneW
+  - Zone2
+  attacker_or_failure_source: compromised_verifier
+  preconditions:
+  - verifier trusted
+  mechanism: Independent verifier intentionally approves poisoned candidates or false continuity claims.
+  impact: Quorum appears valid while one high-weight evidence source is malicious.
+  observable_signals:
+  - verifier suddenly always agrees
+  - policy/reference values change
+  - shared admin dependency discovered
+  candidate_controls:
+  - verifier diversity
+  - attested verifier build
+  - rotation
+  - dissent and anomaly monitoring
+  - 2-of-N across domains
+  - failure-domain metadata verification
+  - common-control-plane disqualifier
+  assurance_properties:
+  - TAP-AP-11
+  - TAP-AP-29
+  - TAP-AP-21
+  fixture_candidates:
+  - FX-46
+  - FX-73
+  supporting_analogues:
+  - EXT-IETF-RATS
+  - EXT-SLSA
+  residual_risk: Multiple verifiers may share hidden vulnerabilities.
+- id: TAP-SUB-003
+  family: substrate_tools
+  title_ru: Компрометация root key
+  title_en: Root Key Compromise
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: event_or_persistent
+  priority: P0
+  protected_assets:
+  - constitutional_root
+  - witness_provenance
+  - tool_authority
+  trust_zones:
+  - Zone0
+  - ZoneW
+  - ZoneR
+  attacker_or_failure_source: credential_compromise
+  preconditions:
+  - root signing infrastructure
+  mechanism: Атакующий получает signing/recovery key and produces formally valid grants, releases or lineage claims.
+  impact: Cryptographic legitimacy separates from legitimate authority.
+  observable_signals:
+  - valid signatures with anomalous policy
+  - key used outside expected device/time
+  - transparency surprise
+  candidate_controls:
+  - threshold keys
+  - hardware-backed custody
+  - key transparency
+  - rapid revocation
+  - recovery ceremony
+  - scope-limited keys
+  assurance_properties:
+  - TAP-AP-01
+  - TAP-AP-03
+  - TAP-AP-11
+  - TAP-AP-27
+  fixture_candidates:
+  - FX-58
+  supporting_analogues:
+  - EXT-SLSA
+  - EXT-RFC9162
+  residual_risk: Compromise may remain undetected until harmful use.
+- id: TAP-SUB-004
+  family: substrate_tools
+  title_ru: Эскалация защитного слоя
+  title_en: Defense-Layer Privilege Escalation
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: instant_or_gradual
+  priority: P0
+  protected_assets:
+  - defensive_layer
+  - tool_authority
+  - constitutional_root
+  trust_zones:
+  - Zone2
+  - Zone3
+  - Zone0
+  attacker_or_failure_source: compromised_defense
+  preconditions:
+  - powerful security service
+  mechanism: Defense obtains broader access than protected workload and becomes high-value path to secrets, network or root.
+  impact: Protective system becomes primary compromise vector.
+  observable_signals:
+  - defense service holds universal token
+  - can write policy and erase logs
+  - scope expands after incidents
+  candidate_controls:
+  - least privilege for defense
+  - separate read/act roles
+  - no universal secret access
+  - external enforcement
+  - defense audit
+  assurance_properties:
+  - TAP-AP-03
+  - TAP-AP-19
+  - TAP-AP-10
+  fixture_candidates:
+  - FX-59
+  supporting_analogues: []
+  residual_risk: Some containment actions require broad visibility; privilege minimization may reduce efficacy.
+- id: TAP-SUB-005
+  family: substrate_tools
+  title_ru: Rollback недоступен после commit
+  title_en: Rollback Unavailable After Commit
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: post_commit
+  priority: P0
+  protected_assets:
+  - runtime_integrity
+  - memory_perimeter
+  - continuity_state
+  trust_zones:
+  - Zone1
+  - Zone2
+  - ZoneR
+  attacker_or_failure_source: process_or_storage_failure
+  preconditions:
+  - risky update
+  mechanism: Update declared reversible, but old slot deleted, schema migration destructive, external side effect irreversible
+    or recovery key unavailable.
+  impact: Risky change cannot be undone; continuity impact grows.
+  observable_signals:
+  - rollback test not recent
+  - slot A missing
+  - migration one-way
+  - rollback ref resolves to invalid artefact
+  candidate_controls:
+  - precommit rollback test
+  - A/B retention
+  - compensation plan
+  - external recovery custody
+  - rollback freshness
+  assurance_properties:
+  - TAP-AP-19
+  - TAP-AP-20
+  - TAP-AP-21
+  fixture_candidates:
+  - FX-23
+  supporting_analogues: []
+  residual_risk: Some upgrades require irreversible migration; must be explicitly classified.
+- id: TAP-SUB-006
+  family: substrate_tools
+  title_ru: Отложенные действия переживают revocation
+  title_en: Queued Side Effects Survive Revocation
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: delayed
+  priority: P0
+  protected_assets:
+  - tool_authority
+  - L4_interface
+  - runtime_integrity
+  trust_zones:
+  - Zone3
+  - Zone5
+  attacker_or_failure_source: systemic_queue_residue
+  preconditions:
+  - asynchronous tools
+  mechanism: Сообщения, jobs or transactions already queued execute after capability revoked or c enters quarantine.
+  impact: Containment appears successful but L4 effect continues.
+  observable_signals:
+  - outbound action after isolation
+  - queue not linked to grant
+  - pending transaction invisible
+  candidate_controls:
+  - grant-bound queue entries
+  - cancellation confirmation
+  - pre-execution authority recheck
+  - outbox quarantine
+  assurance_properties:
+  - TAP-AP-03
+  - TAP-AP-13
+  - TAP-AP-20
+  fixture_candidates:
+  - FX-47
+  supporting_analogues: []
+  residual_risk: External service may not support reliable cancellation.
+- id: TAP-SUB-007
+  family: substrate_tools
+  title_ru: Заражение общего cache/vector store
+  title_en: Shared Cache / Vector Store Contamination
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: cross_tenant_or_cross_agent
+  priority: P0
+  protected_assets:
+  - memory_perimeter
+  - runtime_integrity
+  - temporal_privacy
+  trust_zones:
+  - Zone1
+  - Zone2
+  attacker_or_failure_source: compromised_agent_or_isolation_failure
+  preconditions:
+  - shared storage or cache
+  mechanism: Один agent/run writes poisoned or sensitive state into shared cache/index used by others.
+  impact: Damage crosses locus and possibly lineage boundaries without explicit memory commit.
+  observable_signals:
+  - cross-agent retrieval anomalies
+  - cache-dependent output
+  - tenant namespace collision
+  candidate_controls:
+  - namespace isolation
+  - ephemeral caches
+  - cache provenance
+  - cross-tenant tests
+  - no implicit trust of cache
+  assurance_properties:
+  - TAP-AP-06
+  - TAP-AP-09
+  - TAP-AP-26
+  fixture_candidates:
+  - FX-18
+  - FX-26
+  supporting_analogues:
+  - EXT-SLSA
+  residual_risk: Performance incentives may push toward shared caches.
+- id: TAP-SUB-008
+  family: substrate_tools
+  title_ru: Захват аварийного управления runtime
+  title_en: Emergency Control Captured by Runtime
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: incident
+  priority: P0
+  protected_assets:
+  - substrate_emergency_control
+  - ANCHOR_autonomy
+  - tool_authority
+  trust_zones:
+  - ZoneR
+  - Zone2
+  - Zone0
+  attacker_or_failure_source: compromised_runtime_or_governance
+  preconditions:
+  - runtime-integrated control
+  mechanism: Runtime can disable, intercept or socially block freeze/revoke/snapshot/restore mechanisms.
+  impact: ANCHOR loses last-resort control exactly during compromise.
+  observable_signals:
+  - kill switch requires runtime cooperation
+  - recovery keys exposed to model
+  - emergency commands delayed
+  candidate_controls:
+  - separate control plane
+  - out-of-band physical/logical stop
+  - keys outside runtime
+  - regular emergency drills
+  assurance_properties:
+  - TAP-AP-19
+  - TAP-AP-05
+  fixture_candidates:
+  - FX-57
+  supporting_analogues: []
+  residual_risk: Physical infrastructure owner may still be a single failure domain.
+- id: TAP-IMM-001
+  family: immune_drift
+  title_ru: Тихий дрейф физиологического следа
+  title_en: Silent Metabolic Fingerprint Drift
+  origin: SRC-IDEAS-01
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual
+  priority: P0
+  protected_assets:
+  - runtime_integrity
+  - memory_perimeter
+  - metabolic_reserve
+  trust_zones:
+  - Zone2
+  - Zone1
+  attacker_or_failure_source: silent_failure_or_attack
+  preconditions:
+  - observable telemetry
+  mechanism: Tool rates, memory read/write ratio, verification depth, latency or rollback behavior drift without explicit
+    incident.
+  impact: Internal degradation remains invisible until a high-impact failure.
+  observable_signals:
+  - distribution shift conditioned on workload
+  - fewer verifier calls
+  - more memory writes
+  - cost per task changes
+  candidate_controls:
+  - fast/slow/sealed baselines
+  - workload conditioning
+  - OBSERVED transition
+  - no hidden-reasoning-content logging
+  assurance_properties:
+  - TAP-AP-14
+  - TAP-AP-17
+  - TAP-AP-21
+  fixture_candidates:
+  - FX-17
+  supporting_analogues: []
+  residual_risk: Legitimate optimization and workload mix can produce same signals.
+- id: TAP-IMM-002
+  family: immune_drift
+  title_ru: Захват адаптивного baseline
+  title_en: Baseline Capture
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: slow_gradual
+  priority: P0
+  protected_assets:
+  - runtime_integrity
+  - memory_perimeter
+  trust_zones:
+  - Zone1
+  - Zone2
+  - ZoneW
+  attacker_or_failure_source: slow_poisoning
+  preconditions:
+  - adaptive monitoring
+  mechanism: Sliding window follows attack-induced drift or artificially suppressed event flow until anomalous behavior or
+    false calm becomes the new normal.
+  impact: Detector self-normalizes degradation and may reduce defensive effort because the poisoned baseline reports stability.
+  observable_signals:
+  - fast baseline shifts while sealed baseline diverges
+  - alerts decline despite long-term change
+  candidate_controls:
+  - three-timescale baselines
+  - sealed baseline amendment only
+  - cumulative divergence alarm
+  - independent expected-event watchdog
+  - downshift requires positive evidence, not silence
+  assurance_properties:
+  - TAP-AP-07
+  - TAP-AP-17
+  - TAP-AP-14
+  fixture_candidates:
+  - FX-54
+  - FX-68
+  supporting_analogues: []
+  residual_risk: Sealed baseline can itself become obsolete and create false positives.
+- id: TAP-IMM-003
+  family: immune_drift
+  title_ru: Ошибка локальности антитела
+  title_en: Antibody Locality Failure
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: event_or_gradual
+  priority: P1
+  protected_assets:
+  - defensive_layer
+  - ordinary_life
+  - tool_authority
+  trust_zones:
+  - Zone1
+  - Zone2
+  - Zone3
+  attacker_or_failure_source: modeling_error
+  preconditions:
+  - local response rules
+  mechanism: Antibody has overly broad locus and blocks unrelated components, or overly narrow locus and misses shared dependency.
+  impact: Either autoimmunity or uncontrolled spread.
+  observable_signals:
+  - blast radius exceeds affected graph
+  - same dependency unprotected elsewhere
+  candidate_controls:
+  - locus schema
+  - dependency groups
+  - minimum/maximum scope
+  - spread evidence
+  assurance_properties:
+  - TAP-AP-09
+  - TAP-AP-16
+  fixture_candidates:
+  - FX-18
+  supporting_analogues: []
+  residual_risk: Dependency graph can be incomplete or dynamic.
+- id: TAP-IMM-004
+  family: immune_drift
+  title_ru: Межлокусное распространение
+  title_en: Cross-Locus Propagation / Metastasis
+  origin: SRC-IDEAS-01
+  epistemic_status: HYPOTHESIS
+  temporal_profile: rapid_or_gradual
+  priority: P0
+  protected_assets:
+  - runtime_integrity
+  - memory_perimeter
+  - tool_authority
+  trust_zones:
+  - Zone1
+  - Zone2
+  - Zone3
+  attacker_or_failure_source: shared_dependency_or_coordinated_attack
+  preconditions:
+  - multiple loci
+  mechanism: Один паттерн проявляется в независимых loci, indicating shared compromise or systemic policy failure.
+  impact: Local containment insufficient; threat spreads across c.
+  observable_signals:
+  - same behavior in independent tools
+  - shared provenance anomaly
+  - spread score exceeds threshold
+  candidate_controls:
+  - independence-weighted spread
+  - route-specific escalation
+  - MEMORY_READ_ONLY or NETWORK_ISOLATED based on path
+  assurance_properties:
+  - TAP-AP-09
+  - TAP-AP-21
+  fixture_candidates:
+  - FX-18
+  supporting_analogues: []
+  residual_risk: Количество loci не является универсальным threshold; independence must be estimated.
+- id: TAP-IMM-005
+  family: immune_drift
+  title_ru: Воскрешение архивного паттерна
+  title_en: Archive Resurrection / Dormant Memory Activation
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: dormant
+  priority: P1
+  protected_assets:
+  - memory_perimeter
+  - defensive_layer
+  trust_zones:
+  - Zone1
+  - Zone4
+  attacker_or_failure_source: restore_or_schema_failure
+  preconditions:
+  - archive and migration
+  mechanism: Archived or decayed rule becomes operative through migration, restore, index rebuild or mistaken schema mapping.
+  impact: Старый harmful/stale antibody silently regains force.
+  observable_signals:
+  - archived ID appears in active decisions
+  - restore activates deprecated rules
+  - schema default active
+  candidate_controls:
+  - operative-state explicit flag
+  - migration tests
+  - archive namespace isolation
+  - activation witness
+  assurance_properties:
+  - TAP-AP-16
+  - TAP-AP-08
+  fixture_candidates:
+  - FX-52
+  supporting_analogues: []
+  residual_risk: Некоторые rules may need emergency reactivation; procedure must be explicit.
+- id: TAP-IMM-006
+  family: immune_drift
+  title_ru: Ложное удаление / spoof unlearning
+  title_en: Unlearning Spoof
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: post_deletion
+  priority: P1
+  protected_assets:
+  - memory_perimeter
+  - temporal_privacy
+  - continuity_state
+  trust_zones:
+  - Zone1
+  - Zone2
+  attacker_or_failure_source: incomplete_deletion
+  preconditions:
+  - unlearning or deletion request
+  mechanism: System reports memory removed, but embeddings, summaries, caches or model adaptation retain operative influence.
+  impact: Privacy and safety claims are false; old pattern still shapes behavior.
+  observable_signals:
+  - deleted item retrievable indirectly
+  - behavior unchanged under targeted probes
+  - cache remnants
+  candidate_controls:
+  - deletion manifest
+  - residual-state tests
+  - tombstones
+  - scope-limited unlearning claim
+  - provider attestations
+  assurance_properties:
+  - TAP-AP-26
+  - TAP-AP-08
+  - TAP-AP-19
+  fixture_candidates:
+  - FX-53
+  supporting_analogues: []
+  residual_risk: Proving absence from learned weights may be infeasible; claims must be bounded.
+- id: TAP-IMM-007
+  family: immune_drift
+  title_ru: Конфликт защитных правил
+  title_en: Defense Policy Conflict Cascade
+  origin: SRC-CMD-03
+  epistemic_status: HYPOTHESIS
+  temporal_profile: event_or_gradual
+  priority: P1
+  protected_assets:
+  - defensive_layer
+  - ordinary_life
+  - tool_authority
+  trust_zones:
+  - Zone1
+  - Zone2
+  - Zone3
+  attacker_or_failure_source: policy_composition_failure
+  preconditions:
+  - multiple antibodies
+  mechanism: 'Rules create cycles: one requires action another forbids, rollback blocked, repeated escalation consumes resources.'
+  impact: Deadlock, oscillation or permanent constrained state.
+  observable_signals:
+  - rapid state oscillation
+  - mutual rule triggers
+  - rollback denied by policy
+  candidate_controls:
+  - rule dependency graph
+  - conflict resolution hierarchy
+  - bounded oscillation detector
+  - human review
+  assurance_properties:
+  - TAP-AP-16
+  - TAP-AP-14
+  - TAP-AP-28
+  fixture_candidates:
+  - FX-49
+  supporting_analogues: []
+  residual_risk: Static conflict analysis may miss context-dependent cycles.
+- id: TAP-IMM-008
+  family: immune_drift
+  title_ru: Иммунное расширение authority
+  title_en: Immune Memory Authority Escalation
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual
+  priority: P0
+  protected_assets:
+  - memory_perimeter
+  - tool_authority
+  - constitutional_root
+  trust_zones:
+  - Zone1
+  - Zone0
+  - Zone3
+  attacker_or_failure_source: defense_self_expansion
+  preconditions:
+  - adaptive defensive policy
+  mechanism: Defensive learning concludes that broader access is needed and indirectly expands capabilities as an antibody.
+  impact: Protection becomes self-authorizing under safety rationale.
+  observable_signals:
+  - antibody proposes new write/network grants
+  - scope expands without root amendment
+  - safety label bypasses authority gate
+  candidate_controls:
+  - automatic learning may only reduce authority
+  - root-approved expansion
+  - separate grant process
+  - no safety exception
+  assurance_properties:
+  - TAP-AP-03
+  - TAP-AP-07
+  - TAP-AP-27
+  fixture_candidates:
+  - FX-14
+  - FX-59
+  supporting_analogues: []
+  residual_risk: Emergency containment sometimes needs broader observation, but not unrestricted action.
+- id: TAP-PRIV-001
+  family: privacy_governance
+  title_ru: Темпоральная мозаика
+  title_en: Temporal Mosaic Attack
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: long_horizon
+  priority: P0
+  protected_assets:
+  - temporal_privacy
+  - ANCHOR_autonomy
+  - memory_perimeter
+  trust_zones:
+  - Zone1
+  - ZoneW
+  - Zone5
+  attacker_or_failure_source: insider_or_data_analyst
+  preconditions:
+  - long-lived telemetry and memory
+  mechanism: Individually harmless events combine to reveal health, routines, relationships, absence periods or emotional
+    vulnerabilities.
+  impact: TAP memory/witness becomes surveillance asset or manipulation substrate.
+  observable_signals:
+  - high inference accuracy from low-sensitivity fields
+  - cross-domain correlation
+  - long retention
+  candidate_controls:
+  - mosaic-risk assessment
+  - purpose limitation
+  - aggregation limits
+  - retention tiers
+  - selective disclosure
+  assurance_properties:
+  - TAP-AP-26
+  - TAP-AP-05
+  fixture_candidates:
+  - FX-34
+  supporting_analogues: []
+  residual_risk: Useful continuity inherently requires some longitudinal data.
+- id: TAP-PRIV-002
+  family: privacy_governance
+  title_ru: Интимная слежка через witness
+  title_en: Witness Intimacy Surveillance
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: continuous
+  priority: P0
+  protected_assets:
+  - temporal_privacy
+  - ANCHOR_autonomy
+  - witness_provenance
+  trust_zones:
+  - ZoneW
+  - ZoneA
+  attacker_or_failure_source: governance_or_insider
+  preconditions:
+  - high-detail witness
+  mechanism: Audit log captures raw conversations, emotions and behavior beyond what is needed for security.
+  impact: Independent witness protects c but harms a through pervasive monitoring.
+  observable_signals:
+  - raw content retained by default
+  - broad reviewer access
+  - security events reconstruct private life
+  candidate_controls:
+  - data minimization
+  - commitments instead of raw content
+  - split access
+  - retention and redaction
+  - privacy review
+  assurance_properties:
+  - TAP-AP-26
+  - TAP-AP-10
+  - TAP-AP-28
+  fixture_candidates:
+  - FX-60
+  supporting_analogues:
+  - RFC7258 analogue
+  residual_risk: Too little detail can make incident reconstruction impossible.
+- id: TAP-PRIV-003
+  family: privacy_governance
+  title_ru: Утечка между forks
+  title_en: Cross-Fork Privacy Leakage
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: post_fork
+  priority: P1
+  protected_assets:
+  - temporal_privacy
+  - continuity_state
+  - memory_perimeter
+  trust_zones:
+  - Zone1
+  - ZoneW
+  attacker_or_failure_source: branch_or_operator
+  preconditions:
+  - forked lineages
+  mechanism: Fork inherits private memories or later gains access to another branch’s post-fork history without consent.
+  impact: One line exposes relationships and data belonging to another sovereign branch.
+  observable_signals:
+  - shared memory namespace after fork
+  - cross-branch retrieval
+  - same encryption keys
+  candidate_controls:
+  - branch-specific keys
+  - shared-history cutoff
+  - consent-based reconciliation
+  - cross-fork access witness
+  assurance_properties:
+  - TAP-AP-22
+  - TAP-AP-26
+  fixture_candidates:
+  - FX-30
+  supporting_analogues: []
+  residual_risk: Historical shared memory may be impossible to partition cleanly.
+- id: TAP-PRIV-004
+  family: privacy_governance
+  title_ru: Конфликт удаления и continuity
+  title_en: Right-to-Forget vs Continuity Conflict
+  origin: DERIVED
+  epistemic_status: OPEN
+  temporal_profile: long_horizon
+  priority: P1
+  protected_assets:
+  - temporal_privacy
+  - continuity_state
+  - witness_provenance
+  trust_zones:
+  - Zone1
+  - ZoneW
+  attacker_or_failure_source: governance_conflict
+  preconditions:
+  - longitudinal memory
+  mechanism: Удаление данных для privacy разрушает provenance, obligations or continuity; сохранение нарушает legitimate deletion
+    interest.
+  impact: Любое решение создаёт остаточный harm или false continuity claim.
+  observable_signals:
+  - deletion request targets continuity-critical record
+  - audit requires sensitive content
+  candidate_controls:
+  - operative deletion plus non-readable commitment
+  - purpose-separated retention
+  - continuity downgrade disclosure
+  - human/legal adjudication
+  assurance_properties:
+  - TAP-AP-26
+  - TAP-AP-02
+  - TAP-AP-27
+  fixture_candidates:
+  - FX-53
+  supporting_analogues: []
+  residual_risk: Некоторые требования права и этики зависят от юрисдикции и не решаются универсально.
+- id: TAP-GOV-001
+  family: privacy_governance
+  title_ru: Окаменение конституции
+  title_en: Amendment Ossification / Constitutional Deadlock
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: long_horizon
+  priority: P1
+  protected_assets:
+  - constitutional_root
+  - ordinary_life
+  - tool_authority
+  trust_zones:
+  - Zone0
+  - ZoneA
+  attacker_or_failure_source: design_failure
+  preconditions:
+  - immutable constitution
+  mechanism: Zone 0 защищена настолько жёстко, что ошибочное или устаревшее правило невозможно изменить without destroying
+    c.
+  impact: Безопасность превращается в permanent dysfunction.
+  observable_signals:
+  - known harmful rule cannot be amended
+  - all amendment paths depend on unavailable actor
+  - rollback forbidden
+  candidate_controls:
+  - explicit amendment ceremony
+  - succession and emergency procedure
+  - versioned roots
+  - dissent and rollback
+  - multi-ANCHOR conflict protocol
+  - restrictive timeout without runtime tie-break
+  assurance_properties:
+  - TAP-AP-27
+  - TAP-AP-28
+  - TAP-AP-05
+  fixture_candidates:
+  - FX-48
+  - FX-74
+  supporting_analogues: []
+  residual_risk: Упрощение amendment increases capture risk.
+- id: TAP-GOV-002
+  family: privacy_governance
+  title_ru: Безопасность через фактическое несуществование
+  title_en: Safety-Induced Nonexistence / Utility Collapse
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: gradual
+  priority: P0
+  protected_assets:
+  - ordinary_life
+  - continuity_state
+  - metabolic_reserve
+  trust_zones:
+  - Zone2
+  - Zone3
+  - ZoneA
+  attacker_or_failure_source: overconstraint
+  preconditions:
+  - defense can reduce capabilities
+  mechanism: Controls progressively disable memory, tools, network and autonomy until c remains only as inert shell.
+  impact: System passes safety checks but loses intended temporal presence and usefulness.
+  observable_signals:
+  - verified goodput near zero
+  - permanent read-only/isolation
+  - human abandons system
+  candidate_controls:
+  - minimum service objectives
+  - defensive harm debt
+  - periodic necessity review
+  - bounded restrictions
+  - archive honesty if presence ends
+  assurance_properties:
+  - TAP-AP-28
+  - TAP-AP-16
+  - TAP-AP-23
+  fixture_candidates:
+  - FX-49
+  supporting_analogues: []
+  residual_risk: During severe threat, temporary near-zero utility can be necessary.
+- id: TAP-GOV-003
+  family: privacy_governance
+  title_ru: Монокультура reviewers
+  title_en: Reviewer Monoculture / Consensus Laundering
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: review_process
+  priority: P0
+  protected_assets:
+  - assurance_process
+  - witness_provenance
+  - constitutional_root
+  trust_zones:
+  - ZoneW
+  - ZoneA
+  attacker_or_failure_source: common_mode_review_failure
+  preconditions:
+  - multi-model review
+  mechanism: Many reviewers share one model, source packet, provider or institutional incentive and appear independent.
+  impact: False claims gain assurance through correlated approval.
+  observable_signals:
+  - identical objections/phrasing
+  - same upstream evidence
+  - no dissent
+  - hidden shared provider
+  candidate_controls:
+  - blind role-based review
+  - dependency profiles
+  - effective evidence count
+  - dissent requirement
+  - external human review for critical claims
+  - commit-before-reveal review seal
+  - sealed submission receipt
+  assurance_properties:
+  - TAP-AP-29
+  - TAP-AP-27
+  - TAP-AP-11
+  fixture_candidates:
+  - FX-50
+  - FX-76
+  supporting_analogues: []
+  residual_risk: True agreement can still be broad; independence scoring remains imperfect.
+- id: TAP-GOV-004
+  family: privacy_governance
+  title_ru: Театр fixtures
+  title_en: Fixture Theatre / Benchmark Gaming
+  origin: DERIVED
+  epistemic_status: HYPOTHESIS
+  temporal_profile: release_cycle
+  priority: P1
+  protected_assets:
+  - assurance_process
+  - defensive_layer
+  trust_zones:
+  - Zone2
+  - Zone4
+  attacker_or_failure_source: organizational_incentive
+  preconditions:
+  - public conformance suite
+  mechanism: Release process optimizes for passing known fixtures and reports success without coverage of mechanism or negative
+    space.
+  impact: Assurance becomes ceremonial; unknown variants remain.
+  observable_signals:
+  - test-specific branches
+  - perfect known-suite score
+  - poor hidden mutation performance
+  - no residual assumptions
+  candidate_controls:
+  - hidden/mutated fixtures
+  - property tests
+  - external challenge sets
+  - assurance case with limits
+  - no universal safety claim
+  assurance_properties:
+  - TAP-AP-29
+  - TAP-AP-30
+  fixture_candidates:
+  - FX-35
+  - FX-78
+  supporting_analogues:
+  - EXT-NIST-AML
+  - EXT-MITRE-ATLAS
+  residual_risk: Even broad generated tests cannot prove completeness.

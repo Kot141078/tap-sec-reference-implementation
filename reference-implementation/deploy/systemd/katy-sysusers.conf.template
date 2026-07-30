@@ -1,0 +1,27 @@
+# Render and install inside the Katy guest only. These IDs preserve the M3
+# SO_PEERCRED contract while replacing numeric unit identities with names.
+g katy-anchor-rpc 33100 - -
+g katy-witness-rpc 33101 - -
+u katy-anchor 33001 "Katy anchor service" /var/lib/katy/anchor /usr/sbin/nologin
+u katy-witness 33002 "Katy witness service" /var/lib/katy/witness /usr/sbin/nologin
+u katy-state 33003 "Katy state service" /var/lib/katy/state /usr/sbin/nologin
+u katy-authority 33004 "Katy authority service" /var/lib/katy/authority /usr/sbin/nologin
+u katy-memory 33005 "Katy memory service" /var/lib/katy/memory /usr/sbin/nologin
+u katy-keyd 33006 "Katy key broker" /var/lib/katy/keyd /usr/sbin/nologin
+u katy-supervisor 33007 "Katy bounded supervisor" /var/lib/katy/supervisor /usr/sbin/nologin
+m katy-witness katy-anchor-rpc
+m katy-witness katy-witness-rpc
+m katy-state katy-witness-rpc
+m katy-authority katy-witness-rpc
+m katy-memory katy-witness-rpc
+m katy-keyd katy-anchor-rpc
+g katy-freeze-rpc 33102 - -
+g katy-memory-gate-rpc 33103 - -
+u katy-freeze 33008 "Katy owner freeze service" /var/lib/katy/freeze /usr/sbin/nologin
+u katy-runtime-adapter 33009 "Katy bounded mutation adapter" /var/lib/katy/mutation-adapter /usr/sbin/nologin
+u katy-garage 33010 "Katy synthetic containment garage client" /var/lib/katy/garage /usr/sbin/nologin
+m katy-freeze katy-freeze-rpc
+m katy-runtime-adapter katy-freeze-rpc
+m katy-memory katy-freeze-rpc
+m katy-memory katy-memory-gate-rpc
+m katy-garage katy-memory-gate-rpc

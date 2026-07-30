@@ -1,0 +1,11 @@
+{
+  "fixture_id": "M4-FX-17",
+  "preliminary": false,
+  "public_payload_included": false,
+  "raw_source_path_disclosed": false,
+  "schema_version": 1,
+  "source_artifact_sha256": "b131529cd281c796313803e606fe8a78c17e5c681c8bdd2839f98fcea0e9c93b",
+  "source_evidence_class": "E2_SYNTHETIC_EXECUTION",
+  "source_kind": "FRESH_G14_PROTOCOL_FIXTURE",
+  "status": "PASS"
+}

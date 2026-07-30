@@ -1,0 +1,41 @@
+version: '0.4'
+protocol_id: REVIEW-SEAL-v0.3
+status: PROVISIONAL_DEMONSTRATION
+sequence:
+- dependency declaration
+- local drafting
+- plaintext SHA-256 commitment
+- AES-256-GCM sealing
+- receipt publication before reveal
+- deadline/reveal event
+- receipt and AEAD verification
+- disclosure scan
+- manual adjudication
+cryptography:
+  aead: AES-256-GCM
+  commitment: SHA-256
+  nonce_bytes: 12
+  key_bytes: 32
+  associated_data:
+  - submission_id
+  - reviewer_id
+  - round_id
+  - reveal_after
+  - plaintext_sha256
+mandatory_receipt_fields:
+- submission_id
+- reviewer_id
+- round_id
+- created_at
+- reveal_after
+- plaintext_sha256
+- sealed_sha256
+- algorithm
+limitations:
+- Sealing does not prove reviewer independence.
+- Sealing does not prevent coordination outside the protocol.
+- Key custody and deadline enforcement require an external process.
+- A public demo with the key in the same package is not a real blind-review deployment.
+fixture_refs:
+- FX-50
+- FX-76

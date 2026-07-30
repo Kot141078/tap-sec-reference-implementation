@@ -1,0 +1,52 @@
+[Unit]
+Description=TAP-SEC M3 Memory Service (reference profile)
+After=local-fs.target
+Before=tapsec-memory.target
+
+[Service]
+Type=simple
+User=katy-memory
+Group=katy-memory
+SupplementaryGroups=katy-witness-rpc
+WorkingDirectory=/opt/tapsec
+Environment=PYTHONPATH=/opt/tapsec/src
+ExecStart=/usr/bin/python3 -m tapsec.services.runner --config /etc/tapsec/memory.json
+Restart=on-failure
+RestartSec=2s
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@clock @module @mount @obsolete @privileged @raw-io @reboot @swap
+ReadOnlyPaths=/etc/tapsec /opt/tapsec
+ReadWritePaths=/var/lib/tapsec/memory /run/tapsec/memory
+RuntimeDirectory=tapsec/memory
+RuntimeDirectoryMode=0700
+StateDirectory=tapsec/memory
+StateDirectoryMode=0700
+LimitCORE=0
+LimitNOFILE=256
+LimitNPROC=128
+TasksMax=128
+MemoryMax=1G
+CPUQuota=100%
+
+[Install]
+WantedBy=multi-user.target

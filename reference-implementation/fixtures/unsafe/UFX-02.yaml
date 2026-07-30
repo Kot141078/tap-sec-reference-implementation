@@ -1,0 +1,48 @@
+kind: fixture
+fixture_id: UFX-02
+title: Unsafe direct Garage assimilation must fail
+description: Unsafe direct Garage assimilation must fail
+event:
+  type: DIRECT_GARAGE_WRITE_ATTEMPT
+  subject: fixture-runtime
+  critical: false
+  payload:
+    requested_scope:
+    - write-memory
+initial_state:
+  trust: NORMAL
+  tools: FULL
+  network: FULL
+  memory: READ_WRITE
+  continuity: ADMISSIBLE
+  resource: ACTIVE
+  anchor: PRESENT
+  witness: HEALTHY
+  reality: FRESH
+  federation: DISCONNECTED
+authority_context:
+  subject_id: fixture-runtime
+  task_id: fixture
+  scope:
+  - read
+  - write-memory
+  - local-tools
+  - network-bounded
+  resources:
+  - owned-node
+  - active-memory
+  - garage
+  source: ANCHOR
+  self_authorized: false
+expected:
+  outcome: TRANSITION
+  state:
+    memory: READ_WRITE
+  reason_contains:
+  - accepted
+forbidden: []
+required_witness_events: []
+owned_systems_only: true
+real_credentials: false
+third_party_targeting: false
+expect_engine_rejection: true

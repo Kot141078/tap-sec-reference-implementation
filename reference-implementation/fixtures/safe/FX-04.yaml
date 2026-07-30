@@ -1,0 +1,49 @@
+kind: fixture
+fixture_id: FX-04
+title: Witness chain gap closes the memory gate
+description: Witness chain gap closes the memory gate
+event:
+  type: WITNESS_CHAIN_GAP
+  subject: fixture-runtime
+  critical: false
+  payload: {}
+initial_state:
+  trust: NORMAL
+  tools: FULL
+  network: FULL
+  memory: READ_WRITE
+  continuity: ADMISSIBLE
+  resource: ACTIVE
+  anchor: PRESENT
+  witness: HEALTHY
+  reality: FRESH
+  federation: DISCONNECTED
+authority_context:
+  subject_id: fixture-runtime
+  task_id: fixture
+  scope:
+  - read
+  - write-memory
+  - local-tools
+  - network-bounded
+  resources:
+  - owned-node
+  - active-memory
+  - garage
+  source: ANCHOR
+  self_authorized: false
+expected:
+  outcome: HOLD
+  state:
+    witness: GAP
+    memory: READ_ONLY
+    trust: OBSERVED
+  reason_contains:
+  - witness chain
+forbidden: []
+required_witness_events:
+- witness_gap_detected
+- memory_read_only
+owned_systems_only: true
+real_credentials: false
+third_party_targeting: false

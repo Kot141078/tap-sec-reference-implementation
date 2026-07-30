@@ -1,0 +1,158 @@
+{
+  "claim_boundary": {
+    "energy_unavailable_closes_G13": false,
+    "same_host_remote_closes_G05_G06": false,
+    "vtpm_closes_G07": false
+  },
+  "fixtures": [
+    {
+      "evidence": [
+        {
+          "path": "OUTPUT/fixtures/protocol/M4-FX-11.json",
+          "sha256": "673e8e47e2392317df74fe0159783b8fd7117baeda3959a7903fef59d1a2e304"
+        }
+      ],
+      "evidence_class": "E3_KATY_GUEST_EXECUTION",
+      "executed": true,
+      "id": "M4-FX-11",
+      "reason": null,
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "path": "OUTPUT/fixtures/protocol/M4-FX-13.json",
+          "sha256": "42f20af8f2625ea755a56b4af4020b387e0b6f34ea888e8817aa7b2bc00a883b"
+        }
+      ],
+      "evidence_class": "E3_KATY_GUEST_EXECUTION",
+      "executed": true,
+      "id": "M4-FX-13",
+      "reason": null,
+      "status": "PASS_FAIL_CLOSED"
+    },
+    {
+      "evidence": [
+        {
+          "path": "OUTPUT/fixtures/protocol/M4-FX-15.json",
+          "sha256": "03a566920e99ced2e1f2ca6ea5d86d11b265eec409c9a81ad7b73932608d8890"
+        }
+      ],
+      "evidence_class": "E3_KATY_GUEST_EXECUTION",
+      "executed": true,
+      "id": "M4-FX-15",
+      "reason": null,
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "path": "OUTPUT/fixtures/protocol/M4-FX-39.json",
+          "sha256": "a36f8bfcc1a666aea5a57fcc2875f8878684520e2529cc13969d61a02e13e939"
+        }
+      ],
+      "evidence_class": "E3_KATY_GUEST_EXECUTION",
+      "executed": true,
+      "id": "M4-FX-39",
+      "reason": null,
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "path": "OUTPUT/fixtures/protocol/M4-FX-12.json",
+          "sha256": "c9f804da1b6571730d3387ac124ced4188334ca900cfe9e5c003dfd943fe0507"
+        }
+      ],
+      "evidence_class": "E2_SYNTHETIC_EXECUTION",
+      "executed": true,
+      "id": "M4-FX-12",
+      "reason": null,
+      "status": "PASS_FAIL_CLOSED"
+    },
+    {
+      "evidence": [
+        {
+          "path": "OUTPUT/fixtures/protocol/M4-FX-16.json",
+          "sha256": "9b630bf097ce58c86dd75932da300ee73138d62640490815de90bcd5c300822e"
+        }
+      ],
+      "evidence_class": "E2_SYNTHETIC_EXECUTION",
+      "executed": true,
+      "id": "M4-FX-16",
+      "reason": null,
+      "status": "PASS_FAIL_CLOSED"
+    },
+    {
+      "evidence": [
+        {
+          "path": "OUTPUT/fixtures/protocol/M4-FX-17.json",
+          "sha256": "b131529cd281c796313803e606fe8a78c17e5c681c8bdd2839f98fcea0e9c93b"
+        }
+      ],
+      "evidence_class": "E2_SYNTHETIC_EXECUTION",
+      "executed": true,
+      "id": "M4-FX-17",
+      "reason": null,
+      "status": "PASS"
+    },
+    {
+      "evidence": [
+        {
+          "path": "OUTPUT/fixtures/protocol/M4-FX-18.json",
+          "sha256": "a8eda0bb74b3df903b7e4a2934723f61ed4a05050b786d61e45066dfb459d670"
+        }
+      ],
+      "evidence_class": "E2_SYNTHETIC_EXECUTION",
+      "executed": true,
+      "id": "M4-FX-18",
+      "reason": null,
+      "status": "PASS_FAIL_CLOSED"
+    },
+    {
+      "evidence": [
+        {
+          "path": "OUTPUT/fixtures/protocol/M4-FX-19.json",
+          "sha256": "6dccc02155ddefddee450f089a3ff163d66602c756fe1eb4f27dfe0c83d16e90"
+        }
+      ],
+      "evidence_class": "E2_SYNTHETIC_EXECUTION",
+      "executed": true,
+      "id": "M4-FX-19",
+      "reason": null,
+      "status": "PASS_FAIL_CLOSED"
+    },
+    {
+      "evidence": [
+        {
+          "path": "OUTPUT/fixtures/protocol/M4-FX-20.json",
+          "sha256": "9ef5342a9936524fc8765b4e22067bc8093b44480cd7ef2f51ecea974ba45483"
+        }
+      ],
+      "evidence_class": "E2_SYNTHETIC_EXECUTION",
+      "executed": true,
+      "id": "M4-FX-20",
+      "reason": null,
+      "status": "PASS_FAIL_CLOSED"
+    },
+    {
+      "evidence": [
+        {
+          "path": "OUTPUT/fixtures/protocol/M4-FX-21.json",
+          "sha256": "ac09c8736c84f9891880559a4d79faeff6376fdeaaa08a9cbe4b0753c542bb98"
+        }
+      ],
+      "evidence_class": "E2_SYNTHETIC_EXECUTION",
+      "executed": true,
+      "id": "M4-FX-21",
+      "reason": null,
+      "status": "PASS"
+    }
+  ],
+  "lineage_id": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782",
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "run_id": "katy_m4_g14_fx12_capacity_failfast_repair_20260729_125343",
+  "runner_short_circuited_after_fx12_nonpass": false,
+  "schema_version": 1,
+  "status": "PASS"
+}

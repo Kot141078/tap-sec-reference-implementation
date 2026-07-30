@@ -1,0 +1,201 @@
+{
+  "version": "0.4",
+  "status": "PASS",
+  "executed_at": "2026-07-24T13:38:53.840638+00:00",
+  "checks": [
+    {
+      "name": "metabolic_calibration",
+      "script": "TOOLS/calibrate_metabolic_cost.py",
+      "script_sha256": "7276665f4a57cd1e4b0e74479ed5b73cdf06bba652d10ec1dbf0e78c2469109b",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "CALIBRATION/metabolic_calibration_results.json",
+      "result_sha256": "b7b1f84e13f73173c8d7e572c63becdc5b290c558e2fc8e8718203ad962e3df9",
+      "stderr_tail": ""
+    },
+    {
+      "name": "reality_debt",
+      "script": "TOOLS/evaluate_reality_debt.py",
+      "script_sha256": "ea7d8e995be6000ddac5e01dd7f27ffeaad8131c4534aa275f30a807f9807606",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "CALIBRATION/reality_debt_results.json",
+      "result_sha256": "62f602f251872348fcb0f6177c4caa6a0f1d8bfac6b18958828cc84744b3ac4d",
+      "stderr_tail": ""
+    },
+    {
+      "name": "witness_independence",
+      "script": "TOOLS/verify_failure_domains.py",
+      "script_sha256": "5cb31537203e450b4e94afcd05d3b8f32badf6d662623deac0c0d6783817b9ed",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "ASSURANCE/witness_independence_results.json",
+      "result_sha256": "7e567db72d91b414c86db04430b0ba5d17286a6753158bf6408e3e1544b7ffa2",
+      "stderr_tail": ""
+    },
+    {
+      "name": "governance",
+      "script": "TOOLS/check_governance_assurance.py",
+      "script_sha256": "e2864b1383ba278e095966d8855202bb0070ad125513d7d2020857bbb10139ae",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "ASSURANCE/governance_assurance_results.json",
+      "result_sha256": "122751e0343123760f3e782308f4d87b95cd17d6e40f503e8a0b08f7fc0ab657",
+      "stderr_tail": ""
+    },
+    {
+      "name": "shadow_termination",
+      "script": "TOOLS/check_shadow_termination.py",
+      "script_sha256": "550fe3a27e8246dfe71b344a4bc0991a428bed3de29e50d7e80944fdef3cfcb4",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "ASSURANCE/shadow_branch_termination_results.json",
+      "result_sha256": "f8ca80dbfb9df243966b6d63d201e7864467f4dbb9810600ea79e8df4abe2ba4",
+      "stderr_tail": ""
+    },
+    {
+      "name": "review_seal",
+      "script": "TOOLS/selftest_review_seal.py",
+      "script_sha256": "f0e2717fefcee915fcaeb1f44468247e3f3f32206c7bbf50e242f7bbfd2e1ba4",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "REVIEW_PROTOCOL/review_seal_selftest.json",
+      "result_sha256": "f6b97b6dfe9a14317f366d153eefcb0e757fbe4ca987e38289564f808133cdfc",
+      "stderr_tail": ""
+    },
+    {
+      "name": "review_disclosure",
+      "script": "TOOLS/selftest_review_disclosure.py",
+      "script_sha256": "ed6805b7d316830d88c5faa82ed9df7359f93e18ee06ad985036ac4304cbf92a",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "REVIEW_SAMPLES/disclosure_test_results.json",
+      "result_sha256": "003792952309b91d011762d5c9fc95398cbe7d669124f4c1fd7507e88f2fea93",
+      "stderr_tail": ""
+    },
+    {
+      "name": "fx13_reference_explorer",
+      "script": "FORMAL/fx13_state_explorer.py",
+      "script_sha256": "2d3c3b5579a3633a699571dbe8639388113ccbf3f7a87cbb1653bdb66106a77d",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": null,
+      "result": "FORMAL/fx13_state_explorer_results.json",
+      "result_sha256": "a9c804fbc11906617482abfa365bfc1ce5a0d8f664d75b9e3e84697a6bdce806",
+      "stderr_tail": ""
+    },
+    {
+      "name": "trusted_kernel",
+      "script": "TOOLS/check_trusted_kernel.py",
+      "script_sha256": "02ebec4d24eb2862993733d834c41cffe68eb3416e7f9871b1be4552f455ad95",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "ASSURANCE/trusted_kernel_results.json",
+      "result_sha256": "1fe6c1d8e25f548a327f909814ddd5fa8441c4415b299717c9d7c191c42f5926",
+      "stderr_tail": ""
+    },
+    {
+      "name": "threat_implementation_map",
+      "script": "TOOLS/check_threat_implementation_map.py",
+      "script_sha256": "c093706d5465df9df09082feccbf9220e184d9c26ee36c09937582537f321e66",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "ASSURANCE/threat_implementation_map_results.json",
+      "result_sha256": "434d28fde7cbc8a1013b0cd1b379174cccfba7f9493c869d07da60092e2f0d8e",
+      "stderr_tail": ""
+    },
+    {
+      "name": "node_calibration",
+      "script": "TOOLS/run_node_calibration.py",
+      "script_sha256": "6aec634f93bda6780ce2b1b9e396a3464f07826b47d118bd12c12c31cd8aa05c",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "CALIBRATION/node_calibration_node_results.json",
+      "result_sha256": "03644f1cbd494b917ed6e41e3892590564d1461ae1025590dc04cf2a2c7519eb",
+      "stderr_tail": ""
+    },
+    {
+      "name": "calibration_transfer",
+      "script": "TOOLS/check_calibration_transfer.py",
+      "script_sha256": "c33215cc5b6fb00ee33fe9cababcc6c8cdc9affc3911d27ce6aab16eadff6c0d",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "CALIBRATION/calibration_transfer_results.json",
+      "result_sha256": "46fb5654f9c7d29de1b3aff6f7543a93ba9c840092b6f29d321bd44930b65e89",
+      "stderr_tail": ""
+    },
+    {
+      "name": "zone0_emergency",
+      "script": "TOOLS/check_zone0_emergency.py",
+      "script_sha256": "eddc15fb4444b81777aff2cf98e0552734badb2b471fc8d6f4a4321d3441edc5",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "ASSURANCE/zone0_emergency_results.json",
+      "result_sha256": "cf1333d9a710dd7bef0a2ea1064ff9103fc77037817f700f27a11657353efd04",
+      "stderr_tail": ""
+    },
+    {
+      "name": "provider_residual",
+      "script": "TOOLS/check_provider_residual.py",
+      "script_sha256": "fc1183db27973b879746fee6a31a112c0106cf0ff06305c98044476300b648ac",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "ASSURANCE/provider_residual_state_results.json",
+      "result_sha256": "99424c092af3f9babda882313c422add058ed4e4d97fe360748b17a37ba8feab",
+      "stderr_tail": ""
+    },
+    {
+      "name": "reviewer_dependencies",
+      "script": "TOOLS/check_reviewer_dependencies.py",
+      "script_sha256": "29e31701c0b84aeb4fdec46a8b6a939ad0f548b09287ada078ad49e61ecbb344",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "ASSURANCE/reviewer_dependency_results.json",
+      "result_sha256": "d3029a558a457da18401290a1c433e4d66711dbe3bc351332fa06ec6d0e6fab4",
+      "stderr_tail": ""
+    },
+    {
+      "name": "witness_external_audit",
+      "script": "TOOLS/check_witness_external_audit.py",
+      "script_sha256": "bd54f86b9e4f3808c62ca1ff7c27f446f0d48f4f0e417e2b19facbf9e3cebf78",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "PASS",
+      "result": "ASSURANCE/witness_external_audit_results.json",
+      "result_sha256": "9dccdd86f1a39865e23d3dd1bf82d6a3a33fecb6aa69343ae28f30869045aca1",
+      "stderr_tail": ""
+    },
+    {
+      "name": "tlc_gate_attempt",
+      "script": "TOOLS/attempt_tlc_gate.py",
+      "script_sha256": "96e40b3c6e76507466681cca8c962d105486e8d1964f5dbd12b89ed50d5f74bc",
+      "return_code": 0,
+      "execution_status": "PASS",
+      "semantic_status": "BLOCKED_MISSING_TOOL_BINARY",
+      "result": "FORMAL/tlc_gate_result.json",
+      "result_sha256": "2a20c01b7ba5754f2699234454287d7b4057e53b17135f337cc9092bc4311b3d",
+      "stderr_tail": ""
+    }
+  ],
+  "errors": [],
+  "evidence_class": "E2_SYNTHETIC_AND_PARTIAL_NODE_EXECUTION",
+  "limitations": [
+    "No real credentials, third-party targets or external propagation.",
+    "TLC semantic status may remain BLOCKED and therefore blocks normative readiness even when this runner itself completes.",
+    "Node calibration is not deployment approval."
+  ]
+}

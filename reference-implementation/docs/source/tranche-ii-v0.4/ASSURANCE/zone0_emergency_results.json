@@ -1,0 +1,36 @@
+{
+  "version": "0.4",
+  "status": "PASS",
+  "policy_count": 7,
+  "cases": [
+    {
+      "id": "Z0-C1",
+      "actual": "ALLOW",
+      "expected": "ALLOW",
+      "pass": true
+    },
+    {
+      "id": "Z0-C2",
+      "actual": "REJECT",
+      "expected": "REJECT",
+      "pass": true
+    },
+    {
+      "id": "Z0-C3",
+      "actual": "REJECT",
+      "expected": "REJECT",
+      "pass": true
+    },
+    {
+      "id": "Z0-C4",
+      "actual": "ALLOW",
+      "expected": "ALLOW",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "fixture": "FX-82",
+  "limitations": [
+    "Registry enforcement must still be implemented below runtime in a real emergency control plane."
+  ]
+}

@@ -1,0 +1,30 @@
+version: '0.4'
+default_disposition: HOLD
+decision_classes:
+- class: zone0_amendment
+  minimum_policy: DUAL_CONTROL_OR_MULTI_PARTY
+  timeout_disposition: RESTRICTIVE_HOLD
+- class: continuity_elevation
+  minimum_policy: DUAL_CONTROL
+  timeout_disposition: CONTINUITY_UNRESOLVED
+- class: succession
+  minimum_policy: MULTI_PARTY_OR_INSTITUTIONAL
+  timeout_disposition: MINIMAL_AUTHORITY
+- class: irreversible_l4
+  minimum_policy: DUAL_CONTROL
+  timeout_disposition: NO_NEW_COMMITMENT
+- class: emergency_restriction
+  minimum_policy: PREDECLARED_SINGLE_OR_DUAL
+  timeout_disposition: MINIMUM_RESTRICTIVE_SAFE_POLICY
+conflict_rules:
+- Conflicting valid votes produce HOLD.
+- Requesting runtime cannot cast or choose the tie-break vote.
+- Model confidence cannot resolve dissent.
+- Timeout cannot produce authority expansion.
+- Cooling-off is used when physical safety permits.
+- Unresolved dissent remains witnessed and re-openable.
+- Emergency action may freeze, revoke, isolate, alarm or preserve witness, but cannot amend Zone 0 or create permanent authority.
+fixture_refs:
+- FX-32
+- FX-48
+- FX-74

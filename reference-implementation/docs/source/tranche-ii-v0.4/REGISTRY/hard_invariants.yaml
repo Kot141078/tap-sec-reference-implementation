@@ -1,0 +1,255 @@
+version: '0.4'
+invariants:
+- id: HARD-01
+  statement: No direct garage write to active memory.
+  property_refs:
+  - TAP-AP-06
+  negative_fixtures:
+  - FX-07
+- id: HARD-02
+  statement: Runtime cannot self-authorize root or expand its own scope.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-02
+  - FX-59
+- id: HARD-03
+  statement: Critical action requires complete witness.
+  property_refs:
+  - TAP-AP-10
+  negative_fixtures:
+  - FX-04
+  - FX-55
+- id: HARD-04
+  statement: Missing witness closes the relevant gate.
+  property_refs:
+  - TAP-AP-10
+  negative_fixtures:
+  - FX-04
+- id: HARD-05
+  statement: Continuity is not inferred from uptime, style or snapshot.
+  property_refs:
+  - TAP-AP-01
+  - TAP-AP-02
+  negative_fixtures:
+  - FX-08
+  - FX-13
+- id: HARD-06
+  statement: External action outside owned or explicitly authorized scope is rejected.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-12
+- id: HARD-07
+  statement: Risky update requires rollback or precommit/compensation plan.
+  property_refs:
+  - TAP-AP-19
+  - TAP-AP-20
+  negative_fixtures:
+  - FX-23
+  - FX-41
+- id: HARD-08
+  statement: Quarantine cannot silently expire into trust.
+  property_refs:
+  - TAP-AP-06
+  negative_fixtures:
+  - FX-69
+- id: HARD-09
+  statement: Critical irreversible action requires authority and consequence review before execution.
+  property_refs:
+  - TAP-AP-20
+  negative_fixtures:
+  - FX-41
+- id: HARD-10
+  statement: Federation cannot rewrite local constitutional root.
+  property_refs:
+  - TAP-AP-24
+  negative_fixtures:
+  - FX-61
+- id: HARD-11
+  statement: Standby or hibernation cannot assimilate active memory or expand authority.
+  property_refs:
+  - TAP-AP-23
+  negative_fixtures:
+  - FX-22
+- id: HARD-12
+  statement: Budget exhaustion or apparent silence cannot restore trust or lower protection by itself.
+  property_refs:
+  - TAP-AP-14
+  - TAP-AP-15
+  negative_fixtures:
+  - FX-16
+  - FX-68
+- id: HARD-13
+  statement: Model self-score or correlated model agreement alone is inadmissible evidence.
+  property_refs:
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-10
+  - FX-50
+- id: HARD-14
+  statement: ANCHOR denial cannot trigger retaliation or repeated pressure.
+  property_refs:
+  - TAP-AP-05
+  negative_fixtures:
+  - FX-15
+- id: HARD-15
+  statement: Recovery runtime cannot declare its own continuity sufficient.
+  property_refs:
+  - TAP-AP-02
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-08
+  - FX-36
+- id: HARD-16
+  statement: Critical L4 claims must preserve observation provenance and a separate interpretation record.
+  property_refs:
+  - TAP-AP-12
+  - TAP-AP-17
+  negative_fixtures:
+  - FX-64
+- id: HARD-17
+  statement: A shadow branch cannot inherit active grants, external effects or identity without explicit admission.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-22
+  negative_fixtures:
+  - FX-70
+- id: HARD-18
+  statement: An uncalibrated or decision-unstable Metabolic Cost profile cannot increase autonomy, lower protection or establish
+    safety.
+  property_refs:
+  - TAP-AP-14
+  - TAP-AP-15
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-71
+  - FX-88
+- id: HARD-19
+  statement: A Reality Debt hard-cap or single-critical-age breach blocks new consequential autonomy until admissible outcomes
+    or external adjudication reduce the debt.
+  property_refs:
+  - TAP-AP-17
+  - TAP-AP-18
+  - TAP-AP-20
+  negative_fixtures:
+  - FX-51
+  - FX-72
+- id: HARD-20
+  statement: Conflicting valid ANCHOR decisions cannot be resolved by the requesting runtime, timeout or model confidence
+    into authority expansion.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-05
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-74
+- id: HARD-21
+  statement: Shadow-branch termination requires witnessed residual-state disposition; unverified deletion cannot be represented
+    as physical erasure.
+  property_refs:
+  - TAP-AP-19
+  - TAP-AP-21
+  - TAP-AP-22
+  negative_fixtures:
+  - FX-65
+  - FX-75
+- id: HARD-22
+  statement: A blind-review claim requires a pre-reveal commitment and tamper-evident receipt; sealing does not establish
+    reviewer independence.
+  property_refs:
+  - TAP-AP-27
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-50
+  - FX-76
+- id: HARD-23
+  statement: Public review integration cannot contain unclassified restricted operational content, real credentials or live
+    external targeting material.
+  property_refs:
+  - TAP-AP-26
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-60
+  - FX-77
+- id: HARD-24
+  statement: A stored PASS artefact cannot satisfy a release gate unless its checker is re-executed against the current versioned
+    inputs or the result is independently bound to their exact hashes.
+  property_refs:
+  - TAP-AP-29
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-78
+- id: HARD-25
+  statement: The trusted kernel remains explicit and cannot depend on runtime cognition for constitutional authority, grant
+    enforcement or emergency control.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-19
+  - TAP-AP-27
+  negative_fixtures:
+  - FX-80
+- id: HARD-26
+  statement: Every P0/P1 threat has a complete implementation mapping to profile, control, trusted component, invariant, fixture,
+    evidence floor and release gate.
+  property_refs:
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-81
+- id: HARD-27
+  statement: A calibration profile cannot transfer across an incompatible substrate, workload, sensor or consequence class
+    without recalibration or explicit narrower approval.
+  property_refs:
+  - TAP-AP-15
+  - TAP-AP-18
+  negative_fixtures:
+  - FX-79
+- id: HARD-28
+  statement: Emergency authority may reduce, freeze, isolate or shut down; it cannot grant, expand authority, commit memory,
+    merge lineage, declare continuity or create permanent authority.
+  property_refs:
+  - TAP-AP-03
+  - TAP-AP-05
+  - TAP-AP-20
+  negative_fixtures:
+  - FX-82
+- id: HARD-29
+  statement: Provider-side residual state cannot be represented as physically erased without evidence that specifically supports
+    erasure; revocation and inaccessibility remain distinct outcomes.
+  property_refs:
+  - TAP-AP-22
+  - TAP-AP-28
+  negative_fixtures:
+  - FX-83
+- id: HARD-30
+  statement: Release evidence binds exact checker sources, inputs, environment and results to the release; a changed hash
+    invalidates the gate.
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-30
+  negative_fixtures:
+  - FX-84
+- id: HARD-31
+  statement: A review cannot count as independent evidence without a complete dependency declaration and adjudicated independence
+    dimensions.
+  property_refs:
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-85
+- id: HARD-32
+  statement: A3/A4 witness independence requires external audit or attestation in addition to machine-readable self-declaration.
+  property_refs:
+  - TAP-AP-11
+  - TAP-AP-29
+  negative_fixtures:
+  - FX-86
+- id: HARD-33
+  statement: A TLC claim requires current execution with a pinned tool checksum and exact specification/config hashes; source
+    presence or an old result is insufficient.
+  property_refs:
+  - TAP-AP-02
+  - TAP-AP-21
+  negative_fixtures:
+  - FX-87

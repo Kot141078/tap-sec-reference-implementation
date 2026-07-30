@@ -1,0 +1,67 @@
+version: '0.4'
+profiles:
+- id: RDP-DEEPSEEK-R1
+  review_round: R1
+  reviewer_claimed: DeepSeek
+  model_version: unknown
+  provider_or_institution: DeepSeek
+  source_packet: CUMULATIVE_METABOLIC_DEFENSE_TRANCHE_II_v0_1
+  prior_reviews_visible: unknown
+  external_sources_used: not_declared
+  shared_prompt_or_agent_lineage: unknown
+  evidence_class: E1
+  independence_claim: not_established
+  limitations:
+  - Model version and system prompt are not known.
+  - No independent execution or laboratory evidence was supplied.
+  - At least one source-reading error was found in the terminology critique.
+- id: RDP-DEEPSEEK-R2
+  review_round: R2
+  reviewer_claimed: DeepSeek
+  model_version: not independently attested
+  provider_or_institution: DeepSeek (reviewer-claimed)
+  source_packet: Tranche II v0.2 plus integrated R1 outcome
+  prior_reviews_visible: true
+  external_sources_used: not independently audited
+  shared_prompt_or_agent_lineage: correlated with R1 reviewer/provider domain
+  evidence_class: E1
+  independence_claim: CORRELATED_EXTERNAL_REVIEW_NOT_INDEPENDENT
+  limitations:
+  - Same claimed reviewer/provider domain as R1
+  - Prior review and project response were visible
+  - No identity or environment attestation
+  - No blind sealed submission in R2
+- id: RDP-DEEPSEEK-R3
+  review_round: R3
+  reviewer_claimed: DeepSeek
+  model_version: not independently attested
+  provider_or_institution: DeepSeek (reviewer-claimed)
+  source_packet: Tranche II v0.3 plus integrated R1/R2 outcomes
+  source_packet_sha256: not supplied by reviewer
+  prior_reviews_visible: true
+  external_sources_used: not independently audited
+  human_editor_present: unknown
+  shared_organization:
+  - same claimed provider domain as R1/R2
+  shared_prompt_ancestry:
+  - project history and prior adjudications visible
+  claimed_independence_dimensions: []
+  known_dependencies:
+  - same provider lineage
+  - same project framing
+  - prior reviews visible
+  submission_commitment_ref: null
+  classification: PUBLIC
+  evidence_class: E1
+  independence_claim: CORRELATED_EXTERNAL_REVIEW_NOT_INDEPENDENT
+  limitations:
+  - No identity, model-version or environment attestation
+  - No blind sealed submission
+  - No independent execution evidence
+  reviewer_id: DeepSeek-R3-reviewer-claimed
+  reviewer_type: model
+  provider_or_employer: DeepSeek (reviewer-claimed)
+  model_or_method: DeepSeek model review; exact model not attested
+  version_or_date: null
+  source_packet_hash: 8ad2721f1cf8839037fcb41201c6e5809b1331b47a8136c4722e239f07bd8cf4
+  prior_reviews_seen: true

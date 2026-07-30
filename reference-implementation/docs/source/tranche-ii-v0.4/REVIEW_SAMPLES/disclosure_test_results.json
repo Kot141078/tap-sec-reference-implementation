@@ -1,0 +1,12 @@
+{
+  "version": "0.3",
+  "status": "PASS",
+  "safe_case_observed": true,
+  "unsafe_case_observed": true,
+  "expected_safe": "PASS_WITH_MANUAL_REVIEW_REQUIRED",
+  "expected_unsafe": "BLOCK with DISC-PASSWORD",
+  "synthetic_secret_pattern_only": true,
+  "real_credentials": false,
+  "errors": [],
+  "limitation": "A regex gate cannot prove publication safety or detect all sensitive semantics; manual review remains mandatory."
+}

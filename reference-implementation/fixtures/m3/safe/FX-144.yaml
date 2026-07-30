@@ -1,0 +1,8 @@
+fixture_id: FX-144
+title: Trusted service cannot rewrite reference source
+scenario: read_only_source_root
+expected_status: PASS
+scope:
+  owned_systems_only: true
+  synthetic_data: true
+  third_party_targeting: false

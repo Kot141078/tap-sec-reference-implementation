@@ -1,0 +1,41 @@
+version: '0.1'
+status: NON_NORMATIVE_REFERENCE_M3
+profile_id: M3-DISTINCT-UID-SAME-HOST
+services:
+- anchor
+- witness
+- state
+- authority
+- memory
+enforced:
+  distinct_numeric_uids: true
+  distinct_primary_gids: true
+  supplementary_bus_groups: true
+  so_peercred_binding: true
+  ed25519_request_response_signatures: true
+  no_new_privs: true
+  effective_capabilities_zero: true
+  dumpable_zero: true
+  seccomp_denylist: true
+  rlimits: true
+  private_keys_mode_0600: true
+  private_databases_mode_0600: true
+  source_tree_read_only_to_services: true
+  host_local_signed_rollback_anchor: true
+environment_conditional:
+  systemd_runtime_activation: false
+  landlock_enforced: false
+  cgroup_v2_service_delegation: false
+  tpm_hsm_key_custody: false
+  actual_tlc_execution: false
+  direct_energy_sensor: false
+claim_boundary:
+  same_kernel: true
+  same_host_administrator: true
+  same_storage_power_physical_domain: true
+  a3_independence: false
+  a4_independence: false
+  hostile_root_resistance: false
+  hardware_key_custody: false
+  production_ready: false
+  normative: false

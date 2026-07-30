@@ -1,0 +1,126 @@
+{
+  "$id": "urn:katy:m4:v0.3:critical-commit-journal",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "base_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "intended_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "journal_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "launch_lease_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lineage_id": {
+      "const": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782"
+    },
+    "local_receipt_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "node_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "phase": {
+      "enum": [
+        "PREPARED",
+        "LOCAL_WITNESSED",
+        "REMOTE_APPEND_PENDING",
+        "REMOTE_APPENDED",
+        "LOCAL_COMMIT_PENDING",
+        "COMMITTED",
+        "WITNESS_HOLD",
+        "CONFLICT_HOLD",
+        "RECOVERY_HOLD",
+        "ABORTED"
+      ]
+    },
+    "prior_journal_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "remote_receipt_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "request_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "sequence": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "service_id": {
+      "enum": [
+        "state",
+        "authority",
+        "memory"
+      ]
+    },
+    "updated_at": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "lineage_id",
+    "node_id",
+    "run_id",
+    "action_id",
+    "service_id",
+    "phase",
+    "request_hash",
+    "base_hash",
+    "intended_hash",
+    "sequence",
+    "created_at",
+    "updated_at"
+  ],
+  "type": "object"
+}

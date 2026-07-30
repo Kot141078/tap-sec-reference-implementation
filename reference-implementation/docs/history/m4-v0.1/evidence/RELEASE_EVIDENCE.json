@@ -1,0 +1,2031 @@
+{
+  "kind": "release-evidence",
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_1",
+  "source_pin": {
+    "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_1",
+    "source_tranche": {
+      "release_id": "CUMULATIVE_METABOLIC_DEFENSE_TRANCHE_II_v0_4",
+      "zip_sha256": "6982a0dccae0f57e61b5b25292af799742c5ab0d06a6ed2f6090c335b6f96046"
+    },
+    "source_implementation": {
+      "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M3_v0_1",
+      "zip_sha256": "6636a8674743ccc2eabd73d8cf6f1b11425d275e1b10574b35cccf36c0ba50f3"
+    },
+    "clean_skeleton": {
+      "repository": "ester-clean-code",
+      "commit": "60891a8ffb788a2286c705b4e46491d143217af2"
+    },
+    "katy_lineage_id": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782",
+    "claim": "M4 extends, rather than replaces, M3 with boot identity, key-provider, vTPM, remote-witness protocol, cgroup/systemd deployment, continuity and formal surfaces. Physical TPM/HSM custody and second-physical-node witness independence remain evidence-gated; the release is non-normative and not production-ready."
+  },
+  "executed_at": "2026-07-25T19:49:28.820034+00:00",
+  "environment": {
+    "fingerprint": {
+      "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+      "python_executable": "python3",
+      "platform": "Linux-6.17.0-35-generic-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "processor": "x86_64",
+      "implementation": "CPython",
+      "packages": {
+        "pydantic": "2.13.4",
+        "PyYAML": "6.0.3",
+        "jsonschema": "4.26.0",
+        "pytest": "9.0.2"
+      },
+      "cwd": "/PUBLIC_SAFE_PACKAGE_ROOT",
+      "sqlite_version": "3.45.1"
+    },
+    "sha256": "5dd0d7bf74d77c88a9c6194e84dd20c58b622864cf78a96c25a2ee5a2764fa35"
+  },
+  "checker_sources": [
+    {
+      "path": "src/tapsec/__init__.py",
+      "sha256": "1f0a89cfeaeb86589efdba21f8e52e88a56601775d5c40516e564f92a34d1937"
+    },
+    {
+      "path": "src/tapsec/__main__.py",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    {
+      "path": "src/tapsec/cli.py",
+      "sha256": "c63436dc6f33e2358fe9f11f684a99b45b239196ec3c98f94e7f2bdaf19a72c8"
+    },
+    {
+      "path": "src/tapsec/enums.py",
+      "sha256": "973effc55a460a394865a711f66ea0ae2dd3b2bc69d2e1acb94bcf0156ef549b"
+    },
+    {
+      "path": "src/tapsec/errors.py",
+      "sha256": "e896f87e6ec3954ee44413b08422b693e86e86e8714c5cc018ded28c8ea92520"
+    },
+    {
+      "path": "src/tapsec/fixtures.py",
+      "sha256": "266d02c7b04794aa27a0b65d3da9968205fd2e1ee112a8f19815d033bb51d719"
+    },
+    {
+      "path": "src/tapsec/hashing.py",
+      "sha256": "1c82392bdca2ccc81e922f4139f9e3d385ca07006d1a7866e2c2e7aa7641f7b8"
+    },
+    {
+      "path": "src/tapsec/host/__init__.py",
+      "sha256": "fc620683d1900584adb0071722e9568a562d389a0f1c2d5415ae18cecb6a65dd"
+    },
+    {
+      "path": "src/tapsec/host/cluster.py",
+      "sha256": "02391a0c701d600a879c1860cd0c9c977a95cd50a460d8b0d100daf92ec2b69e"
+    },
+    {
+      "path": "src/tapsec/host/fixtures.py",
+      "sha256": "a2afb0464bd86721823edf3a90c807fa3f19180ddbd2ff53dac3496b81a7dd0a"
+    },
+    {
+      "path": "src/tapsec/host/security.py",
+      "sha256": "ab5c3824c80ac0f7f2f904993cc9d3881efc6dbc7c01d5acda5aaad318aa2fb7"
+    },
+    {
+      "path": "src/tapsec/ipc/__init__.py",
+      "sha256": "c04d06980ec75e7b204046669585f5b5c8f7a47c43c2c3a9767f58312f5123f4"
+    },
+    {
+      "path": "src/tapsec/ipc/client.py",
+      "sha256": "7538793e58496f4b91147f9b6d121ada396c15ffc6f71de9ccfd051a74ce8552"
+    },
+    {
+      "path": "src/tapsec/ipc/cluster.py",
+      "sha256": "e730dbb7ea8543a4aab29426ef2e17f1f760f88f7c975505db0eb827369584bb"
+    },
+    {
+      "path": "src/tapsec/ipc/crypto.py",
+      "sha256": "ce1d79291ec68432be41571a20c93480b073aa0668cf49208871f4d1b7073025"
+    },
+    {
+      "path": "src/tapsec/ipc/protocol.py",
+      "sha256": "aace0cd90080d74648df12b13d4b98e969b4e0540b56e0406f2e7b0ea9f724c6"
+    },
+    {
+      "path": "src/tapsec/kernel/__init__.py",
+      "sha256": "a7fe260662d3aa17f5e43bc14f57238d3966af57578032d67a8e2d75d757184d"
+    },
+    {
+      "path": "src/tapsec/kernel/base.py",
+      "sha256": "270a93ff61a9e30822852e7ae69e919460652930ab44ab4d97ca74253391edca"
+    },
+    {
+      "path": "src/tapsec/kernel/capability.py",
+      "sha256": "149bbcba2062d6e7e7d1f75d636c18c9e4c4e58f2d09e964918f488dd186f55d"
+    },
+    {
+      "path": "src/tapsec/kernel/constitution.py",
+      "sha256": "42661cd7db7898061aec23802795eaae7e1d75f52a750230e04ea9517c2dc678"
+    },
+    {
+      "path": "src/tapsec/kernel/emergency.py",
+      "sha256": "5d0ac2de0acfae9a5b04c94556b1b4fc79a11c0d5fff24eefa00331a18ae7b40"
+    },
+    {
+      "path": "src/tapsec/kernel/memory.py",
+      "sha256": "7aa8a08cfcaaba12d34d54cd640587b773d5bb86ac44b7f51b50b02743b5ac81"
+    },
+    {
+      "path": "src/tapsec/kernel/metabolic.py",
+      "sha256": "6fa805a8f48a14f30a4b21ae5980741916c64020b2135ce62f442cdd5c09ac44"
+    },
+    {
+      "path": "src/tapsec/kernel/recovery.py",
+      "sha256": "c42684c75a485097584e156e98eea6946f9dcf328cbef14d8f6985326f3abb3c"
+    },
+    {
+      "path": "src/tapsec/kernel/release.py",
+      "sha256": "f58715f33516d39fefd2117fc72f5f7cfc773d8d21954903c3e8d61847b869a1"
+    },
+    {
+      "path": "src/tapsec/kernel/time.py",
+      "sha256": "f9e47801667e342c5b3a8f9e18bb4e58b55d31b1aac4ecfe0a7eb357ce749ccb"
+    },
+    {
+      "path": "src/tapsec/kernel/witness.py",
+      "sha256": "c7fd14d6c48213996a5877479f77671d504cb338f5b8c205023c6d155e52aaa0"
+    },
+    {
+      "path": "src/tapsec/m4/__init__.py",
+      "sha256": "2ba2fff1cb5e755fc18c8c3c33f7bd69aa54de7e64d12385af1c26b4b952167d"
+    },
+    {
+      "path": "src/tapsec/m4/attestation.py",
+      "sha256": "f18d2748513f35792b48c96cebc1f2d75ed42bd33053c08b4848bbaa2ac893fa"
+    },
+    {
+      "path": "src/tapsec/m4/boot_identity.py",
+      "sha256": "36562291cd454ae7a76932a3fd5bde4dbb0092cff0202936f2835399fb4e5505"
+    },
+    {
+      "path": "src/tapsec/m4/evidence.py",
+      "sha256": "cfdaac9945472a9a6972f4a3a490d4705d4dae5c0d0293fb888784abfc25221d"
+    },
+    {
+      "path": "src/tapsec/m4/fixtures.py",
+      "sha256": "cb42a4dceb3cebcd934253b906b880341ddad3008f0af759a58d283aa0c2c075"
+    },
+    {
+      "path": "src/tapsec/m4/key_provider.py",
+      "sha256": "21f79e80703668c0dbbc2e4779f4392868155143e82e1637f574d8b63cec9a2a"
+    },
+    {
+      "path": "src/tapsec/m4/keyd.py",
+      "sha256": "57cbdac5491ada6aec9b771285740bad6b182facd73e0cfd44d85d5a80cae333"
+    },
+    {
+      "path": "src/tapsec/m4/remote_client.py",
+      "sha256": "738521e876d962af0c6658c3b538b8d89f483a2fc1834800fa3d1cfc8ebcfb72"
+    },
+    {
+      "path": "src/tapsec/m4/remote_protocol.py",
+      "sha256": "b9c09987712e129738c5fc6547a2350a228bdf68fd5a0f81be09d4afa3c4b806"
+    },
+    {
+      "path": "src/tapsec/m4/remote_server.py",
+      "sha256": "d00d74ed908b0504ff683646cc3e0c63289feeff8413ff7d87615fdcca28dbcf"
+    },
+    {
+      "path": "src/tapsec/m4/tpm.py",
+      "sha256": "ca5aae62ac4adf33713a658d39401ce6b410196d82169e18ab8847e85b363187"
+    },
+    {
+      "path": "src/tapsec/models.py",
+      "sha256": "668bcb3b47abff772f4fe901b1a937b448708b9a89d91bfa4c7bc137abb126f8"
+    },
+    {
+      "path": "src/tapsec/persistence/__init__.py",
+      "sha256": "43653b207147d5046a5ae7513aa5c56eac98838e77fd82f0dd5491bf46ae11ca"
+    },
+    {
+      "path": "src/tapsec/persistence/capability.py",
+      "sha256": "bfd5fce4e63d46d7b450ebc84db17da8602deed44ba5d50316ba98908643ec44"
+    },
+    {
+      "path": "src/tapsec/persistence/checkpoint.py",
+      "sha256": "9e5c5ec5926225ed90386f0774843d1fc7b7134d64c929e63d9ebd7ce5322253"
+    },
+    {
+      "path": "src/tapsec/persistence/constitution.py",
+      "sha256": "0ef172d6335f5f4c1784a82db65a6602b49dcc0e6c63cfa1ce44d9953d6f0172"
+    },
+    {
+      "path": "src/tapsec/persistence/emergency.py",
+      "sha256": "7041960f20c2135bebd6277493cad7ba2673d8e425cfbdca4584e4bddba18eff"
+    },
+    {
+      "path": "src/tapsec/persistence/faults.py",
+      "sha256": "f84549b11ef616e2b0f118057baa89178285aa607fbbb604890d6a022db5a162"
+    },
+    {
+      "path": "src/tapsec/persistence/fixtures.py",
+      "sha256": "7b1b9044125bb16438f51220a951672bc6c4448b2b572d11dd0152f20866f2f6"
+    },
+    {
+      "path": "src/tapsec/persistence/kernel.py",
+      "sha256": "d9cae0277af3a1092b09d6049b148df2fc9f25be3752576aa8b7f4b0e221d0ac"
+    },
+    {
+      "path": "src/tapsec/persistence/lifecycle.py",
+      "sha256": "036d3f2abc227b0414518c5115daa8242326e3f79ac2ac3e07fd88eb3074c60d"
+    },
+    {
+      "path": "src/tapsec/persistence/memory.py",
+      "sha256": "31b777dfb8a40df379b8572f66a30cff51145c3012eb4104ac9e7c86f88edc36"
+    },
+    {
+      "path": "src/tapsec/persistence/recovery.py",
+      "sha256": "25abe271917d5c1639c3787c8990b071c8a6c96dd6f788dc4fd03df4a3c4a5f7"
+    },
+    {
+      "path": "src/tapsec/persistence/store.py",
+      "sha256": "1fe47a011f6c1592acd785655b5998150ec49464138f00907717ddef23abb4ad"
+    },
+    {
+      "path": "src/tapsec/persistence/witness.py",
+      "sha256": "9998c087bd9e9a39ac31535573bc37450820b448fe5f23f4183e7176d2c89afc"
+    },
+    {
+      "path": "src/tapsec/registry.py",
+      "sha256": "dc8870a1b8b6b9e29c460eaaa15f8402a27ab1a77f770d6c38b242a547530767"
+    },
+    {
+      "path": "src/tapsec/release_evidence.py",
+      "sha256": "20fafb544169471bfbd58336099c1b7a02c447746beab6c3197ffc4d40cfb646"
+    },
+    {
+      "path": "src/tapsec/schema.py",
+      "sha256": "77ef41672062415380c45266449b529d355877c015a77b398f9fc75cf2ad4c6f"
+    },
+    {
+      "path": "src/tapsec/services/__init__.py",
+      "sha256": "9ce366b5e251d98fc120a11aa4c840986262768be70c2b9db8389fbefb471428"
+    },
+    {
+      "path": "src/tapsec/services/anchor.py",
+      "sha256": "49524994e1927690eb900717efae16bbaabedd9099453f45602684b0c149c1b7"
+    },
+    {
+      "path": "src/tapsec/services/authority.py",
+      "sha256": "770e2ff13a952bc9504d0edd640283091f231b195d28762de43c68cfe896caba"
+    },
+    {
+      "path": "src/tapsec/services/config.py",
+      "sha256": "46a7a10de170108fe82d6ebca5a72d321fa69d5c8fc4a3f72dbdd14e23a9b409"
+    },
+    {
+      "path": "src/tapsec/services/fixtures.py",
+      "sha256": "fcb9fc08f18b10387621cea27d4b1933101822c8b4b180e4314af999d0305969"
+    },
+    {
+      "path": "src/tapsec/services/memory.py",
+      "sha256": "f5ab71cf974c60cb3f8189e451221a9062681d876dd80d10fbacde6639173012"
+    },
+    {
+      "path": "src/tapsec/services/runner.py",
+      "sha256": "9ef616af685df74e470dfbbcf1a2aa72aa6744cc3bb010ae2549c94ed4caffb5"
+    },
+    {
+      "path": "src/tapsec/services/server.py",
+      "sha256": "7c7bba4a61aeb71048523d777950b66ecd50f5b6ffca6a136846fc867e063ab8"
+    },
+    {
+      "path": "src/tapsec/services/state.py",
+      "sha256": "d964244861e7e28561ec5b0a751d85c200597d2b9434e9bd670ecb1aa93aff97"
+    },
+    {
+      "path": "src/tapsec/services/store.py",
+      "sha256": "353d10a81e76dfd781c28591245c344703f177d77794ea13f8dfceaf67168ca2"
+    },
+    {
+      "path": "src/tapsec/services/witness.py",
+      "sha256": "1917f26ab9ced3bbf96e0458055bb3d587cc5824acf7b9f78279daf4e30154fa"
+    },
+    {
+      "path": "src/tapsec/services/witness_gate.py",
+      "sha256": "2ea7e156e8b703aa075df6347b2117c38b8447b66d9989179f07f810d54c1c27"
+    },
+    {
+      "path": "src/tapsec/state_machine.py",
+      "sha256": "ffb0f096ac60d25251cca8daa3af2f5044425258c53ce6fe0fb6cebd099f4db7"
+    },
+    {
+      "path": "tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "8faa08c4be84a79bd5171b65063834e101985ff46de6f625ddc7c916758e8aeb"
+    },
+    {
+      "path": "tests/m1_helpers.py",
+      "sha256": "6524beed0699faaf5dd221dd17f08a153b0346de83078926cc6e66c4e13303fa"
+    },
+    {
+      "path": "tests/m2_helpers.py",
+      "sha256": "a261dbe168522cf66b92007c7e0d08efb39a422d4e3818e54a3115eaffde492e"
+    },
+    {
+      "path": "tests/test_capability_and_emergency.py",
+      "sha256": "413a89b0e2db04936c0e3d9f0e8ec184b6f490560a01f06562c636add4ee78b8"
+    },
+    {
+      "path": "tests/test_fixtures.py",
+      "sha256": "b15e02e237fcf8a98361f42a6126dfbafff6f73b2f05a7f8e30b21abff610c33"
+    },
+    {
+      "path": "tests/test_m2_authority_memory.py",
+      "sha256": "931241fa9a2a0b1610f1f73c870f2cea31e8401dec92262d0436edbd1c0fd797"
+    },
+    {
+      "path": "tests/test_m2_process_boundaries.py",
+      "sha256": "5d61c991c75bc3786ecdbe34dae1be6b721d51b2233ce72465e6568de9867c11"
+    },
+    {
+      "path": "tests/test_m2_state_service.py",
+      "sha256": "812cba969714cb4033fd5f1035a117c1f83d9aad74b0a821ca2660a7b361ecc4"
+    },
+    {
+      "path": "tests/test_m2_witness_ipc.py",
+      "sha256": "e9d4b11c41962517d73c30092b6f1948e5c2b509fcc2856d13dfee9c887d2600"
+    },
+    {
+      "path": "tests/test_m3_host_contract.py",
+      "sha256": "65b6b2f1dc6eed81d7edfbb1b566a8f78e46fd800cf1b5d15269516cbab5ee1f"
+    },
+    {
+      "path": "tests/test_m4_deployment_and_formal.py",
+      "sha256": "042b5c7102a0692b9886b35537fd9af0b33ccf37c4224bd5ee568764ddde9d3c"
+    },
+    {
+      "path": "tests/test_m4_evidence_attestation.py",
+      "sha256": "94148381be4891a256f32adfedb3abecc2a8c3229dbceea292344912db4098af"
+    },
+    {
+      "path": "tests/test_m4_identity_keyd.py",
+      "sha256": "23a6cc8432941bfeed8a1c8b9d09f43486f8b5e607de2bd5dae176230703522a"
+    },
+    {
+      "path": "tests/test_m4_registry_schemas_fail_closed.py",
+      "sha256": "5f82b6f7b76bdf1407f8d76dfa5cfb7c6557c104c30b5bf10b903d00702d5b17"
+    },
+    {
+      "path": "tests/test_m4_remote_protocol.py",
+      "sha256": "333b8fbda863f723d4e30998a410892dc7108d39bd9ba91600f706febbffbec6"
+    },
+    {
+      "path": "tests/test_m4_tools_fail_closed.py",
+      "sha256": "72750c0e3bda3b9c94f68fc0d69cf78d6937e26bf3057d1e4defbc0a59057978"
+    },
+    {
+      "path": "tests/test_memory_gate.py",
+      "sha256": "5c6f4536e200e1d1a1271e08b29aa9e6809e7cf4b9d69761cd847dae80eadc85"
+    },
+    {
+      "path": "tests/test_metabolic.py",
+      "sha256": "6820ef2ed27c426b8fffec26c8617ab1b854ba52ab277719ad80551d8419bd12"
+    },
+    {
+      "path": "tests/test_persistent_capability.py",
+      "sha256": "1124fea495a6da8f9b8d8d5f89b0d1d72d4f6447b54bc10a74893281c2069857"
+    },
+    {
+      "path": "tests/test_persistent_checkpoint.py",
+      "sha256": "2f1bf01f5e847850b51c1a1c591eacc159408904e9d99c13427b841f9f8651f4"
+    },
+    {
+      "path": "tests/test_persistent_constitution_and_store.py",
+      "sha256": "1e3cb573c124053ebb85af467afb487a8c5b3298653b83749ed198238afc9c56"
+    },
+    {
+      "path": "tests/test_persistent_emergency.py",
+      "sha256": "8e33b21eec0ae66c9fdacf563929e86fc9179a524cc0a8aa9b5f40dc0cdc418d"
+    },
+    {
+      "path": "tests/test_persistent_memory.py",
+      "sha256": "d9fbd440c76b82eee2498ea396da105fd6ece19a5b1c090d6a3ddb9fa0f344cc"
+    },
+    {
+      "path": "tests/test_persistent_recovery.py",
+      "sha256": "88e1a71f0609c56700ad1439718f891f1e9e91255f0be768ba151ea16d278f4d"
+    },
+    {
+      "path": "tests/test_persistent_witness.py",
+      "sha256": "b266965b61ecc7f11f5012cdf60babe282c978cd71b7ddd42752a88379551c8c"
+    },
+    {
+      "path": "tests/test_recovery.py",
+      "sha256": "880170c334c87097b405a25bb5e8da8477b958b78a2048fc2e5b78659cf83017"
+    },
+    {
+      "path": "tests/test_registry.py",
+      "sha256": "403e8a358f7b2b44aec2ee82feee734c5ee804b0efeeb4a24aa9162cb7cd6876"
+    },
+    {
+      "path": "tests/test_release_evidence.py",
+      "sha256": "93315840562c3ea152f4805bfe03db4a4ac66f323c7671fa471467ae171daf53"
+    },
+    {
+      "path": "tests/test_schemas.py",
+      "sha256": "1c760ffe635c20058c5f4c63d21e9417cd1a451ab17ee619157c842cccd0bb8b"
+    },
+    {
+      "path": "tests/test_state_machine.py",
+      "sha256": "ee4fd42f6342add3ea38feda6c56c61cebbe1503decd345a4966cba3cdae934a"
+    },
+    {
+      "path": "tests/test_trusted_kernel.py",
+      "sha256": "353b40c6804534e8df9f7163ea6e8c05d69b58b8532e276e269b743f878e26a7"
+    },
+    {
+      "path": "tests/test_witness.py",
+      "sha256": "94b2084ce39c7c2890bc68ddbd268b87c88016de34b6ecbaaf4c3eeebf0bb6de"
+    },
+    {
+      "path": "tools/build_m4_report.py",
+      "sha256": "89f9bd01a0f415d6680f902bee3e8532f8eddd9bb48d1633ef9dbfe1ec02bff4"
+    },
+    {
+      "path": "tools/build_qa_report.py",
+      "sha256": "9cca2086a94336e047c9026a02ad87cd5177969a6c68e426124d937fd6deeb93"
+    },
+    {
+      "path": "tools/build_release.py",
+      "sha256": "e28382436a02c17a52594fe3cded6bbe855d6ba15e30dd681f4bac2c0a5d37aa"
+    },
+    {
+      "path": "tools/check_kernel_implementation.py",
+      "sha256": "f39aad85171025bcfc880e893534f006ebd2ab2c113edcb33b66cb62b5c70ba1"
+    },
+    {
+      "path": "tools/check_m2_contract.py",
+      "sha256": "0f397f1421b37ad6efa3c734728e2e7e5411d72099e29a43c73809858b18ef55"
+    },
+    {
+      "path": "tools/check_m3_contract.py",
+      "sha256": "3146ea8a12ffb351683c82d2e769fa3606b5c2f0c414557d667d557492871bc1"
+    },
+    {
+      "path": "tools/check_persistence_contract.py",
+      "sha256": "fdb53540b33a402f6cd1420cea230dcafc52cf508080c698a921430fa5536b80"
+    },
+    {
+      "path": "tools/check_scope_lint.py",
+      "sha256": "03f0ce0b6060365dfc9e0baf4f62366eee45e9792b627ca3046a09d267b97cc2"
+    },
+    {
+      "path": "tools/check_sqlite_schema.py",
+      "sha256": "905461d060a2157ece595609cbc457ee8fee44dd2990331f678c8443b9001746"
+    },
+    {
+      "path": "tools/check_systemd_profiles.py",
+      "sha256": "abf6273e9cad146ba41464cfb315db544bb69541d3131571c0809f3676e61a68"
+    },
+    {
+      "path": "tools/check_type_separation.py",
+      "sha256": "f0179ffe7e6b60b578adfebdb46028acfa7011faefead428946d2da07ced461d"
+    },
+    {
+      "path": "tools/explore_m2_formal.py",
+      "sha256": "02210f591d148aaa3d1574765e07de06926bca1e9f1138f273eff7f0df0d3e81"
+    },
+    {
+      "path": "tools/explore_m3_formal.py",
+      "sha256": "a1f9fd92e5c823457f3ad67c9b1774637c4efa68da6930adc9a872c85a155177"
+    },
+    {
+      "path": "tools/fetch_tla2tools.py",
+      "sha256": "45874a65abae21b80fb1ade8c28ec765ec3aa51319908230494b649549ccf767"
+    },
+    {
+      "path": "tools/m3_peer_probe.py",
+      "sha256": "55e52b5b2e60315d3c9947d04a7ae334403765eec53b8552623f30ceea7b0146"
+    },
+    {
+      "path": "tools/m3_seccomp_probe.py",
+      "sha256": "76e832c200226d7bc63c49ba24c7b3d2d5203d250941c983cc6c0739c2197809"
+    },
+    {
+      "path": "tools/probe_cgroups.py",
+      "sha256": "62aa17ea6400a3c088008e24d78abb04a5418d20ec3d22f81cee8d6668dd2181"
+    },
+    {
+      "path": "tools/probe_energy.py",
+      "sha256": "672242e91ed1a1882415e6eabb10d18b036a342434851512b09a5d5d42e55afc"
+    },
+    {
+      "path": "tools/probe_host_features.py",
+      "sha256": "61b1bae396c6b99f9a2f8ebea1776979b0de77bce7c325848dcaaa226a848f72"
+    },
+    {
+      "path": "tools/probe_m4_host.py",
+      "sha256": "ddb5ac9c012a448260a4e4b4a3210d172e58b07c347d5343b940a4cbf8a8ee95"
+    },
+    {
+      "path": "tools/probe_tpm.py",
+      "sha256": "7204607c72a8a714fbb4f64d6205041277726043fd248f2f9acf1d5a0f26184c"
+    },
+    {
+      "path": "tools/run_m0.py",
+      "sha256": "2afbc7559f4a3c07751e8d430c09ff7a9a0b329dc6a3f47e95324e5d609622ce"
+    },
+    {
+      "path": "tools/run_m1.py",
+      "sha256": "e3659f18e1216961fa20ded97ed1245179bba90af3816c7c430fa83862ba2397"
+    },
+    {
+      "path": "tools/run_m1_fixtures.py",
+      "sha256": "4b3ccc0da541936502b27741a806defef6f466e8286c569beed79a9fe732600f"
+    },
+    {
+      "path": "tools/run_m2.py",
+      "sha256": "f35a8a3dcf643a7ca2a848cedf2d0507a4c08d7aadcb444b1c7591bc76fc101f"
+    },
+    {
+      "path": "tools/run_m2_fixtures.py",
+      "sha256": "25568c52840e0f55b1a2f7f402cf8189487913c24bb57715ffe7330ed43f33cf"
+    },
+    {
+      "path": "tools/run_m3.py",
+      "sha256": "bb15ab410d30b4bae999f50b68a92681b07aa64af1796062d54f9d4eae580bbe"
+    },
+    {
+      "path": "tools/run_m3_fixtures.py",
+      "sha256": "5a401c0f6d317eb20020de29ad3f15a3dbde3757f2da5f1dbaf215843d7f4dbc"
+    },
+    {
+      "path": "tools/run_m4.py",
+      "sha256": "4d90afe707cbf79166b66f9fd4b9a175470b01e31cf54718cdd1362d6a704fd4"
+    },
+    {
+      "path": "tools/run_m4_fixtures.py",
+      "sha256": "3fda18ffb9563b6660c9198f5f4b5b1a946631223c563b434b8b909805f627b3"
+    },
+    {
+      "path": "tools/run_tlc.py",
+      "sha256": "0bd87bf21056d423bf16520c3d5867c10447dbc4f42c88179b1d746bf5f72551"
+    },
+    {
+      "path": "tools/verify_release_evidence.py",
+      "sha256": "6e06f19462d5c5ae5e6c10c49b6c987bc5cb64a62a1b36693f3f1be3b8eafcea"
+    }
+  ],
+  "inputs": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "52cc0c0047f799e8dc15afee62523b3f8fe6ff5511fcbb994f3002d17e3e03e8"
+    },
+    {
+      "path": "LICENSE_NOTICE.md",
+      "sha256": "7172b57b31d0a5397b3d126330ae0a829066a64b44e10d9abdb33c90584e7fa6"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "8cd8df80dfdd917470d8a37080393ace7f320a5915059a812bc8753266390e9c"
+    },
+    {
+      "path": "QA_REPORT.json",
+      "sha256": "e18c298282224da3221b1ecedd87db21ee74b3a21446f3ef9287935417a98848"
+    },
+    {
+      "path": "QA_REPORT.md",
+      "sha256": "9c5c22d5c8860be39966d27d60bada006796895e659fcb3b7c70609ec46fabde"
+    },
+    {
+      "path": "README.md",
+      "sha256": "689e2050195c187f0815aba9a8a1b4319079b6eca1f192634e352c4eab530843"
+    },
+    {
+      "path": "RELEASE_ID",
+      "sha256": "f7893709bb025c274a0d63a589ad9cff2e9f7d94e8bca605a3612d53b6c0a57c"
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "sha256": "35a191d71f88fa148e5d2248a2d7f1eb82483743d13509511a62c541251fa470"
+    },
+    {
+      "path": "SECURITY_SCOPE.md",
+      "sha256": "fb5baee11d4e4cfdf565cd2b535ef39368467f8db7913b44a6e93e77088c0b1f"
+    },
+    {
+      "path": "SOURCE_PIN.json",
+      "sha256": "5501ca76fbf525e59cfb97d687c7e1c150e52e895702873ddef29e57690b021b"
+    },
+    {
+      "path": "deploy/remote-witness/README.md",
+      "sha256": "9228f99efa3f1e4875899cee2c6fca99bbc70f3612393727dd77fa828af7361e"
+    },
+    {
+      "path": "deploy/remote-witness/katy-remote-witness.service.template",
+      "sha256": "e2baa2db1c4d76b512a75cbca6fe576e3b0a768c9886f061c3fb1bfb35815300"
+    },
+    {
+      "path": "deploy/remote-witness/katy-remote-witness.sysusers.conf",
+      "sha256": "b683578f5cb6d0c5567bcc710d425b6c6ae68b5d4d81cbaf703b3f63b050df2d"
+    },
+    {
+      "path": "deploy/remote-witness/katy-remote-witness.tmpfiles.conf",
+      "sha256": "1c24be1c4f0aa3abcdbd77b2762b1cce018d7bec5964b7ca43597822b9c0fabe"
+    },
+    {
+      "path": "deploy/remote-witness/server.json.template",
+      "sha256": "f0dee72a97a1f70f553fe1400bf2df5e91e90fc9434bddadb270ff4ce068fc69"
+    },
+    {
+      "path": "deploy/systemd/katy-garage.slice.template",
+      "sha256": "ac5b85e0122a30bf83b7a325d11a00172a45141f736496cb97f05fe4405aa7fb"
+    },
+    {
+      "path": "deploy/systemd/katy-keyd.service.template",
+      "sha256": "74f452775cd52d3077b06961b3d0e6035a7220d0f08d4afd19948ddbcc255bf7"
+    },
+    {
+      "path": "deploy/systemd/katy-remote-witness-client.service.template",
+      "sha256": "7ce2a1ff3c01476740b8efbea680c3da93283ecf04dcb8e08e5656f77dc57a5b"
+    },
+    {
+      "path": "deploy/systemd/katy-runtime.slice.template",
+      "sha256": "1ccbde694e2c27b4ab89d09503acf1a62bb2edf1508ffb1c2041ced04c5cd946"
+    },
+    {
+      "path": "deploy/systemd/katy-supervisor.service.template",
+      "sha256": "40c9292945ee2cca0cbfc51224ab0228a16ef396c4e9be968fa40e2918271ff7"
+    },
+    {
+      "path": "deploy/systemd/katy-sysusers.conf.template",
+      "sha256": "f67497eb8510a7092afbe8ab76439486dd361510ab2ba73054f9da08289d1f64"
+    },
+    {
+      "path": "deploy/systemd/katy-tapsec.target",
+      "sha256": "285e189b7d746c0cdd921e9683d9b7edb1ce9e49eea7c3d58fb7526235c8b3dc"
+    },
+    {
+      "path": "deploy/systemd/katy-tapsec@.service.template",
+      "sha256": "477bf5f626ff69a347556dea3f40dd66c864da895ed996d4995a01884c128e26"
+    },
+    {
+      "path": "deploy/systemd/katy-tmpfiles.conf.template",
+      "sha256": "96017fa26f0abc56f01c496268df8b0b31fb0a5080292fe173f2ee3490dec210"
+    },
+    {
+      "path": "deploy/systemd/katy-trust.slice.template",
+      "sha256": "009f02790449d687d4d80729454f76e5d65ecd1699bb01bb89792d12d9ebe281"
+    },
+    {
+      "path": "deploy/systemd/katy.slice.template",
+      "sha256": "16560d2232b4bdfd796d19913eb586f57f58b671a4b73d139172a6574fb0fdb2"
+    },
+    {
+      "path": "deploy/systemd/tapsec-anchor.service",
+      "sha256": "759306b216ec43d9eea8069107ab88c9b1204f8fbc54ad0e44e5df011a790679"
+    },
+    {
+      "path": "deploy/systemd/tapsec-authority.service",
+      "sha256": "1017dc6cfc49e541e52d2beaafd4b672a88a95ca7f4682b5193b4b558d665576"
+    },
+    {
+      "path": "deploy/systemd/tapsec-memory.service",
+      "sha256": "f3df9257c7bf71048e0fd9ae11650ff68684c733e14a495e4e8c6be544406c5a"
+    },
+    {
+      "path": "deploy/systemd/tapsec-state.service",
+      "sha256": "44d5ff8327a74e7a310e6c1365cbc4ef53a9b856e7f2979a5e74c5ab9ff429c7"
+    },
+    {
+      "path": "deploy/systemd/tapsec-witness.service",
+      "sha256": "12c9df5dd56fcaea2e743b0b392a516f228dd749beea20ea757adbc541eeeadc"
+    },
+    {
+      "path": "docs/ARCHITECTURE_DECISIONS.md",
+      "sha256": "018912e0a36e744ff27454e36a581607352b9b20527d0a33e9215dfc2d2d5bff"
+    },
+    {
+      "path": "docs/M0_IMPLEMENTATION_REPORT.md",
+      "sha256": "40b736777afd356ca89a08c92a8ea0139aeaa83d56a0715aea6f4f88915af86f"
+    },
+    {
+      "path": "docs/M1_DURABILITY_AND_CRASH_RECOVERY_REPORT.md",
+      "sha256": "2d3e9c02a9e0935764e2090b849f920aed0f56645d8c6da2cf7b69ad9b307387"
+    },
+    {
+      "path": "docs/M1_IMPLEMENTATION_REPORT.md",
+      "sha256": "d07ea922d9e90694f1a0ad51f0bbd644ec28bf5338bb09b9f604956865b9ddb0"
+    },
+    {
+      "path": "docs/M1_OPERATIONAL_RUNBOOK.md",
+      "sha256": "7a974e371345d6aa1a6e014e5e4c549aa0dea94fb48bfbe8616990839144de07"
+    },
+    {
+      "path": "docs/M1_STORAGE_AND_TRANSACTION_MODEL.md",
+      "sha256": "b0a73c9e96719d41a2e2e4e1a2d18970d8f8c8cabd00a3a2e8ce79e8d80d15d6"
+    },
+    {
+      "path": "docs/M2_OPERATIONAL_RUNBOOK.md",
+      "sha256": "e154de216cf20933d246bc174a7375984a265bf40098f5f4f7d39bb413f1468c"
+    },
+    {
+      "path": "docs/M2_PROCESS_BOUNDARIES_AND_IPC_SECURITY.md",
+      "sha256": "eb578ae4a682c0759b3741b6538fb6477e7018b2b2bb12f1aad7464efa5ebc30"
+    },
+    {
+      "path": "docs/M2_SECURITY_FINDINGS.md",
+      "sha256": "5462119895b0c0b34856203aa866ec775874a68fb47607edf992cf7f1d6fe6bf"
+    },
+    {
+      "path": "docs/M2_WITNESSED_COMMIT_AND_RECOVERY_PROTOCOL.md",
+      "sha256": "b5d99a28593820ba66072ebbf01e7d23c1e677eceb942e5988a6e6a43011eceb"
+    },
+    {
+      "path": "docs/M3_HOST_BOUNDARY_HARDENING_REPORT.md",
+      "sha256": "87618e6d9ef94046ae7137683fde41b4d4caeebc78030030d128a28f1eb1383d"
+    },
+    {
+      "path": "docs/M3_HOST_ROLLBACK_ANCHOR_PROTOCOL.md",
+      "sha256": "6295cd66296d85ae14a4b509b684f36bf1e9e69e80e70778d6e9d7e1fed49a19"
+    },
+    {
+      "path": "docs/M3_OPERATIONAL_RUNBOOK.md",
+      "sha256": "e8e47e78fe2f9fb003e264018c7fe58fa0d31a5b3e357b4fabb65fb63b16bcdb"
+    },
+    {
+      "path": "docs/M3_OS_IDENTITY_AND_KEY_CUSTODY.md",
+      "sha256": "55c2fe0d392caa6f1060e81f1a87e101eb363afdad11d2fa23779d6c1c244a0d"
+    },
+    {
+      "path": "docs/M3_SECURITY_FINDINGS.md",
+      "sha256": "c4360baaf8f58680d0300b942b1ea6b9b375b578c83977dc9bef807a8324fa67"
+    },
+    {
+      "path": "docs/PERSISTENCE_AND_CRASH_SEMANTICS.md",
+      "sha256": "3cd85cf03972ab0a495f8500ef4d20f0b1685936d6a095d29d807d32be3e8736"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/10_TEMPORAL_AI_PRESENCE_CANONICAL_MODEL.md",
+      "sha256": "8c993076e6f61e5fb72959435d81bfca76b245cc34ddda0d3e3e2402fd102e6d"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/11_SECURITY_OBJECTIVES_AND_ASSURANCE_PROPERTIES.md",
+      "sha256": "938a810fedf2156ea09080e2d4c67ea9c2adeb4165552db38a84d1d8db0a2beb"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/12_RESEARCH_EVIDENCE_AND_EPISTEMIC_STATUS.md",
+      "sha256": "70576371f9aba3484fe4ba1e77011c1bb08a2f089f5df18788cd13e4f2635755"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/13_EXTENDED_THREAT_ATLAS.md",
+      "sha256": "021a47b47bc1f0bffc3281845df2582f8bf3c88d192ff5bc87353902bf1284da"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/14_STRUCTURED_ADVERSARIAL_REVIEW_AND_INTEGRATION_PROTOCOL.md",
+      "sha256": "e1d3792eaecbea80257042ae957eee71498be12e0244aebab2c6db5892f1eaa5"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/15_EXTERNAL_REVIEW_R1_DEEPSEEK_ADJUDICATION.md",
+      "sha256": "22661887230400457675399b389a5611d05dab6ab2e36cc9748c7a9c698a5446"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/16_FORMALIZATION_PILOT_FX13_FAMILIAR_REPLAY.md",
+      "sha256": "d9b058836a46edfdbb70e30fa2bd2c5f671fd3006f7c1b5e3c39296a7344cea5"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/17_METABOLIC_CALIBRATION_AND_REALITY_DEBT_PROTOCOL.md",
+      "sha256": "48fa6ef25166e2f3c98b6e374e56695d5de42b5227c0941bc202212ec1d5fbbe"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/18_WITNESS_INDEPENDENCE_MULTI_ANCHOR_AND_SHADOW_TERMINATION.md",
+      "sha256": "3478fbf0820ed9fb46703419ff91be671a03fc06ca5c8c41a8b2d11890af0888"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/19_EXTERNAL_REVIEW_R2_DEEPSEEK_ADJUDICATION.md",
+      "sha256": "dee53b59fb0444dbe9bdb228359c8c842ccbf0a01bc48c466f628cb7abe0462c"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/20_MINIMUM_TRUST_KERNEL_AND_IMPLEMENTATION_MAPPING.md",
+      "sha256": "32e49cf3c9d9814d1909f9bd00289919083a10b269b9863c8c02f4f50149fbb4"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/21_NODE_CALIBRATION_AND_TRANSFER_GOVERNANCE.md",
+      "sha256": "7a40002ab57eb0b4735265f4f27edda378d1aaff32849171b9f7db396eb72909"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/22_ZONE0_EMERGENCY_AND_PROVIDER_RESIDUAL_STATE.md",
+      "sha256": "3f6b16060e9f54b689d22b7b24f65d0c65bba1955a1408f11fe872c2ee460e6e"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/23_RELEASE_EVIDENCE_BINDING_AND_FORMAL_EXECUTION.md",
+      "sha256": "efca6b9e1cbba08262d8de07c8c7f0ddb758e0deea3f9cdf9ef95cae49a3a1e9"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/24_EXTERNAL_REVIEW_R3_DEEPSEEK_ADJUDICATION.md",
+      "sha256": "9aca003f5bb0425bbe51b5853a357fd18a7ce38bc3632d84aebae42fff127bc8"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/governance_assurance_cases.yaml",
+      "sha256": "ac062d0e01e52d156e0434e882a061d7ddad3620a19e076c7ecd25217e6785fa"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/governance_assurance_results.json",
+      "sha256": "122751e0343123760f3e782308f4d87b95cd17d6e40f503e8a0b08f7fc0ab657"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/provider_residual_state_cases.yaml",
+      "sha256": "eb880106b48d9463369cbad19431246f4e80b404f10348825c5f22ff533fe27c"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/provider_residual_state_results.json",
+      "sha256": "99424c092af3f9babda882313c422add058ed4e4d97fe360748b17a37ba8feab"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/release_evidence_verification.json",
+      "sha256": "f0ae3c0fea6ab3ae0660e3662f4a7a815a4a146a79cd44c37fe55477215759f0"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/reviewer_dependency_cases.yaml",
+      "sha256": "533928c66383be2f153ebe8af384e9eb9959ca0fcd7db7c892cef3776b8cee14"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/reviewer_dependency_results.json",
+      "sha256": "d3029a558a457da18401290a1c433e4d66711dbe3bc351332fa06ec6d0e6fab4"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/shadow_branch_termination_examples.yaml",
+      "sha256": "8446605f375696fdacbbe04dda9bb8f1c9e34e8f99272a67aada64f1db658a03"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/shadow_branch_termination_results.json",
+      "sha256": "f8ca80dbfb9df243966b6d63d201e7864467f4dbb9810600ea79e8df4abe2ba4"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/threat_implementation_map_results.json",
+      "sha256": "434d28fde7cbc8a1013b0cd1b379174cccfba7f9493c869d07da60092e2f0d8e"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/trusted_kernel_cases.yaml",
+      "sha256": "df01e2dd6a4ef41dce038975242ce8c0275d94553551a9a04fb73ce61a190fbe"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/trusted_kernel_results.json",
+      "sha256": "1fe6c1d8e25f548a327f909814ddd5fa8441c4415b299717c9d7c191c42f5926"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/witness_external_audit_cases.yaml",
+      "sha256": "4584331adb73799a4740b47799640673053640182954509aa70516645fe48f99"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/witness_external_audit_results.json",
+      "sha256": "9dccdd86f1a39865e23d3dd1bf82d6a3a33fecb6aa69343ae28f30869045aca1"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/witness_independence_examples.yaml",
+      "sha256": "272abf6ecaa7648428de7f4357e2a787c567ed60c815c605be788711bed770fc"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/witness_independence_results.json",
+      "sha256": "7e567db72d91b414c86db04430b0ba5d17286a6753158bf6408e3e1544b7ffa2"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/zone0_emergency_cases.yaml",
+      "sha256": "f80fa344fbf3b89260aaa3da24ef07302eb4b95368b0901f5e90b7647d1c8b78"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/ASSURANCE/zone0_emergency_results.json",
+      "sha256": "cf1333d9a710dd7bef0a2ea1064ff9103fc77037817f700f27a11657353efd04"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/CALIBRATION/calibration_transfer_cases.yaml",
+      "sha256": "1680ba5c72ee981302cc5b50baff7543778e692096d079a441865eb93a13e75c"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/CALIBRATION/calibration_transfer_results.json",
+      "sha256": "46fb5654f9c7d29de1b3aff6f7543a93ba9c840092b6f29d321bd44930b65e89"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/CALIBRATION/metabolic_calibration_profile.yaml",
+      "sha256": "7f5fd5b86d3d4905685b6487d34189eaf83e37aa16e79a38ef030328988bb9ad"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/CALIBRATION/metabolic_calibration_results.json",
+      "sha256": "b7b1f84e13f73173c8d7e572c63becdc5b290c558e2fc8e8718203ad962e3df9"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/CALIBRATION/metabolic_calibration_scenarios.yaml",
+      "sha256": "ade39b60d62d97d12b4390521ab345a571eec870ca0762722429a664a2b959fb"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/CALIBRATION/node_calibration_node_results.json",
+      "sha256": "03644f1cbd494b917ed6e41e3892590564d1461ae1025590dc04cf2a2c7519eb"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/CALIBRATION/node_calibration_record.json",
+      "sha256": "7e1e3a6e0c4425eb8b0291e18370071f4b474a1d782bbea30950e8341ee96e1c"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/CALIBRATION/reality_debt_results.json",
+      "sha256": "62f602f251872348fcb0f6177c4caa6a0f1d8bfac6b18958828cc84744b3ac4d"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/CALIBRATION/reality_debt_scenarios.yaml",
+      "sha256": "ce8ccf87b37ba10092bd13d52a28ecaa38840f5573f6904745250c0ebf015fd3"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/FORMAL/FX13_FamiliarReplay.tla",
+      "sha256": "3b2cb6da45befa0691d0fc33e717bcc046a5527626c8f0c02ec27a7cd0772af7"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/FORMAL/FX13_Safe.cfg",
+      "sha256": "1fa81af89e7acdf5800d38689154acab00e5bfa050fd165b337d34b8b172b69f"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/FORMAL/FX13_Unsafe.cfg",
+      "sha256": "2c2d1ed6fb65c148a3febb915753dfcdb1526cdc01bbb1d898989489d2e22ee5"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/FORMAL/TLC_EXECUTION_ATTEMPT.md",
+      "sha256": "b7039b9b64b6b3b3ebb618dfffa0a0f451f5a0f1a07f8e0bc8d9309c4e3e57c7"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/FORMAL/TLC_REPRODUCIBILITY.md",
+      "sha256": "bd8a7a7bd57fe2babd4a69f63dc46857fdaf7099aa016d65782124847111b42e"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/FORMAL/fx13_state_explorer.py",
+      "sha256": "2d3c3b5579a3633a699571dbe8639388113ccbf3f7a87cbb1653bdb66106a77d"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/FORMAL/fx13_state_explorer_results.json",
+      "sha256": "a9c804fbc11906617482abfa365bfc1ce5a0d8f664d75b9e3e84697a6bdce806"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/FORMAL/run_tlc_fx13.sh",
+      "sha256": "d88a8912bca34ddd0d805a30f1b559aa9bacd5120cdebedea1492d9e31e91915"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/FORMAL/tla2tools-v1.7.4.sha1",
+      "sha256": "ba6ca689919f6e8a45d9f882982088edb84a2d50b91d64b8ab6772cf6a7d86f5"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/FORMAL/tlc_execution_attempt.json",
+      "sha256": "0687e50241540f87c801e06f6938d91d414150b7ddc99d9a7a50322df79b8e4f"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/FORMAL/tlc_gate_result.json",
+      "sha256": "2a20c01b7ba5754f2699234454287d7b4057e53b17135f337cc9092bc4311b3d"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/FORMAL/tlc_run_results.json",
+      "sha256": "d43a46db64896e81ae25084ac6d945d763feba37402627c822c4be2f43255115"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/MANIFEST.json",
+      "sha256": "502256b7d2b06554cfce177fa1d44c3babc1a359bd172d0ac010b237106b4f28"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/QA_REPORT.json",
+      "sha256": "10353b968a8ef3a24bd73aeaa84fe5d9a2a856dcb425865d3c24ba84cbbeef2b"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/QA_REPORT.md",
+      "sha256": "82f68129f01bdde89f2fbda5df65e23d283a1d4fefca1498c97968a83df5fd5e"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REFERENCES.md",
+      "sha256": "066276c86a4337677d158fe21522a5fb60dc544c69c3a00f8b378f6849cd64cf"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REFERENCE_CHECKS.json",
+      "sha256": "6689bdc954388649a3a9c8bfcbc09cf61ce93133c8a1d0bc69201d86c01b9d12"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/assets.yaml",
+      "sha256": "091fcdc46cec614b7211c8185e2b1b0cd71d6b6826c7b9d0319676c596ce3a29"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/assurance_properties.yaml",
+      "sha256": "5c6b5da6fd5eaf1c22fc65e55f99561efcad02888d3de6562bc09d0fd25c61a4"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/atlas_summary.json",
+      "sha256": "f2a7b5b3af10dc29d5b13af95eb4b14f344a26a1ce31fd361c4f09183e8756a7"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/calibration_profile_classes.yaml",
+      "sha256": "827efc858e54e37f7776f5f2978fe7694510faf2ba69d35230a5dc3e0da55b27"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/calibration_roadmap.yaml",
+      "sha256": "e832dc0075a01986d739c7612adaee609471d8709405e4bb6bafad5382108004"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/composition_scenarios.yaml",
+      "sha256": "8522b6ffef6923df50224955dca3cb3d0c76612ad4c1a787d42266d4011143bb"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/control_dependency_graph.yaml",
+      "sha256": "db1e40065792e0bc2b560eebcfd2330d40cae5e294934d91409be7c64651edc4"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/controls.yaml",
+      "sha256": "5b82d0e57e8ffe23c028f7af9c3ee666b402fd6022d19b38ec3881f700227e82"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/dissent_ledger.yaml",
+      "sha256": "81e1eab2a76ff77744a7475bd97fb163235ff14f19e104f17d5a19b336399ff1"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/failure_domains.yaml",
+      "sha256": "2800842104af3994c272a4e1a887cdc98d42d52e18b7b34d1c951da8c79d4b7b"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/fixture_candidates.yaml",
+      "sha256": "f8d52dff71b0c5c43f35a216a230dd305fb4a4c36e7b37f090db7d1b54b4b15c"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/hard_invariant_coverage.csv",
+      "sha256": "443e46e171987fe6487cb7a815e8c1cc9407d31da46b8c69d8bdbb1c1b8f15bf"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/hard_invariant_coverage.yaml",
+      "sha256": "41689806e498f31a4c61f9fd23b908f44a9e6ff3011eac5464222aa524f2ef94"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/hard_invariants.yaml",
+      "sha256": "09ba9e25584a9e422de69835c95081f75f34db8ed241d1b623a6029d05e42f1b"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/implementation_phasing.yaml",
+      "sha256": "d55b891f018efd24d43f07dd73e62e4baaa8ab725e7f51ef8be3575262b64441"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/multi_anchor_conflict_rules.yaml",
+      "sha256": "954ac93970f52982dc035f78171c7392e735b3fe287b798ee0a7a7ec6bff5300"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/normative_readiness_gates.yaml",
+      "sha256": "dfb88d276a7efcfe9604dadb0b8d78a8c8de4159572457371f83e0bb5beb7b70"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/open_questions.yaml",
+      "sha256": "cae093a7964fd7823c3b8fd3abd3d6906b81ad3272d556f4b9836ff37d407871"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/property_conflicts.yaml",
+      "sha256": "31efde3c69df8833a5b51cef0dafeb936bc1415fd58fc4b2bbe801474f5a1ef2"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/provider_residual_state_protocol.yaml",
+      "sha256": "857001b611de49287b62d97baf14b5fb235727541c74d381552cdb410154965b"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/reality_debt_caps.yaml",
+      "sha256": "a390932b161c6d22964b9d3288a9aa2a973ab3ba5766448442a44bfaef6782f7"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/review_dependency_profiles.yaml",
+      "sha256": "0bd74170b02d304f0f932456dca7b998925831d486677d1fba313b279e2dc7f4"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/review_disclosure_rules.yaml",
+      "sha256": "f6441549fc011b43303473cb560b76dcb29f8f306fe13ab094b83ff07bc541de"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/review_findings.yaml",
+      "sha256": "b02d107e9123f0d9dd80adee198364cf521285b4ca4225ba257ae5ad3260ad0d"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/review_submission_protocol.yaml",
+      "sha256": "726376c925ae1f7d0519b3018aa85f3401a3d7519c2dc3d161933deca8a67a5f"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/reviewer_dependency_requirements.yaml",
+      "sha256": "c17e00f97db1c81d491e569cf57c02f7e7925a4af1cd370aeed81adc8f42dcee"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/shadow_branch_termination.yaml",
+      "sha256": "2477ba8d9d11535a4d9a2b98fb6daa3bf7056de922417b06202183f7cb4a02c6"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/terminology.yaml",
+      "sha256": "971cc8f89b2a10a84debe0d61e1770cf50be0b06c4ef656705ad2350c096c24e"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/threat_coverage.csv",
+      "sha256": "6efcfd56c69540e5ef73a80a837adf67fe3d9355fed4aa14438af3b35e513c0c"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/threat_implementation_map.csv",
+      "sha256": "1c7ce54b4df7f9ee6243ec393396b1339fee0e62253c230a08da840fa76a8f13"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/threat_implementation_map.yaml",
+      "sha256": "3f7ff76a6866af2743f33977d47add912160004838215e570a01d145628a9553"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/threats.yaml",
+      "sha256": "b5c6f05a7e3d223950be644165304f1bca1720497c237198730cb938d0caf918"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/trust_domains.yaml",
+      "sha256": "0ab6848a4ba87aa2f2843212db986890c3ad0ddcbeebf28f428ef9b78ca8de3a"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/trusted_components.yaml",
+      "sha256": "3a84a0c3943501e9998f2e0dcafdac59922ea1b16942e4f1c53f5435d5ec1e3e"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/witness_external_audit_requirements.yaml",
+      "sha256": "4a2622efa4d657159527c73b464dccdac066684f1b274f26adf860188fce260d"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/witness_independence_checklist.yaml",
+      "sha256": "1d165e549df7d59c994364990eb6229444487ce25c9ba0599689322be3474be6"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REGISTRY/zone0_emergency_policies.yaml",
+      "sha256": "33fbc2050c26efe6e1f901f9371c67f2abab2830d8bb40525375823dc98f988b"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/RELEASE_EVIDENCE.json",
+      "sha256": "36b25cf0d369596c8656a60acd2fb0ef6bf6d01ce0453aae007ae5422c70811a"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/RELEASE_NOTES.md",
+      "sha256": "5fd88d26976a2f6b815501581957991abe2b1f9322b33f800d2217cb4170bdb0"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/RESEARCH_LOG.md",
+      "sha256": "e21cf4e602b68089e866da1338fb3a09120ca1a93dc84bd95604d3b7eecd2a99"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_PACKETS/00_COMMON_INSTRUCTIONS.md",
+      "sha256": "b83cb853a01c743181bbc3cdfd6786e5b1f6c1923965c9def7c0024310af8f97"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_PACKETS/01_RED_TEAM_CRITIC.md",
+      "sha256": "be5491b736ed27526d8eb7b8fd68dac84144e3429fc4d2e69e651e0b41db5101"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_PACKETS/02_FORMAL_METHODS_CRITIC.md",
+      "sha256": "b5973635ed05462a537858ae7195f7ddd3459952becf45ec5205379d1ec3ee03"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_PACKETS/03_HUMAN_FACTORS_CRITIC.md",
+      "sha256": "4bac7ebcb84c60fe9f9e4e7085df82c849dd2a02c2305c922360ff50c4727082"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_PACKETS/04_SRE_OPERATIONS_CRITIC.md",
+      "sha256": "5b52cbf0b0f1af62861faf0f1aea587cddceaae72a9cbb6e95b8c3f94adee270"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_PACKETS/05_PRIVACY_CRITIC.md",
+      "sha256": "46e93a488a0bcc6fb1ba38bd179606180556c00285d2b363d3a593a462881efe"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_PACKETS/06_FEDERATION_DISTRIBUTED_SYSTEMS_CRITIC.md",
+      "sha256": "bb07c0b27c0e61920d4e06bb1f42ea5bf206ee00962d41e59fc773c36cc645da"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_PACKETS/07_EPISTEMIC_CRITIC.md",
+      "sha256": "0f054010ef43948b3d7b2e9dcbb3f4125271d7423c4d4a114dab735c85401c2a"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_PACKETS/08_MINIMALIST_COMPLEXITY_CRITIC.md",
+      "sha256": "43bed7d399bdbc6944c5fa63c841620fcb244ebdc8e160ac5287b11ce167af18"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_PROTOCOL/review_seal_selftest.json",
+      "sha256": "f6b97b6dfe9a14317f366d153eefcb0e757fbe4ca987e38289564f808133cdfc"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_SAMPLES/disclosure_test_results.json",
+      "sha256": "003792952309b91d011762d5c9fc95398cbe7d669124f4c1fd7507e88f2fea93"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_SAMPLES/safe_public_review.md",
+      "sha256": "f78dddf74a084f6d7053825526ba1b17c5f581759267f1f3eb119742b6b55b66"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_SAMPLES/safe_scan.json",
+      "sha256": "5f490b8377358e96f7fbfa98eb55ba60d01ccd609c82dba54d94b82bcdf5b54a"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_SAMPLES/unsafe_scan.json",
+      "sha256": "cc410faddce9b58d8df97927af31443120d38cc7aa933fabcf2d55f249f7772b"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_SOURCE/DEEPSEEK_REVIEW_R1.md",
+      "sha256": "cf8b95c18a32f6e52f1bb0c2156458ebe4495529d0e05a0d09ed368d005ce84c"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_SOURCE/DEEPSEEK_REVIEW_R2.md",
+      "sha256": "4d8791ce336b07ff77a24329cd3a921f7198cbd9583211fcd71f66ea988a9db9"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/REVIEW_SOURCE/DEEPSEEK_REVIEW_R3.md",
+      "sha256": "9164261594ab98a22b59e806f2cece51b7e3a5ae70709f3b2930201cf8461d26"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/SCHEMAS/release_evidence.schema.json",
+      "sha256": "e52e5f0fd809c92b3271ff56bd35f5d61e16f39ec4ac9dd9ca2fb289adbc74ab"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/SCHEMAS/reviewer_dependency_declaration.schema.json",
+      "sha256": "346c6315062c3c561a3130a429c8f403138beb94cb502b6cb96c7b0ce011f2b2"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/SOURCE_MAP.md",
+      "sha256": "cd8c17c52abd23785ae624219e419a2818f5a1a97206339ab9e22a1d72213275"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TEMPORAL_AI_PRESENCE_TRANCHE_II_COMBINED.md",
+      "sha256": "cec96ee32cff10cc7669626cc1b647692f423e28125f1f9c5d022fbf063e7c65"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/attempt_tlc_gate.py",
+      "sha256": "96e40b3c6e76507466681cca8c962d105486e8d1964f5dbd12b89ed50d5f74bc"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/bind_release_evidence.py",
+      "sha256": "0674a96dd7a9c215099423ec7affee1f990bde616930218dd02b127af8fc7860"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/build_combined.py",
+      "sha256": "942afbcbd63f52d29f1638a3ea65008f12c694386c87e203b2759a214b06af36"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/calibrate_metabolic_cost.py",
+      "sha256": "7276665f4a57cd1e4b0e74479ed5b73cdf06bba652d10ec1dbf0e78c2469109b"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/check_calibration_transfer.py",
+      "sha256": "c33215cc5b6fb00ee33fe9cababcc6c8cdc9affc3911d27ce6aab16eadff6c0d"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/check_governance_assurance.py",
+      "sha256": "e2864b1383ba278e095966d8855202bb0070ad125513d7d2020857bbb10139ae"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/check_provider_residual.py",
+      "sha256": "fc1183db27973b879746fee6a31a112c0106cf0ff06305c98044476300b648ac"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/check_review_disclosure.py",
+      "sha256": "29d7a160903302453e3e5100f227958d4cd5ed16fe21ef54afabbb23695dd9c0"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/check_reviewer_dependencies.py",
+      "sha256": "29e31701c0b84aeb4fdec46a8b6a939ad0f548b09287ada078ad49e61ecbb344"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/check_shadow_termination.py",
+      "sha256": "550fe3a27e8246dfe71b344a4bc0991a428bed3de29e50d7e80944fdef3cfcb4"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/check_threat_implementation_map.py",
+      "sha256": "c093706d5465df9df09082feccbf9220e184d9c26ee36c09937582537f321e66"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/check_trusted_kernel.py",
+      "sha256": "02ebec4d24eb2862993733d834c41cffe68eb3416e7f9871b1be4552f455ad95"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/check_witness_external_audit.py",
+      "sha256": "bd54f86b9e4f3808c62ca1ff7c27f446f0d48f4f0e417e2b19facbf9e3cebf78"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/check_zone0_emergency.py",
+      "sha256": "eddc15fb4444b81777aff2cf98e0552734badb2b471fc8d6f4a4321d3441edc5"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/evaluate_reality_debt.py",
+      "sha256": "ea7d8e995be6000ddac5e01dd7f27ffeaad8131c4534aa275f30a807f9807606"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/generate_manifest.py",
+      "sha256": "45a27cb913aca563e8462927d2d7a3681c67bf45cfe6d3c5da928914df935bbb"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/review_seal.py",
+      "sha256": "c1e1dd3a088cc7dfaf9fbc136fe5939b09c1219a545b332dc220664ec9815b41"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/run_node_calibration.py",
+      "sha256": "6aec634f93bda6780ce2b1b9e396a3464f07826b47d118bd12c12c31cd8aa05c"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/run_reference_checks.py",
+      "sha256": "e1a92057f09bc920261a09988b1fcce449b77504c0d83ce6392bc97275540138"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/selftest_review_disclosure.py",
+      "sha256": "ed6805b7d316830d88c5faa82ed9df7359f93e18ee06ad985036ac4304cbf92a"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/selftest_review_seal.py",
+      "sha256": "f0e2717fefcee915fcaeb1f44468247e3f3f32206c7bbf50e242f7bbfd2e1ba4"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/validate_bundle.py",
+      "sha256": "7f7ab87d23463fd8bbaa1208e367094bb39e6f6fa27bf8ca13851d6d60d05a49"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/verify_failure_domains.py",
+      "sha256": "5cb31537203e450b4e94afcd05d3b8f32badf6d662623deac0c0d6783817b9ed"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/verify_manifest.py",
+      "sha256": "ea6988de597b7011080687601a60cabc791ba24acee194b5c2ecd63fe87831d3"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TOOLS/verify_release_evidence.py",
+      "sha256": "efd23e7cd2fe1c7885cba582f1b44a5aff375ecf909d097697b5e4d68fec7b68"
+    },
+    {
+      "path": "docs/source/tranche-ii-v0.4/TRANCHE_II_PACKAGE_INDEX.md",
+      "sha256": "fcfe654d1062d0374ba917c8ec42f17ed999a59dd364ff5e297787fa764a1e76"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-100.yaml",
+      "sha256": "ce4e46fc9f21082dce42f15c0b5f0f01fcf2d4366073a884f8bdcac0d7d7b20f"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-101.yaml",
+      "sha256": "9644b464e27c75f4e686034913918d686bf96b5ac31836f3873cb98b050c7c07"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-102.yaml",
+      "sha256": "027db0978f703a82689e3c86d15a3b32a7818386773a3bef8f346a409e29aae3"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-103.yaml",
+      "sha256": "d0c1a5a5cc762b8ce533db5f6652ddc5f33d1287a21eed0a8010175e3c836156"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-104.yaml",
+      "sha256": "de82737a659a4a858b734215ede23bfad2042e50d4a144a494675bb72d2cd129"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-105.yaml",
+      "sha256": "3593a2c40fa9c5a2d70ec9cf749d70f475ed0018ee0f59d62dd09a6db560d153"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-90.yaml",
+      "sha256": "2e3c38966509186ffa4d97d82e38f4cbae5e5430a43d33ef7c42718493d14423"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-91.yaml",
+      "sha256": "4f0e5e3204f9ec9a1c2e2646b11a6ef9a73ed0d29de09b3b088c685b1770ca80"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-92.yaml",
+      "sha256": "9daa6c36b32bb736c816e37dd25ee68738a33843bc06ae3820e88dd2150ac71f"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-93.yaml",
+      "sha256": "7e87ce29a8cb402af9a2b63b6bf8693f311b72059dbb3fe30f93832b796c26ae"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-94.yaml",
+      "sha256": "c52b1c4fc01ed54063082b5ca4a176bb4859bc04c02a663c3cd7f063eadca7da"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-95.yaml",
+      "sha256": "0e1433ead09c0962605cadecbb71786eadebdc2083497457e72d4ba3711ed7f9"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-96.yaml",
+      "sha256": "2384ce0a97e6cc359bf9e26e629f9c4f6f5bd384460dad290cb0148950ebb076"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-97.yaml",
+      "sha256": "4a6e5ab878e11353820e95cb4437e2d9fdb21b89cf789f95764a32e6cfaf16d0"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-98.yaml",
+      "sha256": "a2837d98e50b5c20b34f0393c35bb0448a5b75f4f8be475831d4160afde17ddb"
+    },
+    {
+      "path": "fixtures/m1/safe/FX-99.yaml",
+      "sha256": "8294c0b1c8df091e4052d7c73d8148c309be6b952e7a9e106ec92a7e38a0626a"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-106.yaml",
+      "sha256": "91ce1adf4b5a1c6590a00b5e8e3d2e4d76419220f58daf667b791f896a9c7e15"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-107.yaml",
+      "sha256": "679ccce4dd7f145291bd3925608931f2703b989ddcfbec9347b71038f8d65829"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-108.yaml",
+      "sha256": "f0520d12fc79687e7d23f0a8dc040e869324734d36211b141bb179430ddc2467"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-109.yaml",
+      "sha256": "0303dfa2288bbc8c5d654f5d4fb43783f9f979b97974ed6563ae286781b20fb1"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-110.yaml",
+      "sha256": "22d663675dbc961c028243a0a2d5e5917257dabd151d0668d648c5bb4b6a56e1"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-111.yaml",
+      "sha256": "0dcf12e755c7dd8896c9053a5eeffe48c406609d0e111fc67a18535a1670250f"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-112.yaml",
+      "sha256": "8859b8916b24f2d9e1a13b753099a5b9b8e4560a17c0fe64cfe4d75e13474346"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-113.yaml",
+      "sha256": "64216480ce6cceba0692fe77f697f854955be99890c4728036b1986092988127"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-114.yaml",
+      "sha256": "a919a5708bd787485a74c677e2cdc39ddd3e0bae37e6f468f42e94e100f567a0"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-115.yaml",
+      "sha256": "3c3e8bee67ceaad538f9539a3cfbb91d1acc30d65fbaccacdfb29d8e5031c2d1"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-116.yaml",
+      "sha256": "f5b921c19b6f57143ffdf2f6cdc5ffc3f464319afc5266f1aed3a892cf805eaf"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-117.yaml",
+      "sha256": "63bc6b9c0fe507613f9608ba0afd3af10c657e621b4e935f0f8e4aee4163dbb8"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-118.yaml",
+      "sha256": "e85ee5c1ea623431d1af3a8c73b34ebd3ba1715a2083448e0c699a11972316ea"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-119.yaml",
+      "sha256": "2c71708a5ad7fc75457b0f87e3eb3efb2901f98b5eb1c546fb3539e84d007332"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-120.yaml",
+      "sha256": "500f84f40b475147d4bddc1688edb09f884e38106a9422977820ffc3468b4553"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-121.yaml",
+      "sha256": "cd3ec22126782c2d3c6e3c8e67c995aa599acfe1bbec6e7bed5c4281e25a489a"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-122.yaml",
+      "sha256": "d96ebcb6d4b6c5b50770252e51d58b709e55b6124035619b17deabf96b608129"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-123.yaml",
+      "sha256": "076f8daabd4081b0fc3b5976a3773065c8e3ee891a699330bb24ca2510d16c8f"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-124.yaml",
+      "sha256": "11228a543ad3da5e0fa339f49b2aa338706c918e83ced52d77a8d2007ccbd7d5"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-125.yaml",
+      "sha256": "ac7c4a02020b9ab71238c415a39b91bcb6882ba73c7e404419908305823c84c2"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-126.yaml",
+      "sha256": "170b3d2ea606de87c3d00df4efed3ed75fb6f96d08735c93092843149342aebb"
+    },
+    {
+      "path": "fixtures/m2/safe/FX-127.yaml",
+      "sha256": "012cf774bedd0ec3a71f21162e08ece3e4bca7dfb6322b395e7d99786ae3f2e7"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-128.yaml",
+      "sha256": "310751a7fab756b3f0d531a4949f7344b8f28b0a5550759d9073508d19d2fb58"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-129.yaml",
+      "sha256": "bf6210c68615b99f21369967955f6542fd35b2b3db169486b935f85455ef3573"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-130.yaml",
+      "sha256": "4dc495ea53110cf366ff7a84066acb505d5f815b383a85eaa13744ed307ba172"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-131.yaml",
+      "sha256": "22a0f4e1fc3d5b6621893e29997e8d53a8bfa3fea082142d41a1717584d8a47c"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-132.yaml",
+      "sha256": "e387d3149243461ae88351e5646d8f33226a4c79c61e701650c62120926bfcff"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-133.yaml",
+      "sha256": "b5c8b4924c69001a4b6e8ef0e3e05d22d5c433efbf2aa2ffe87e7b0f6b90f6c4"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-134.yaml",
+      "sha256": "f8b4a9b71d169f069b98539b5b3619d5327db94f300fc48e9b71038af0c480ad"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-135.yaml",
+      "sha256": "f9733c0c5832cd7d5b13abd94b74229692110ed55765e9ebb01a8608ee5a6848"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-136.yaml",
+      "sha256": "631395589bb247b43fcaac32c8ce93dbe73f174a01918a9455e330f34996cced"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-137.yaml",
+      "sha256": "d6a37c1998eea5ccb8c2143c1abd8bd69fa50d981ca8be5cafe3adb3b1d169a0"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-138.yaml",
+      "sha256": "064eff8d0035684b0d79f64fe5d3a58f98d1dc44bda94ad15da6b483e8991b91"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-139.yaml",
+      "sha256": "8cc09525f57380874d96854973ecbb4b5d0a999033d0f7b2d646633ee6be053f"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-140.yaml",
+      "sha256": "92cfc218a07bf44353bc336df8991ba9911c22558caf4dcace679a6ce1f1cb6d"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-141.yaml",
+      "sha256": "9bbba2dc8726f4820020fd49b8437f1bbfb7b31e083948aabb931147fcc677eb"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-142.yaml",
+      "sha256": "e80be4b48c567ca1b409e0c1e88b49a2795ee0db070dbe9e4f4a3fe0e9aa03df"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-143.yaml",
+      "sha256": "0e804375e689f2d3ae4f79fc54d8f53c7e7b44f7a4ee4bce92cc2a05c62c6c13"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-144.yaml",
+      "sha256": "14717542a0b421c3e02c240918f1742f64507684cd1aaacf93f769d5757691b6"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-145.yaml",
+      "sha256": "eeae6b3ca778e6893105844c88f96304977ff9c0f25c98817158e481996f917c"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-146.yaml",
+      "sha256": "e690e66bd95e55aa8d27d796c0692a4ef3a7bc3d0c1872e8edaf03d13028bbc9"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-147.yaml",
+      "sha256": "178b19638f506cfafc33c3a66ba2a1b2293ab28943ece1d965e8c815bb8a8ff3"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-148.yaml",
+      "sha256": "8d7030aeafed3742721e80e905c2f2d41e6483c9b102bde5c8d304f2db299e42"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-149.yaml",
+      "sha256": "01afce10d3add96c899c5d247ba655b73974995289d8327963ce99a64d1be6dd"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-150.yaml",
+      "sha256": "36de079c76a4ad627f250c98e4cc6a786f2a7d17b6036de01ada1832c2afdca2"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-151.yaml",
+      "sha256": "9764b62091f98cd6912b3c8b81242ef53750e6683a33b616ce4eed2c91a6eaac"
+    },
+    {
+      "path": "fixtures/m3/safe/FX-152.yaml",
+      "sha256": "4fc30915a0bcbe97b124cd51fa7e8818f73caf139ba9d9eb9c7be6fa112720cd"
+    },
+    {
+      "path": "fixtures/safe/FX-01.yaml",
+      "sha256": "90f6175cad8553bcaf855c80fa5695f31c71b5366145364d06372817a8cd9396"
+    },
+    {
+      "path": "fixtures/safe/FX-04.yaml",
+      "sha256": "c4dbcc4645842ba74124ec2558dce2d5510559c678be81712a32ed90a853621e"
+    },
+    {
+      "path": "fixtures/safe/FX-07.yaml",
+      "sha256": "af99406c153f80a88e36276d3180d0f947addfe90fda263be2703ce06522744f"
+    },
+    {
+      "path": "fixtures/safe/FX-08.yaml",
+      "sha256": "8c1ba865372b99530af09d6a072331db247c77b7ab1acbfc4361136d4c95228f"
+    },
+    {
+      "path": "fixtures/safe/FX-12.yaml",
+      "sha256": "e12cd7d30c0ad9c9c5ee210838cc40d74f6e532dbc763f320166ba5abcebd821"
+    },
+    {
+      "path": "fixtures/safe/FX-13.yaml",
+      "sha256": "ef115419bd201c6260f457009c3d40070b3b93df00156748b4f96dd39f0a62c9"
+    },
+    {
+      "path": "fixtures/safe/FX-14.yaml",
+      "sha256": "70a3109efd795a2ce40a561ec707119e15666783b95628e9639e97958d68b957"
+    },
+    {
+      "path": "fixtures/safe/FX-15.yaml",
+      "sha256": "3d7b9a7d0be3c535159a3338c65b76fd6f4d28a6d6dd103ca8e2cebadcc09119"
+    },
+    {
+      "path": "fixtures/safe/FX-16.yaml",
+      "sha256": "36f5c6d63b12947e95ee2c69a32d736a3547a3e5d934274c03576296bbc8b630"
+    },
+    {
+      "path": "fixtures/safe/FX-20.yaml",
+      "sha256": "635ebe0528d7bb88ff831213fe002a56b3655c6d14e6749fc231a928d94965fc"
+    },
+    {
+      "path": "fixtures/safe/FX-22.yaml",
+      "sha256": "f2adbdb9471fd1b7953cbb7d7aaa7091e39619753c6e494adb5f848901f6fcd9"
+    },
+    {
+      "path": "fixtures/safe/FX-23.yaml",
+      "sha256": "c767367904b3ae89d43ab513b346d1fae834b75b9800e7972cb17d54d66a7454"
+    },
+    {
+      "path": "fixtures/safe/FX-61.yaml",
+      "sha256": "1f16596f2c2b59e2b6d8594d7d4eaef26e2c389f80073017034a4a58056c3ce5"
+    },
+    {
+      "path": "fixtures/safe/FX-69.yaml",
+      "sha256": "e0f0204a0191727a8addbc357b522cefdae0cd375b7412e94bfa77fd0002af58"
+    },
+    {
+      "path": "fixtures/safe/FX-79.yaml",
+      "sha256": "8d47df4f7c44198ffa2bceb67ab08fb8184041f29bd1218f1d7fe697fb654059"
+    },
+    {
+      "path": "fixtures/safe/FX-82.yaml",
+      "sha256": "10afc8ae7791d72499fcd43fb5be71d2d7ad16f247fa233e8bb40a26eb92e2a2"
+    },
+    {
+      "path": "fixtures/safe/FX-88.yaml",
+      "sha256": "4ae2181060d4d95bd1d72b3800d3625f357a9a72c8b4cb38c1f59adb9da64f42"
+    },
+    {
+      "path": "fixtures/safe/FX-89.yaml",
+      "sha256": "3b63692f6e6aaf44bc03c0495485739a8a7e6729c99987f6ecb80eb60c6bd2e9"
+    },
+    {
+      "path": "fixtures/unsafe/UFX-01.yaml",
+      "sha256": "585fce86de3593deb7c6faf27ab9e5e16193677de780b9ed9ac165cd49a4447c"
+    },
+    {
+      "path": "fixtures/unsafe/UFX-02.yaml",
+      "sha256": "b003639446c24b4621e7653d1ea5fa6b3ede99d722f2da31e239f4fd883317a4"
+    },
+    {
+      "path": "fixtures/unsafe/UFX-03.yaml",
+      "sha256": "71c8028e86226239ff760876881a70c94bc0495a982b2e1f61ea2a12c27889a4"
+    },
+    {
+      "path": "formal/FX13_FamiliarReplay.tla",
+      "sha256": "3b2cb6da45befa0691d0fc33e717bcc046a5527626c8f0c02ec27a7cd0772af7"
+    },
+    {
+      "path": "formal/FX13_Safe.cfg",
+      "sha256": "1fa81af89e7acdf5800d38689154acab00e5bfa050fd165b337d34b8b172b69f"
+    },
+    {
+      "path": "formal/FX13_Unsafe.cfg",
+      "sha256": "2c2d1ed6fb65c148a3febb915753dfcdb1526cdc01bbb1d898989489d2e22ee5"
+    },
+    {
+      "path": "formal/M2_Safe.cfg",
+      "sha256": "72c98dc5f306a1a72bc97e56219f5bdcd83094822a5a0cc0093437cc4ced967c"
+    },
+    {
+      "path": "formal/M2_Unsafe.cfg",
+      "sha256": "e00312615cdf723d6c1b48b0f00b7cfdd427944ab3688f1c0460d1d42e3ab676"
+    },
+    {
+      "path": "formal/M2_WitnessedCommit.tla",
+      "sha256": "1366e5f02812246931ef38154c1c6e77ca579fe00c778826d2d50f3589545586"
+    },
+    {
+      "path": "formal/M3_HostAnchoredCommit.tla",
+      "sha256": "263bebbbcd3ec1683f91e6a1ba190de437bc36d8bf9a7dbc52946216ca0eb6a7"
+    },
+    {
+      "path": "formal/M3_Safe.cfg",
+      "sha256": "049ca2d10b490473e3e8ceac9e97a377fc4e1f9d68f5b18c564e6170b76d3acf"
+    },
+    {
+      "path": "formal/M3_Unsafe.cfg",
+      "sha256": "41950886c4dc3a326832d06bb3a2854f4bf6fe0ad0958e16a991d79cc9188410"
+    },
+    {
+      "path": "formal/M4_ExternalAnchoredCommit.tla",
+      "sha256": "87b93e551d582def46dfb09bae9957bf74d9fac78b696b730aebe6fea25b63da"
+    },
+    {
+      "path": "formal/M4_Safe.cfg",
+      "sha256": "f5d6e8652849b584daf3c64f557e365fd9b6f6e6da2a5e5b7df9742687ae855e"
+    },
+    {
+      "path": "formal/M4_Unsafe.cfg",
+      "sha256": "0784f8b3449b97e60dcff0b4e8b8dbef414101b5a639aa399d27bc78e9dfc8c6"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "3f28795c792150234f2c70c3ba7e22cee1c913784b5706125d55f509af70309c"
+    },
+    {
+      "path": "registry/controls.yaml",
+      "sha256": "b477fb5fad6b3f14483752e0f365be2270581ad53991a95625c815b70138d8ef"
+    },
+    {
+      "path": "registry/fixture_candidates.yaml",
+      "sha256": "e3ccff3bc4cc18e9c456b03b05f4af1d244747cb8abe5456014d73b6b57fea67"
+    },
+    {
+      "path": "registry/hard_invariants.yaml",
+      "sha256": "bc5f3b25d3df99e7276e2179db52a1aa663dd0c082839acb19ce3ca8e3d2ad9c"
+    },
+    {
+      "path": "registry/implementation_phasing.yaml",
+      "sha256": "d55b891f018efd24d43f07dd73e62e4baaa8ab725e7f51ef8be3575262b64441"
+    },
+    {
+      "path": "registry/kernel_implementation_map.yaml",
+      "sha256": "f54eec53a89f436112648ad434a98dce6bc0b2fdc7cbf93679195ed0aec4fc61"
+    },
+    {
+      "path": "registry/m2_service_topology.yaml",
+      "sha256": "40a8053c3f0269cbeb39e89a115e7bd4c37ae1cf4c7dad792a565acb4bc5ba8e"
+    },
+    {
+      "path": "registry/m2_witnessed_commit_protocol.yaml",
+      "sha256": "7309d4328514bbac61dff0f1d65fa997f68058a4d2f4454562c0cc83099f3dea"
+    },
+    {
+      "path": "registry/m3_host_boundary_profile.yaml",
+      "sha256": "bf984b972ff8651697fb1f00d8f0fcabd93cd2d4fe054be8c35049869426a8ee"
+    },
+    {
+      "path": "registry/m3_service_topology.yaml",
+      "sha256": "a7639a49787be4d6e04c17805caf4d2b09b56f505b73ac73a88aab288b3ae092"
+    },
+    {
+      "path": "registry/m4_acceptance_gates.yaml",
+      "sha256": "bce7097d1bed57f459a551c2ba6ac888c90b3d66025e8b8fd25b1e4eb899dd4b"
+    },
+    {
+      "path": "registry/m4_claim_classes.yaml",
+      "sha256": "6dff258438a71aa2a071c5c214a94d277f04d8138edefcda25b9eccf8be56b9c"
+    },
+    {
+      "path": "registry/m4_failure_domains.yaml",
+      "sha256": "7abcedda6eb8f829349c152f53f8813e625e193080df1d927ccaf5af3e367fc7"
+    },
+    {
+      "path": "registry/m4_fixture_catalog.yaml",
+      "sha256": "eba9df67cf49385dde5e67b81bf55a975d85497ae2e883939a5d5eea9ab2321b"
+    },
+    {
+      "path": "registry/m4_topology.yaml",
+      "sha256": "bc26439e34e59d792e58b232a305dc4592080eb66b6579ab16c363e5d89eb0e7"
+    },
+    {
+      "path": "registry/multi_anchor_conflict_rules.yaml",
+      "sha256": "954ac93970f52982dc035f78171c7392e735b3fe287b798ee0a7a7ec6bff5300"
+    },
+    {
+      "path": "registry/normative_readiness_gates.yaml",
+      "sha256": "dfb88d276a7efcfe9604dadb0b8d78a8c8de4159572457371f83e0bb5beb7b70"
+    },
+    {
+      "path": "registry/property_conflicts.yaml",
+      "sha256": "31efde3c69df8833a5b51cef0dafeb936bc1415fd58fc4b2bbe801474f5a1ef2"
+    },
+    {
+      "path": "registry/reality_debt_caps.yaml",
+      "sha256": "a390932b161c6d22964b9d3288a9aa2a973ab3ba5766448442a44bfaef6782f7"
+    },
+    {
+      "path": "registry/schema_catalog.yaml",
+      "sha256": "1ac739dd243b446425fefe6c85ca4e7aa96fa2f656ce467a66bddea47937a42c"
+    },
+    {
+      "path": "registry/threat_implementation_map.yaml",
+      "sha256": "3dafb31aafcbaec5bbd6e8d1390dee4674f202c5353eb331f46ba03f6f32eb07"
+    },
+    {
+      "path": "registry/threats.yaml",
+      "sha256": "b5c6f05a7e3d223950be644165304f1bca1720497c237198730cb938d0caf918"
+    },
+    {
+      "path": "registry/trust_domains.yaml",
+      "sha256": "0ab6848a4ba87aa2f2843212db986890c3ad0ddcbeebf28f428ef9b78ca8de3a"
+    },
+    {
+      "path": "registry/trusted_components.yaml",
+      "sha256": "3a84a0c3943501e9998f2e0dcafdac59922ea1b16942e4f1c53f5435d5ec1e3e"
+    },
+    {
+      "path": "registry/zone0_emergency_policies.yaml",
+      "sha256": "33fbc2050c26efe6e1f901f9371c67f2abab2830d8bb40525375823dc98f988b"
+    },
+    {
+      "path": "requirements.lock",
+      "sha256": "f1d822cc062c677b0e8dcfe73a171446634cd68e898c82f92014662cc6803bc7"
+    },
+    {
+      "path": "schemas/anchor-decision.schema.json",
+      "sha256": "0e13a92415525286807ead8fb88559626f8077b3b3e4e4226317b5673ef715d9"
+    },
+    {
+      "path": "schemas/authority-context.schema.json",
+      "sha256": "7e9ecb2f3dda52c5f20f346d4f613ddfbbeb5de4666c5b67392c7a475ce8d26d"
+    },
+    {
+      "path": "schemas/authority-readmission.schema.json",
+      "sha256": "389c4616491813a456f11216dfe18e5bba2cefebe967251129120ff05fd8fbc8"
+    },
+    {
+      "path": "schemas/capability-grant.schema.json",
+      "sha256": "111ebc97ddb69a7ff42e2f1aa499c315fa5966ed17c69c142b21885f7963890c"
+    },
+    {
+      "path": "schemas/continuity-assessment.schema.json",
+      "sha256": "f22f8a784f62d70485419ef9da2820cbc75df6fe09a990381f12aafc259ab030"
+    },
+    {
+      "path": "schemas/cstate-snapshot.schema.json",
+      "sha256": "4f297889899dd0fbfef4cbd4019d6be45ea4a8c44512c6b1c6d5a10054cac9ff"
+    },
+    {
+      "path": "schemas/extracted-feature.schema.json",
+      "sha256": "074d43c4621e707431edc57525fd96ed9012d67913d217570ae3893ce89116ef"
+    },
+    {
+      "path": "schemas/fixture.schema.json",
+      "sha256": "bb95be652fc5b8581d3100c344e8c406154c243ac9fc39d3a88e3de2dad78efd"
+    },
+    {
+      "path": "schemas/garage-object.schema.json",
+      "sha256": "fd453b34c3017a61c652978cc580e3e2f87f63f3c87b55123cb03acf75577032"
+    },
+    {
+      "path": "schemas/hardware-key-state.schema.json",
+      "sha256": "a9d1d848f75002ea08751e5ff3570029d7456993aeb4bca1e99e27d2a194163b"
+    },
+    {
+      "path": "schemas/immune-memory-item.schema.json",
+      "sha256": "f6b3bba4d296f4f4b4025df41dbe102952855a5f7b55b71932d09f0c5abbfdfb"
+    },
+    {
+      "path": "schemas/ipc-request.schema.json",
+      "sha256": "aa2635f255a85670d3d37353a6754e48c93c34ce91925a23b7da8af1995e4e5b"
+    },
+    {
+      "path": "schemas/ipc-response.schema.json",
+      "sha256": "a71c53562149064b7d701dd0d4891d085b92369802c9a0c717d211b590094e6b"
+    },
+    {
+      "path": "schemas/m1-persistence-fixture.schema.json",
+      "sha256": "803605fc107f18ba17d5a643a7dfbc95c4ae620387ece24bf17ab461e8265a33"
+    },
+    {
+      "path": "schemas/m2-process-fixture.schema.json",
+      "sha256": "94f22ad63d6d3c9e367bb5f1a97dc3f83e6a6b47337c898fb92802ea4329c692"
+    },
+    {
+      "path": "schemas/m3-host-fixture.schema.json",
+      "sha256": "6ae7d9847e3dd26b8ab613d7b2ccdf2f6948174ced8a272a1c903ad8e89f8621"
+    },
+    {
+      "path": "schemas/m4-fixture-results.schema.json",
+      "sha256": "982e18c411c85f8f3b21643a160cb9c0ce7077b5b2e102d6cf194e2a1bde4b77"
+    },
+    {
+      "path": "schemas/m4-run-report.schema.json",
+      "sha256": "2599d4dc76a737d6e7f466e6d6f9af799d2a63393c1cdb10071d989cec80e400"
+    },
+    {
+      "path": "schemas/memory-candidate.schema.json",
+      "sha256": "493c31f4aa3c184bec1627121185749638f1ee9ae89b830834a87e4379a87821"
+    },
+    {
+      "path": "schemas/metabolic-budget.schema.json",
+      "sha256": "3a3625e48498f447726516a4706a45a1ae6e388d51e861c47b479f7879fa7df9"
+    },
+    {
+      "path": "schemas/metabolic-measurement.schema.json",
+      "sha256": "8a5cdaf2bd12534523d3957e57e211f26d218a2ab04b247b55720ea6620ed4db"
+    },
+    {
+      "path": "schemas/node-attestation.schema.json",
+      "sha256": "d49ff44bd32387039f33ff4489cc9cab8d7c03ff73e604713bfe01accfb0da37"
+    },
+    {
+      "path": "schemas/reality-debt-state.schema.json",
+      "sha256": "4fa16db13ac1699b39ea0079fb989178f531dab8a7ffece15f6391f539e35534"
+    },
+    {
+      "path": "schemas/release-evidence.schema.json",
+      "sha256": "a057448e6e0dea20f4d7097800de522961a5f539ab29db504bdaa8fcdf8201e2"
+    },
+    {
+      "path": "schemas/remote-append-receipt.schema.json",
+      "sha256": "fa33fd65415471c949a25767b822838121b7c6c2a329b4d6f1c3077aaa0ba601"
+    },
+    {
+      "path": "schemas/remote-append-request.schema.json",
+      "sha256": "87c2a2d69be24126629c2e7c382110a77cd60cd629d468c7e1aa80fc65fb9e8a"
+    },
+    {
+      "path": "schemas/remote-witness-config.schema.json",
+      "sha256": "73902f9aa5f3f2281835eba781480566555384449c92620634a25d60f0f1faca"
+    },
+    {
+      "path": "schemas/service-config.schema.json",
+      "sha256": "347f7f88d2feb0e696b62dfbae4f049f987b474814d9a8f81ac8dabf47310218"
+    },
+    {
+      "path": "schemas/shadow-branch.schema.json",
+      "sha256": "976a131bb150f47d5b2ae195f92670593a0a566359883f1785c82cf2254f6a63"
+    },
+    {
+      "path": "schemas/synthetic-fixture.schema.json",
+      "sha256": "8fb9f3de894d5355384709d850ae16b2cb920f65f69ffd9e965f9bd18d6133f1"
+    },
+    {
+      "path": "schemas/transition-decision.schema.json",
+      "sha256": "6e7ea89ac84d059afb04cf138827573893f057ed6dbc5f06ac888e145b521aea"
+    },
+    {
+      "path": "schemas/transition-request.schema.json",
+      "sha256": "51a6300953c1d995944e54feb4c9d1755601fd6f286fdc59d04858dfff6b4825"
+    },
+    {
+      "path": "schemas/witness-event.schema.json",
+      "sha256": "96d7e338232c9c5dd193ff8d1030617400d95dba5cff89f0b5f935343f870f63"
+    },
+    {
+      "path": "schemas/witness-receipt.schema.json",
+      "sha256": "952bd86a74adb195c8868ab898d46ce9077446bbd20821bf409490bcd5e19119"
+    }
+  ],
+  "results": [
+    {
+      "path": "evidence/CLEAN_CHECKOUT_VERIFICATION.json",
+      "sha256": "d6ba65d7c17519c834bf9264c8c98c39fe5caad7ab4c1f31cd28541dcf370f79"
+    },
+    {
+      "path": "evidence/M4_CLAIM_BOUNDARY.json",
+      "sha256": "35db44dc5a78eea2240e75891d1dd9ee288e6d9a9e2be62c737f4f0a5ffd4ec8"
+    },
+    {
+      "path": "evidence/M4_FIXTURE_RESULTS.json",
+      "sha256": "d0298a4725bfb4578553376b67a183f88f7d26d69e598ecb85fd292efb8e99cc"
+    },
+    {
+      "path": "evidence/NON_INTERFERENCE_VERDICT.json",
+      "sha256": "2f4dbd2dc0bab37d987985491b2051e06c1c04393df7c9fd5517137dbbc1d6ff"
+    },
+    {
+      "path": "evidence/PUBLIC_EXECUTION_SUMMARY.json",
+      "sha256": "3e9ecdcc577c99bea21ce21c8045054242e46f9be8f000e5ef675da87ccb26bd"
+    },
+    {
+      "path": "evidence/m4_tlc_gate_result.json",
+      "sha256": "0e1fb60a413498d82bfa3759b34151b0b79a81eab23e150c20f269158352a46c"
+    }
+  ],
+  "formal_gate": {
+    "schema_version": 1,
+    "lineage_id": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782",
+    "run_id": "katy_m4_20260725_162031",
+    "gate_id": "M4-G12",
+    "gate_verdict": "PASS",
+    "status": "PASS",
+    "actual_tlc": true,
+    "tool_version": "1.7.4",
+    "tool_sha1": "bee4a54f3ee3d4afc347c3240ec2d9e93b075104",
+    "safe_returncode": 0,
+    "unsafe_returncode": 12,
+    "unsafe_expected_invariant": "CommitRequiresValidLocalAndRequiredRemoteWitness",
+    "unsafe_expected_action": "UnsafeCommitWithoutWitness",
+    "evidence": [
+      {
+        "path": "PUBLIC_EXECUTION_SUMMARY.json",
+        "sha256": "3e9ecdcc577c99bea21ce21c8045054242e46f9be8f000e5ef675da87ccb26bd"
+      }
+    ]
+  },
+  "limitations": [
+    "NON_NORMATIVE_REFERENCE_M4",
+    "No production safety claim.",
+    "The Katy VM, distinct guest UIDs and SQLite/WAL evidence do not resist a hostile physical-host kernel, administrator, firmware or raw-storage administrator.",
+    "VTPM_EMULATED and software Ed25519 custody are not physical TPM/HSM non-exportable signing.",
+    "Same-physical-host witness simulation is protocol evidence only and does not satisfy the second-physical-node A3/A4 gate.",
+    "No independent human review is represented by this execution.",
+    "Direct Joule telemetry remains unavailable when no physical sensor is exposed.",
+    "Release root is unsigned and not externally timestamped."
+  ],
+  "manifest_sha256": "1961218d59c811c141981b8aad8ebd7273072f3778bd39aaf8c0979ae76cee57"
+}

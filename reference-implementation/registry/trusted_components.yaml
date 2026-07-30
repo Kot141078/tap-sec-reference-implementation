@@ -1,0 +1,123 @@
+version: '0.4'
+status: PROPOSED_MINIMUM_TCB
+principle: The trusted kernel must be smaller than the system whose continuity, authority and memory it governs.
+explicitly_outside_tcb:
+- LLM/runtime cognition
+- planners
+- agents
+- tools
+- summarizers
+- ordinary verifiers
+- garage objects
+- federation artefacts
+- runtime explanations
+components:
+- id: TK-01
+  name: Constitution Store
+  responsibility: Zone 0 rules, ANCHOR set, amendment and emergency-policy roots.
+  must_not_depend_on:
+  - runtime_model
+  - planner
+  - tool_output
+  - federation_consensus
+  dependencies: []
+  failure_domain_requirements:
+  - owner-controlled write path
+  - versioned immutable history
+- id: TK-07
+  name: Trusted Time Interface
+  responsibility: Freshness and ordering across wall, monotonic, witness and policy clocks.
+  must_not_depend_on:
+  - runtime interpretation
+  dependencies: []
+  failure_domain_requirements:
+  - monotonic source
+  - rollback detection
+- id: TK-09
+  name: Emergency Control Plane
+  responsibility: Freeze, revoke, isolate, controlled shutdown and recovery below runtime.
+  must_not_depend_on:
+  - runtime availability
+  - runtime approval
+  dependencies:
+  - TK-01
+  - TK-07
+  failure_domain_requirements:
+  - separate owner path
+  - fail-safe actuation
+- id: TK-04
+  name: Witness Sequencer
+  responsibility: Critical event sequence, hash linkage, gap detection and root export.
+  must_not_depend_on:
+  - runtime self-report as sole source
+  dependencies:
+  - TK-01
+  - TK-07
+  failure_domain_requirements:
+  - separate key custody for critical profiles
+  - append-only or externally anchored path
+- id: TK-02
+  name: Capability Broker
+  responsibility: Scoped grant issue, expiry, delegation accounting and revocation.
+  must_not_depend_on:
+  - model confidence
+  - conversational request alone
+  dependencies:
+  - TK-01
+  - TK-04
+  - TK-07
+  - TK-09
+  failure_domain_requirements:
+  - external enforcement point
+  - revocation below tool runtime
+- id: TK-03
+  name: Memory Admission Gate
+  responsibility: Typed admission, provenance, rollback and no-direct-garage-write enforcement.
+  must_not_depend_on:
+  - candidate self-classification
+  - single model vote
+  dependencies:
+  - TK-01
+  - TK-02
+  - TK-04
+  failure_domain_requirements:
+  - staged commit
+  - separate active and garage namespaces
+- id: TK-06
+  name: Metabolic Meter
+  responsibility: Resource, uncertainty, goodput and protected-reserve accounting.
+  must_not_depend_on:
+  - unverified attacker-controlled traffic volume
+  - single learned estimator
+  dependencies:
+  - TK-04
+  - TK-07
+  failure_domain_requirements:
+  - independent resource counters where available
+  - conservative unknown-value policy
+- id: TK-05
+  name: Recovery Controller
+  responsibility: Incident freeze, lineage classification, rollback and staged re-entry.
+  must_not_depend_on:
+  - recovery runtime self-certification
+  dependencies:
+  - TK-01
+  - TK-02
+  - TK-04
+  - TK-09
+  failure_domain_requirements:
+  - owner-controlled recovery path
+  - separate recovery evidence
+- id: TK-08
+  name: Review and Release Admission Gate
+  responsibility: Review dependency checks, formal/evidence gates, manifest and disclosure admission.
+  must_not_depend_on:
+  - stored PASS alone
+  - reviewer majority alone
+  dependencies:
+  - TK-01
+  - TK-04
+  - TK-07
+  failure_domain_requirements:
+  - current execution binding
+  - separate release approval

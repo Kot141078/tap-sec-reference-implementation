@@ -1,0 +1,11 @@
+{
+  "fixture_id": "M4-FX-18",
+  "preliminary": false,
+  "public_payload_included": false,
+  "raw_source_path_disclosed": false,
+  "schema_version": 1,
+  "source_artifact_sha256": "a8eda0bb74b3df903b7e4a2934723f61ed4a05050b786d61e45066dfb459d670",
+  "source_evidence_class": "E2_SYNTHETIC_EXECUTION",
+  "source_kind": "FRESH_G14_PROTOCOL_FIXTURE",
+  "status": "PASS_FAIL_CLOSED"
+}

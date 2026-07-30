@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "lineage_id": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782",
+  "run_id": "katy_m4_20260725_162031",
+  "gate_id": "M4-G14",
+  "gate_verdict": "PASS",
+  "reason": null,
+  "status": "PASS",
+  "evidence": [
+    {
+      "path": "release_evidence_integrity_raw.json",
+      "sha256": "9d359a494ad8401e23bf12a88115bb61dabcefc450dc381f2dd023a6861d6e3e"
+    },
+    {
+      "path": "RELEASE_EVIDENCE.json",
+      "sha256": "9db911bc262cc486ee9ac908520b3c9fc9836d2d64634c443882c1cf649e1ac7"
+    }
+  ]
+}

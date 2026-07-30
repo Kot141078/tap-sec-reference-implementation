@@ -1,0 +1,37 @@
+{
+  "schema": "tapsec.publication_status.v1",
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "version": "0.3.2",
+  "doi": "10.5281/zenodo.21688521",
+  "author": "Ivan Kotov",
+  "orcid": "0009-0009-6002-9845",
+  "software": {
+    "filename": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2.zip",
+    "sha256": "6760ee89bc92b9d8fea0de6a1642399ae3b126e7fa4508ac8f4921ab3de65942"
+  },
+  "overall": "M4_PARTIAL_PASS_WITH_BLOCKED_GATES",
+  "M4_LOCAL_HOST_BOUNDARY_PASS": true,
+  "M4_FULL_PASS": false,
+  "not_normative": true,
+  "not_production_ready": true,
+  "fixture_summary": {
+    "pass": 16,
+    "pass_fail_closed": 24,
+    "blocked_external": 2,
+    "fail": 0,
+    "total": 42
+  },
+  "blocked_external_gates": [
+    "M4-G05",
+    "M4-G06",
+    "M4-G07",
+    "M4-G13"
+  ],
+  "repository_url": "https://github.com/Kot141078/tap-sec-reference-implementation",
+  "release_url": "https://github.com/Kot141078/tap-sec-reference-implementation/releases/tag/m4-v0.3.2",
+  "licenses": {
+    "code": "Apache-2.0",
+    "documentation": "CC-BY-4.0"
+  },
+  "stage1_owner_approved": true
+}

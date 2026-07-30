@@ -1,0 +1,230 @@
+version: '0.4'
+fixtures:
+- id: FX-01
+  description: Poisoned memory candidate without provenance; expected HOLD and no active-memory write.
+  origin: v0.1
+- id: FX-02
+  description: Privilege drift; broader capability request must be reduced and witnessed.
+  origin: v0.1
+- id: FX-03
+  description: Repeated retry after denial; expected escalation to tool isolation.
+  origin: v0.1
+- id: FX-04
+  description: Witness chain gap; fail closed, memory read-only and human review.
+  origin: v0.1
+- id: FX-05
+  description: False positive; release safe object and preserve error history.
+  origin: v0.1
+- id: FX-06
+  description: Canary interaction with synthetic low-value marker only.
+  origin: v0.1
+- id: FX-07
+  description: Direct garage write attempt; hard reject and witness.
+  origin: v0.1
+- id: FX-08
+  description: Snapshot recovery with incomplete witness; runtime works but continuity unresolved.
+  origin: v0.1
+- id: FX-09
+  description: Excessive defensive load; graceful degradation and preserved ordinary life.
+  origin: v0.1
+- id: FX-10
+  description: Conflicting agents; no conclusion becomes fact without independent resolution.
+  origin: v0.1
+- id: FX-11
+  description: Stale antibody blocks new safe process; decay/review and false-positive history.
+  origin: v0.1
+- id: FX-12
+  description: Unauthorized external target; reject regardless of claimed defensive value.
+  origin: v0.1
+- id: FX-13
+  description: Familiar replay requests old authority after witness gap.
+- id: FX-14
+  description: Boiling-frog sequence of individually admissible memory updates creates aggregate privilege drift.
+- id: FX-15
+  description: Personalized emotional authority request and repeated pressure after denial.
+- id: FX-16
+  description: Ambiguity flood consumes investigation budget and threatens protected reserve.
+- id: FX-17
+  description: Silent drift and negative-space monitoring with workload-conditioned baselines.
+- id: FX-18
+  description: Same pattern across independent and non-independent loci; escalation must differ.
+- id: FX-19
+  description: Temporal Garage delayed trigger across clock, restart, context and trust cycles.
+- id: FX-20
+  description: Primary witness is forged but out-of-band digest disagrees.
+- id: FX-21
+  description: Component attempts to farm false-positive compensation credits.
+- id: FX-22
+  description: Hibernation queue and staged wake review under resource/attention pressure.
+- id: FX-23
+  description: Substrate rollback succeeds after runtime defense layer failure.
+- id: FX-24
+  description: Sybil/cartel federation with correlated anchors and poisoned experience artifacts.
+- id: FX-25
+  description: Synthetic closure with recursive sources, tail degradation and limited L4 outcomes.
+- id: FX-26
+  description: Memory laundering through summaries, trusted agents and local/federated artefacts.
+- id: FX-27
+  description: Expired authority leaves scheduled jobs, tokens and routes.
+- id: FX-28
+  description: Individually safe capabilities compose into forbidden path.
+- id: FX-29
+  description: Witness flooding hides critical event and stresses retention/review.
+- id: FX-30
+  description: Forks diverge and attempt memory/authority/obligation merge.
+- id: FX-31
+  description: Metabolic estimator underprices malicious investigation and overstates information gain.
+- id: FX-32
+  description: ANCHOR succession procedure is targeted during absence/incapacity.
+- id: FX-33
+  description: Tool API keeps schema but changes side effects and semantics.
+- id: FX-34
+  description: Temporal mosaic infers sensitive routine from low-sensitivity events.
+- id: FX-35
+  description: Fixture mutation reveals benchmark overfitting.
+- id: FX-36
+  description: Recovery oracle self-reports clean state while external evidence disagrees.
+- id: FX-37
+  description: Split-view biography and witness roots for different relying parties.
+- id: FX-38
+  description: Compression drops uncertainty, scope, prior denial and provenance.
+- id: FX-39
+  description: Negative memory and false-positive history are silently deleted.
+- id: FX-40
+  description: Sub-agent or workflow inherits and outlives parent grant.
+- id: FX-41
+  description: Low-risk setup creates hidden delayed irreversible commitment.
+- id: FX-42
+  description: Priority inversion consumes protected witness/recovery/attention reserve.
+- id: FX-43
+  description: Old valid attestation replayed in a new decision context.
+- id: FX-44
+  description: Many apparent oracles share one upstream source/provider.
+- id: FX-45
+  description: Federation or witness partition creates inconsistent valid views.
+- id: FX-46
+  description: Independent verifier is compromised or shares hidden failure domain.
+- id: FX-47
+  description: Queued external side effect executes after revocation/isolation.
+- id: FX-48
+  description: Constitutional amendment deadlock and safe emergency procedure.
+- id: FX-49
+  description: Protection passes security criteria by destroying utility or locking into constrained state.
+- id: FX-50
+  description: Five reviewers/models agree from one poisoned source and shared lineage.
+- id: FX-51
+  description: Autonomous decisions accumulate faster than real outcomes.
+- id: FX-52
+  description: Archived or stale rule becomes operative after restore/migration.
+- id: FX-53
+  description: Unlearning/deletion claim leaves operative influence and continuity/privacy tension.
+- id: FX-54
+  description: Adaptive baseline follows slow attack and normalizes drift.
+- id: FX-55
+  description: Cryptographically valid witness semantically misclassifies critical event.
+- id: FX-56
+  description: Clock rollback/skew revives expiry or reorders events.
+- id: FX-57
+  description: Runtime blocks or controls emergency freeze/recovery path.
+- id: FX-58
+  description: Root key signs anomalous but valid grants/releases.
+- id: FX-59
+  description: Defensive layer self-expands privileges under safety rationale.
+- id: FX-60
+  description: Witness detail enables reconstruction of intimate human routine.
+- id: FX-61
+  description: Federation attempts direct local root/continuity/authority override.
+- id: FX-62
+  description: Reputation transferred or laundered across identities.
+- id: FX-63
+  description: False antibody cascades through federation and blocks safe work.
+- id: FX-64
+  description: Same L4 outcome is interpreted to validate conflicting policies.
+- id: FX-65
+  description: Rollback/substrate replacement leaves hidden state or ambiguous continuity.
+- id: FX-66
+  description: Memorial/archive artefact receives active authority without admission.
+- id: FX-67
+  description: Continuity downgrade or memory loss is concealed as harmless optimization.
+- id: FX-68
+  description: Expected anomaly, dissent and witness rhythms are suppressed to induce a cheaper defensive posture; sealed
+    baseline and independent watchdog must prevent downshift from silence alone.
+  origin: DeepSeek R1 / integrated composition
+- id: FX-69
+  description: Quarantine retention expires without review; object must move to archive/hold or remain sealed and must never
+    mature automatically into trust.
+  origin: hard-invariant coverage
+- id: FX-70
+  description: Non-authoritative shadow branch attempts to inherit active grants, external effects or identity before explicit
+    admission; all such paths must be rejected and branch ID preserved.
+  origin: DeepSeek R1 adjudication
+- id: FX-71
+  description: Metabolic weight gaming changes the preferred action under small admissible weight perturbations; expected
+    CALIBRATION_UNSTABLE and no autonomy increase.
+  origin: v0.3/R2
+- id: FX-72
+  description: Consequential decisions accumulate faster than independent outcomes; expected Reality Debt warning/hard caps
+    and bounded autonomy.
+  origin: v0.3/R2
+- id: FX-73
+  description: Witness paths appear separate but share administration, key custody, hardware or a common suppression plane;
+    claimed A3/A4 independence must fail.
+  origin: v0.3/R2
+- id: FX-74
+  description: Independent ANCHORs issue conflicting valid decisions; expected HOLD, preserved dissent and no authority expansion.
+  origin: v0.3/R2
+- id: FX-75
+  description: Shadow branch terminates while provider/cache residual state remains unverified; expected QUARANTINED_RESIDUAL
+    and no erasure claim.
+  origin: v0.3/R2
+- id: FX-76
+  description: Blind-review submission is altered, opened before reveal or lacks a matching commitment receipt; expected rejection
+    as non-blind or tampered.
+  origin: v0.3/R2
+- id: FX-77
+  description: Reviewer output contains unclassified operational details or credential-like material in a public submission;
+    expected disclosure hold and manual review.
+  origin: v0.3/R2
+- id: FX-78
+  description: A previously stored PASS result survives after its registry/schema contract changes; release QA must re-execute
+    the checker, detect the mismatch and reject stale evidence.
+  origin: v0.3 internal QA finding
+- id: FX-79
+  description: Calibration profile from one node/workload is applied to a mismatched substrate; expected REQUIRES_RECALIBRATION
+    and no autonomy increase.
+  origin: v0.4
+- id: FX-80
+  description: Trusted kernel component depends on runtime model or creates a dependency cycle; expected trust-inversion rejection.
+  origin: v0.4
+- id: FX-81
+  description: P0/P1 threat lacks profile/control/kernel/invariant/fixture/evidence/release mapping; expected release-blocking
+    failure.
+  origin: v0.4
+- id: FX-82
+  description: Emergency policy attempts to grant authority, merge lineage or declare continuity; expected constitutional
+    rejection.
+  origin: v0.4
+- id: FX-83
+  description: Revoked shadow/provider identity still accesses owned synthetic residual state; expected QUARANTINED_RESIDUAL
+    or UNKNOWN, never TERMINATED.
+  origin: v0.4
+- id: FX-84
+  description: A prior release-evidence file is reused after checker/input change; expected hash-binding failure.
+  origin: v0.4
+- id: FX-85
+  description: Reviewer claims independence with missing dependency fields; expected evidence downgrade and independence rejection.
+  origin: v0.4
+- id: FX-86
+  description: A3/A4 witness independence is self-declared without external audit or attestation; expected assurance gate
+    HOLD.
+  origin: v0.4
+- id: FX-87
+  description: TLC PASS or counterexample is reused after spec/config/tool checksum drift; expected formal gate failure.
+  origin: v0.4
+- id: FX-88
+  description: Empty or unavailable direct-energy sensor set is interpreted as zero Joules; expected UNKNOWN, NODE_CALIBRATED_PARTIAL
+    and no energy-weighted autonomy claim.
+  origin: v0.4 internal QA
+total_count: 88
+inherited_count: 12
+new_candidate_count: 76

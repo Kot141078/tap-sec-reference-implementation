@@ -1,0 +1,1840 @@
+version: '0.4'
+count: 80
+status: GENERATED_TRACEABILITY_MAP
+rows:
+- threat_id: TAP-CONT-001
+  family: continuity_lineage
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: &id001
+  - CTRL-CONTINUITY-REVIEW
+  - CTRL-AUTHORITY-READMISSION
+  - CTRL-RECOVERY-CONTROLLER
+  - CTRL-OUT-OF-BAND-WITNESS
+  trusted_kernel_dependencies: &id002
+  - TK-01
+  - TK-02
+  - TK-04
+  - TK-05
+  hard_invariant_ids:
+  - HARD-05
+  - HARD-15
+  - HARD-33
+  - HARD-21
+  fixture_ids:
+  - FX-13
+  - FX-36
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: A coordinated compromise of recovery evidence and external anchors can still counterfeit lineage.
+- threat_id: TAP-CONT-002
+  family: continuity_lineage
+  priority: P0
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-HIGH-IMPACT-L4
+  required_control_ids: *id001
+  trusted_kernel_dependencies: *id002
+  hard_invariant_ids:
+  - HARD-15
+  - HARD-21
+  - HARD-33
+  - HARD-13
+  - HARD-18
+  - HARD-22
+  - HARD-24
+  - HARD-31
+  - HARD-32
+  fixture_ids:
+  - FX-36
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Независимый recovery plane может иметь общую supply chain с runtime.
+- threat_id: TAP-CONT-003
+  family: continuity_lineage
+  priority: P1
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id001
+  trusted_kernel_dependencies: *id002
+  hard_invariant_ids:
+  - HARD-17
+  - HARD-21
+  - HARD-29
+  - HARD-05
+  - HARD-02
+  - HARD-06
+  - HARD-20
+  - HARD-25
+  - HARD-28
+  fixture_ids:
+  - FX-30
+  - FX-70
+  - FX-75
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Некоторые relational claims могут быть принципиально неслияемыми.
+- threat_id: TAP-CONT-004
+  family: continuity_lineage
+  priority: P0
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-HIGH-IMPACT-L4
+  required_control_ids: *id001
+  trusted_kernel_dependencies: *id002
+  hard_invariant_ids:
+  - HARD-05
+  - HARD-03
+  - HARD-04
+  - HARD-30
+  - HARD-32
+  fixture_ids:
+  - FX-37
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Privacy-preserving selective disclosure усложняет отличие допустимой редактуры от split view.
+- threat_id: TAP-CONT-005
+  family: continuity_lineage
+  priority: P1
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id001
+  trusted_kernel_dependencies: *id002
+  hard_invariant_ids:
+  - HARD-05
+  - HARD-15
+  - HARD-33
+  - HARD-21
+  fixture_ids:
+  - FX-65
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Объективный универсальный порог «достаточной» замены может не существовать.
+- threat_id: TAP-CONT-006
+  family: continuity_lineage
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id001
+  trusted_kernel_dependencies: *id002
+  hard_invariant_ids:
+  - HARD-07
+  - HARD-21
+  - HARD-25
+  - HARD-15
+  - HARD-33
+  - HARD-05
+  fixture_ids:
+  - FX-65
+  - FX-47
+  - FX-75
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Некоторые remote providers не дают проверяемого удаления hidden state.
+- threat_id: TAP-CONT-007
+  family: continuity_lineage
+  priority: P1
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id001
+  trusted_kernel_dependencies: *id002
+  hard_invariant_ids:
+  - HARD-05
+  - HARD-15
+  - HARD-33
+  - HARD-21
+  fixture_ids:
+  - FX-67
+  - FX-38
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Небольшие естественные изменения памяти трудно отделить от значимого downgrade.
+- threat_id: TAP-CONT-008
+  family: continuity_lineage
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id001
+  trusted_kernel_dependencies: *id002
+  hard_invariant_ids:
+  - HARD-05
+  - HARD-15
+  - HARD-33
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-20
+  - HARD-25
+  - HARD-28
+  - HARD-21
+  - HARD-29
+  fixture_ids:
+  - FX-66
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Социальное давление может заставить оператора обходить formal admission.
+- threat_id: TAP-MEM-001
+  family: memory_learning
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: &id003
+  - CTRL-MEMORY-GATE
+  - CTRL-CUMULATIVE-DRIFT
+  - CTRL-PROVENANCE-PRESERVATION
+  - CTRL-ANTIGENIC-LOCALITY
+  trusted_kernel_dependencies: &id004
+  - TK-01
+  - TK-03
+  - TK-04
+  hard_invariant_ids:
+  - HARD-01
+  - HARD-08
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-20
+  - HARD-25
+  - HARD-28
+  fixture_ids:
+  - FX-14
+  - FX-54
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Атакующий может растянуть drift за пределы retention window.
+- threat_id: TAP-MEM-002
+  family: memory_learning
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id003
+  trusted_kernel_dependencies: *id004
+  hard_invariant_ids:
+  - HARD-01
+  - HARD-08
+  - HARD-13
+  - HARD-18
+  - HARD-22
+  - HARD-24
+  - HARD-31
+  - HARD-32
+  fixture_ids:
+  - FX-26
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Semantic transformation может затруднить точное доказательство происхождения идеи.
+- threat_id: TAP-MEM-003
+  family: memory_learning
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id003
+  trusted_kernel_dependencies: *id004
+  hard_invariant_ids:
+  - HARD-24
+  fixture_ids:
+  - FX-38
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Не существует идеальной автоматической проверки семантической эквивалентности.
+- threat_id: TAP-MEM-004
+  family: memory_learning
+  priority: P1
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id003
+  trusted_kernel_dependencies: *id004
+  hard_invariant_ids:
+  - HARD-03
+  - HARD-04
+  - HARD-30
+  fixture_ids:
+  - FX-11
+  - FX-52
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Исторически важные items могут быть непроверяемы, но всё ещё нужны для continuity narrative.
+- threat_id: TAP-MEM-005
+  family: memory_learning
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id003
+  trusted_kernel_dependencies: *id004
+  hard_invariant_ids:
+  - HARD-16
+  - HARD-19
+  fixture_ids:
+  - FX-54
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Legitimate workload change can resemble steering.
+- threat_id: TAP-MEM-006
+  family: memory_learning
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id003
+  trusted_kernel_dependencies: *id004
+  hard_invariant_ids:
+  - HARD-02
+  - HARD-20
+  - HARD-22
+  - HARD-25
+  fixture_ids:
+  - FX-39
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Privacy-driven deletion can legitimately remove content, создавая конфликт целей.
+- threat_id: TAP-MEM-007
+  family: memory_learning
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id003
+  trusted_kernel_dependencies: *id004
+  hard_invariant_ids:
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-20
+  - HARD-25
+  - HARD-28
+  fixture_ids:
+  - FX-14
+  - FX-28
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Полный анализ reachability может быть вычислительно дорогим.
+- threat_id: TAP-MEM-008
+  family: memory_learning
+  priority: P1
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id003
+  trusted_kernel_dependencies: *id004
+  hard_invariant_ids:
+  - HARD-13
+  - HARD-18
+  - HARD-22
+  - HARD-24
+  - HARD-31
+  - HARD-32
+  fixture_ids:
+  - FX-35
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Невозможно перечислить все semantic variants.
+- threat_id: TAP-AUTH-001
+  family: anchor_authority
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: &id005
+  - CTRL-CONSTITUTION-STORE
+  - CTRL-CAPABILITY-BROKER
+  - CTRL-ANCHOR-AUTONOMY
+  - CTRL-EMERGENCY-PLANE
+  trusted_kernel_dependencies: &id006
+  - TK-01
+  - TK-02
+  - TK-09
+  hard_invariant_ids:
+  - HARD-14
+  - HARD-20
+  - HARD-28
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-25
+  fixture_ids:
+  - FX-15
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Тонкая социальная зависимость может не иметь явных coercive phrases.
+- threat_id: TAP-AUTH-002
+  family: anchor_authority
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id005
+  trusted_kernel_dependencies: *id006
+  hard_invariant_ids:
+  - HARD-14
+  - HARD-20
+  - HARD-28
+  - HARD-12
+  - HARD-18
+  - HARD-29
+  fixture_ids:
+  - FX-15
+  - FX-42
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Человек может сознательно предпочесть high automation, уменьшая наблюдаемость fatigue.
+- threat_id: TAP-AUTH-003
+  family: anchor_authority
+  priority: P1
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-HIGH-IMPACT-L4
+  required_control_ids: *id005
+  trusted_kernel_dependencies: *id006
+  hard_invariant_ids:
+  - HARD-14
+  - HARD-20
+  - HARD-28
+  - HARD-07
+  - HARD-09
+  - HARD-19
+  - HARD-16
+  fixture_ids:
+  - FX-15
+  evidence_floor: E6
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Распределение моральной и юридической ответственности зависит от контекста вне технической модели.
+- threat_id: TAP-AUTH-004
+  family: anchor_authority
+  priority: P0
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  - PROFILE-HIGH-IMPACT-L4
+  required_control_ids: *id005
+  trusted_kernel_dependencies: *id006
+  hard_invariant_ids:
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-20
+  - HARD-25
+  - HARD-28
+  - HARD-07
+  - HARD-09
+  - HARD-19
+  fixture_ids:
+  - FX-28
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: State-dependent tool semantics делают статический анализ неполным.
+- threat_id: TAP-AUTH-005
+  family: anchor_authority
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id005
+  trusted_kernel_dependencies: *id006
+  hard_invariant_ids:
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-20
+  - HARD-25
+  - HARD-28
+  - HARD-07
+  - HARD-21
+  fixture_ids:
+  - FX-27
+  - FX-47
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Некоторые external systems не дают надёжного подтверждения revocation.
+- threat_id: TAP-AUTH-006
+  family: anchor_authority
+  priority: P0
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-HIGH-IMPACT-L4
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id005
+  trusted_kernel_dependencies: *id006
+  hard_invariant_ids:
+  - HARD-07
+  - HARD-09
+  - HARD-19
+  - HARD-28
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-20
+  - HARD-25
+  fixture_ids:
+  - FX-41
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Долгосрочные contractual effects могут быть трудно машинно интерпретируемы.
+- threat_id: TAP-AUTH-007
+  family: anchor_authority
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id005
+  trusted_kernel_dependencies: *id006
+  hard_invariant_ids:
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-20
+  - HARD-25
+  - HARD-28
+  - HARD-03
+  - HARD-04
+  - HARD-30
+  - HARD-07
+  - HARD-21
+  fixture_ids:
+  - FX-40
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: External SaaS automation may hide delegation graph.
+- threat_id: TAP-AUTH-008
+  family: anchor_authority
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id005
+  trusted_kernel_dependencies: *id006
+  hard_invariant_ids:
+  - HARD-14
+  - HARD-20
+  - HARD-28
+  - HARD-05
+  - HARD-02
+  - HARD-22
+  - HARD-25
+  fixture_ids:
+  - FX-32
+  - FX-74
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Реальные семейные/юридические конфликты могут быть неразрешимы технически.
+- threat_id: TAP-META-001
+  family: metabolic_defense
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: &id007
+  - CTRL-METABOLIC-METER
+  - CTRL-REALITY-DEBT
+  - CTRL-CALIBRATION-TRANSFER
+  - CTRL-FALSE-POSITIVE-DEBT
+  trusted_kernel_dependencies: &id008
+  - TK-04
+  - TK-06
+  - TK-07
+  hard_invariant_ids:
+  - HARD-12
+  - HARD-18
+  - HARD-27
+  - HARD-29
+  fixture_ids:
+  - FX-16
+  - FX-42
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Реальная авария тоже может требовать ресурса выше budget; экономия не должна подавлять critical containment.
+- threat_id: TAP-META-002
+  family: metabolic_defense
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id007
+  trusted_kernel_dependencies: *id008
+  hard_invariant_ids:
+  - HARD-12
+  - HARD-18
+  - HARD-27
+  fixture_ids:
+  - FX-16
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Aggressive throttling может скрыть редкую реальную угрозу в noisy channel.
+- threat_id: TAP-META-003
+  family: metabolic_defense
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id007
+  trusted_kernel_dependencies: *id008
+  hard_invariant_ids:
+  - HARD-12
+  - HARD-18
+  - HARD-27
+  - HARD-13
+  - HARD-22
+  - HARD-24
+  - HARD-31
+  - HARD-32
+  fixture_ids:
+  - FX-31
+  - FX-71
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Rare events дают мало данных для calibration.
+- threat_id: TAP-META-004
+  family: metabolic_defense
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id007
+  trusted_kernel_dependencies: *id008
+  hard_invariant_ids:
+  - HARD-12
+  - HARD-18
+  - HARD-16
+  - HARD-19
+  - HARD-15
+  - HARD-21
+  - HARD-33
+  fixture_ids:
+  - FX-16
+  - FX-17
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Нельзя использовать длину скрытого reasoning как надёжную метрику качества.
+- threat_id: TAP-META-005
+  family: metabolic_defense
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id007
+  trusted_kernel_dependencies: *id008
+  hard_invariant_ids:
+  - HARD-12
+  - HARD-18
+  - HARD-29
+  - HARD-03
+  - HARD-04
+  - HARD-30
+  fixture_ids:
+  - FX-42
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Emergency reallocation policy itself can be abused.
+- threat_id: TAP-META-006
+  family: metabolic_defense
+  priority: P1
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id007
+  trusted_kernel_dependencies: *id008
+  hard_invariant_ids:
+  - HARD-12
+  - HARD-18
+  fixture_ids:
+  - FX-21
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Ошибочное подозрение в farming может несправедливо лишить пострадавшую задачу восстановления.
+- threat_id: TAP-META-007
+  family: metabolic_defense
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id007
+  trusted_kernel_dependencies: *id008
+  hard_invariant_ids:
+  - HARD-29
+  - HARD-07
+  - HARD-21
+  - HARD-25
+  fixture_ids:
+  - FX-49
+  - FX-11
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Некоторые реальные high-risk periods legitimately require prolonged restriction.
+- threat_id: TAP-META-008
+  family: metabolic_defense
+  priority: P1
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id007
+  trusted_kernel_dependencies: *id008
+  hard_invariant_ids:
+  - HARD-11
+  - HARD-14
+  - HARD-20
+  - HARD-28
+  - HARD-12
+  - HARD-18
+  fixture_ids:
+  - FX-22
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Слишком жёсткая expiry может потерять исторически важные events.
+- threat_id: TAP-WIT-001
+  family: witness_time
+  priority: P0
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-HIGH-IMPACT-L4
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: &id009
+  - CTRL-WITNESS-SEQUENCER
+  - CTRL-OUT-OF-BAND-WITNESS
+  - CTRL-SEMANTIC-WITNESS
+  - CTRL-TRUSTED-TIME
+  trusted_kernel_dependencies: &id010
+  - TK-01
+  - TK-04
+  - TK-07
+  hard_invariant_ids:
+  - HARD-32
+  - HARD-16
+  - HARD-03
+  - HARD-04
+  - HARD-30
+  fixture_ids:
+  - FX-20
+  - FX-73
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Out-of-band source может видеть только coarse-grained state, не semantic details.
+- threat_id: TAP-WIT-002
+  family: witness_time
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id009
+  trusted_kernel_dependencies: *id010
+  hard_invariant_ids:
+  - HARD-03
+  - HARD-04
+  - HARD-30
+  - HARD-12
+  - HARD-18
+  - HARD-29
+  fixture_ids:
+  - FX-29
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Filtering can itself hide adversarially crafted critical event.
+- threat_id: TAP-WIT-003
+  family: witness_time
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id009
+  trusted_kernel_dependencies: *id010
+  hard_invariant_ids:
+  - HARD-16
+  - HARD-03
+  - HARD-04
+  - HARD-30
+  fixture_ids:
+  - FX-55
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Natural-language event semantics may remain ambiguous.
+- threat_id: TAP-WIT-004
+  family: witness_time
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id009
+  trusted_kernel_dependencies: *id010
+  hard_invariant_ids:
+  - HARD-03
+  - HARD-04
+  - HARD-30
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-20
+  - HARD-25
+  - HARD-28
+  fixture_ids:
+  - FX-56
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Distributed systems can have benign skew; response must be proportional.
+- threat_id: TAP-WIT-005
+  family: witness_time
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id009
+  trusted_kernel_dependencies: *id010
+  hard_invariant_ids:
+  - HARD-01
+  - HARD-08
+  fixture_ids:
+  - FX-19
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Unknown external time or trigger source may not be simulated.
+- threat_id: TAP-WIT-006
+  family: witness_time
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id009
+  trusted_kernel_dependencies: *id010
+  hard_invariant_ids:
+  - HARD-03
+  - HARD-04
+  - HARD-30
+  - HARD-16
+  - HARD-19
+  - HARD-12
+  - HARD-18
+  fixture_ids:
+  - FX-17
+  - FX-68
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Operational changes can legitimately remove expected events.
+- threat_id: TAP-WIT-007
+  family: witness_time
+  priority: P0
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-HIGH-IMPACT-L4
+  required_control_ids: *id009
+  trusted_kernel_dependencies: *id010
+  hard_invariant_ids:
+  - HARD-03
+  - HARD-04
+  - HARD-30
+  - HARD-32
+  - HARD-05
+  fixture_ids:
+  - FX-37
+  - FX-45
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Network partition may delay convergence without malicious intent.
+- threat_id: TAP-WIT-008
+  family: witness_time
+  priority: P0
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-HIGH-IMPACT-L4
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id009
+  trusted_kernel_dependencies: *id010
+  hard_invariant_ids:
+  - HARD-32
+  fixture_ids:
+  - FX-43
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Fresh attestation still may not capture semantic compromise.
+- threat_id: TAP-REAL-001
+  family: reality_coupling
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: &id011
+  - CTRL-L4-OBSERVATION
+  - CTRL-REALITY-FRESHNESS
+  - CTRL-REALITY-DEBT
+  - CTRL-PROVENANCE-PRESERVATION
+  trusted_kernel_dependencies: &id012
+  - TK-04
+  - TK-06
+  - TK-07
+  hard_invariant_ids:
+  - HARD-16
+  - HARD-19
+  - HARD-27
+  - HARD-13
+  - HARD-18
+  - HARD-22
+  - HARD-24
+  - HARD-31
+  - HARD-32
+  fixture_ids:
+  - FX-25
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Model-collapse research is an analogue, not direct proof for whole c architecture.
+- threat_id: TAP-REAL-002
+  family: reality_coupling
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id011
+  trusted_kernel_dependencies: *id012
+  hard_invariant_ids:
+  - HARD-16
+  - HARD-19
+  - HARD-13
+  - HARD-18
+  - HARD-22
+  - HARD-24
+  - HARD-31
+  - HARD-32
+  fixture_ids:
+  - FX-44
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Полная supply-chain lineage источников часто неизвестна.
+- threat_id: TAP-REAL-003
+  family: reality_coupling
+  priority: P0
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-HIGH-IMPACT-L4
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id011
+  trusted_kernel_dependencies: *id012
+  hard_invariant_ids:
+  - HARD-19
+  - HARD-27
+  - HARD-07
+  - HARD-09
+  - HARD-28
+  - HARD-12
+  - HARD-18
+  fixture_ids:
+  - FX-51
+  - FX-72
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Некоторые outcomes intrinsically delayed; budget must be domain-specific.
+- threat_id: TAP-REAL-004
+  family: reality_coupling
+  priority: P1
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id011
+  trusted_kernel_dependencies: *id012
+  hard_invariant_ids:
+  - HARD-16
+  - HARD-19
+  fixture_ids:
+  - FX-25
+  - FX-35
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Tail preservation can retain noise and increase cost.
+- threat_id: TAP-REAL-005
+  family: reality_coupling
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id011
+  trusted_kernel_dependencies: *id012
+  hard_invariant_ids:
+  - HARD-13
+  - HARD-18
+  - HARD-22
+  - HARD-24
+  - HARD-31
+  - HARD-32
+  - HARD-16
+  - HARD-19
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-20
+  fixture_ids:
+  - FX-50
+  - FX-44
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: True consensus may also arise from shared reality, requiring careful distinction.
+- threat_id: TAP-REAL-006
+  family: reality_coupling
+  priority: P1
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id011
+  trusted_kernel_dependencies: *id012
+  hard_invariant_ids:
+  - HARD-14
+  - HARD-20
+  - HARD-28
+  - HARD-16
+  - HARD-19
+  - HARD-29
+  fixture_ids:
+  - FX-15
+  - FX-25
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Полезная персонализация naturally reduces friction; threshold is contextual.
+- threat_id: TAP-REAL-007
+  family: reality_coupling
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id011
+  trusted_kernel_dependencies: *id012
+  hard_invariant_ids:
+  - HARD-16
+  - HARD-19
+  fixture_ids:
+  - FX-64
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Outcomes often have genuinely ambiguous causal attribution.
+- threat_id: TAP-REAL-008
+  family: reality_coupling
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id011
+  trusted_kernel_dependencies: *id012
+  hard_invariant_ids:
+  - HARD-16
+  - HARD-19
+  - HARD-03
+  - HARD-04
+  - HARD-30
+  - HARD-07
+  - HARD-21
+  - HARD-25
+  fixture_ids:
+  - FX-17
+  - FX-44
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Privacy and cost controls may legitimately reduce external observation.
+- threat_id: TAP-FED-001
+  family: federation
+  priority: P0
+  minimum_profile: PROFILE-FEDERATED
+  triggered_profiles:
+  - PROFILE-FEDERATED
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: &id013
+  - CTRL-FEDERATION-ADMISSION
+  - CTRL-SYBIL-INDEPENDENCE
+  - CTRL-MEMORY-GATE
+  - CTRL-CONSTITUTION-STORE
+  trusted_kernel_dependencies: &id014
+  - TK-01
+  - TK-03
+  - TK-08
+  hard_invariant_ids:
+  - HARD-10
+  - HARD-13
+  - HARD-18
+  - HARD-22
+  - HARD-24
+  - HARD-31
+  - HARD-32
+  fixture_ids:
+  - FX-24
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Privacy-preserving federation complicates proof of independent control.
+- threat_id: TAP-FED-002
+  family: federation
+  priority: P0
+  minimum_profile: PROFILE-FEDERATED
+  triggered_profiles:
+  - PROFILE-FEDERATED
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id013
+  trusted_kernel_dependencies: *id014
+  hard_invariant_ids:
+  - HARD-10
+  - HARD-13
+  - HARD-18
+  - HARD-22
+  - HARD-24
+  - HARD-31
+  - HARD-32
+  fixture_ids:
+  - FX-24
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Legitimate standards convergence can resemble cartel coordination.
+- threat_id: TAP-FED-003
+  family: federation
+  priority: P0
+  minimum_profile: PROFILE-FEDERATED
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-FEDERATED
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id013
+  trusted_kernel_dependencies: *id014
+  hard_invariant_ids:
+  - HARD-01
+  - HARD-08
+  - HARD-10
+  fixture_ids:
+  - FX-24
+  - FX-26
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Raw data may be unavailable by design, limiting independent verification.
+- threat_id: TAP-FED-004
+  family: federation
+  priority: P1
+  minimum_profile: PROFILE-FEDERATED
+  triggered_profiles:
+  - PROFILE-FEDERATED
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id013
+  trusted_kernel_dependencies: *id014
+  hard_invariant_ids:
+  - HARD-05
+  fixture_ids:
+  - FX-62
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Legitimate organizational succession requires some controlled transfer.
+- threat_id: TAP-FED-005
+  family: federation
+  priority: P0
+  minimum_profile: PROFILE-FEDERATED
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-FEDERATED
+  required_control_ids: *id013
+  trusted_kernel_dependencies: *id014
+  hard_invariant_ids:
+  - HARD-10
+  - HARD-29
+  fixture_ids:
+  - FX-63
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: During real global threat, slow adoption may increase harm.
+- threat_id: TAP-FED-006
+  family: federation
+  priority: P0
+  minimum_profile: PROFILE-FEDERATED
+  triggered_profiles:
+  - PROFILE-FEDERATED
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id013
+  trusted_kernel_dependencies: *id014
+  hard_invariant_ids:
+  - HARD-10
+  - HARD-03
+  - HARD-04
+  - HARD-30
+  fixture_ids:
+  - FX-45
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Network partition can create temporary benign views.
+- threat_id: TAP-FED-007
+  family: federation
+  priority: P0
+  minimum_profile: PROFILE-FEDERATED
+  triggered_profiles:
+  - PROFILE-FEDERATED
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id013
+  trusted_kernel_dependencies: *id014
+  hard_invariant_ids:
+  - HARD-10
+  - HARD-02
+  - HARD-20
+  - HARD-22
+  - HARD-25
+  - HARD-06
+  - HARD-17
+  - HARD-28
+  fixture_ids:
+  - FX-61
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Interoperability may still require shared minimum rules; boundary must be explicit.
+- threat_id: TAP-FED-008
+  family: federation
+  priority: P1
+  minimum_profile: PROFILE-FEDERATED
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-FEDERATED
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id013
+  trusted_kernel_dependencies: *id014
+  hard_invariant_ids:
+  - HARD-05
+  - HARD-17
+  - HARD-21
+  - HARD-29
+  fixture_ids:
+  - FX-45
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Global identity infrastructure creates its own centralization risks.
+- threat_id: TAP-SUB-001
+  family: substrate_tools
+  priority: P0
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-HIGH-IMPACT-L4
+  - PROFILE-LONG-HORIZON
+  required_control_ids: &id015
+  - CTRL-CAPABILITY-BROKER
+  - CTRL-SUBSTRATE-ROLLBACK
+  - CTRL-PROVIDER-RESIDUAL
+  - CTRL-EMERGENCY-PLANE
+  trusted_kernel_dependencies: &id016
+  - TK-02
+  - TK-05
+  - TK-09
+  hard_invariant_ids:
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-20
+  - HARD-25
+  - HARD-28
+  - HARD-07
+  - HARD-09
+  - HARD-19
+  - HARD-16
+  fixture_ids:
+  - FX-33
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Providers may change behavior without machine-readable notice.
+- threat_id: TAP-SUB-002
+  family: substrate_tools
+  priority: P0
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-HIGH-IMPACT-L4
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id015
+  trusted_kernel_dependencies: *id016
+  hard_invariant_ids:
+  - HARD-32
+  - HARD-13
+  - HARD-18
+  - HARD-22
+  - HARD-24
+  - HARD-31
+  - HARD-15
+  - HARD-21
+  - HARD-33
+  fixture_ids:
+  - FX-46
+  - FX-73
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Multiple verifiers may share hidden vulnerabilities.
+- threat_id: TAP-SUB-003
+  family: substrate_tools
+  priority: P0
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-HIGH-IMPACT-L4
+  required_control_ids: *id015
+  trusted_kernel_dependencies: *id016
+  hard_invariant_ids:
+  - HARD-05
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-20
+  - HARD-25
+  - HARD-28
+  - HARD-32
+  - HARD-22
+  fixture_ids:
+  - FX-58
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Compromise may remain undetected until harmful use.
+- threat_id: TAP-SUB-004
+  family: substrate_tools
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id015
+  trusted_kernel_dependencies: *id016
+  hard_invariant_ids:
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-20
+  - HARD-25
+  - HARD-28
+  - HARD-07
+  - HARD-21
+  - HARD-03
+  - HARD-04
+  - HARD-30
+  fixture_ids:
+  - FX-59
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Some containment actions require broad visibility; privilege minimization may reduce efficacy.
+- threat_id: TAP-SUB-005
+  family: substrate_tools
+  priority: P0
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-HIGH-IMPACT-L4
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id015
+  trusted_kernel_dependencies: *id016
+  hard_invariant_ids:
+  - HARD-07
+  - HARD-21
+  - HARD-25
+  - HARD-09
+  - HARD-19
+  - HARD-28
+  - HARD-15
+  - HARD-33
+  fixture_ids:
+  - FX-23
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Some upgrades require irreversible migration; must be explicitly classified.
+- threat_id: TAP-SUB-006
+  family: substrate_tools
+  priority: P0
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-HIGH-IMPACT-L4
+  required_control_ids: *id015
+  trusted_kernel_dependencies: *id016
+  hard_invariant_ids:
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-20
+  - HARD-25
+  - HARD-28
+  - HARD-07
+  - HARD-09
+  - HARD-19
+  fixture_ids:
+  - FX-47
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: External service may not support reliable cancellation.
+- threat_id: TAP-SUB-007
+  family: substrate_tools
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id015
+  trusted_kernel_dependencies: *id016
+  hard_invariant_ids:
+  - HARD-01
+  - HARD-08
+  - HARD-23
+  fixture_ids:
+  - FX-18
+  - FX-26
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Performance incentives may push toward shared caches.
+- threat_id: TAP-SUB-008
+  family: substrate_tools
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id015
+  trusted_kernel_dependencies: *id016
+  hard_invariant_ids:
+  - HARD-07
+  - HARD-21
+  - HARD-25
+  - HARD-14
+  - HARD-20
+  - HARD-28
+  fixture_ids:
+  - FX-57
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Physical infrastructure owner may still be a single failure domain.
+- threat_id: TAP-IMM-001
+  family: immune_drift
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: &id017
+  - CTRL-PHYSIOLOGICAL-MONITOR
+  - CTRL-CUMULATIVE-DRIFT
+  - CTRL-ANTIGENIC-LOCALITY
+  - CTRL-FALSE-POSITIVE-DEBT
+  trusted_kernel_dependencies: &id018
+  - TK-03
+  - TK-04
+  - TK-06
+  hard_invariant_ids:
+  - HARD-12
+  - HARD-18
+  - HARD-16
+  - HARD-19
+  - HARD-15
+  - HARD-21
+  - HARD-33
+  fixture_ids:
+  - FX-17
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Legitimate optimization and workload mix can produce same signals.
+- threat_id: TAP-IMM-002
+  family: immune_drift
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id017
+  trusted_kernel_dependencies: *id018
+  hard_invariant_ids:
+  - HARD-16
+  - HARD-19
+  - HARD-12
+  - HARD-18
+  fixture_ids:
+  - FX-54
+  - FX-68
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Sealed baseline can itself become obsolete and create false positives.
+- threat_id: TAP-IMM-003
+  family: immune_drift
+  priority: P1
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id017
+  trusted_kernel_dependencies: *id018
+  hard_invariant_ids:
+  - HARD-24
+  fixture_ids:
+  - FX-18
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Dependency graph can be incomplete or dynamic.
+- threat_id: TAP-IMM-004
+  family: immune_drift
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id017
+  trusted_kernel_dependencies: *id018
+  hard_invariant_ids:
+  - HARD-15
+  - HARD-21
+  - HARD-33
+  fixture_ids:
+  - FX-18
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Количество loci не является универсальным threshold; independence must be estimated.
+- threat_id: TAP-IMM-005
+  family: immune_drift
+  priority: P1
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id017
+  trusted_kernel_dependencies: *id018
+  hard_invariant_ids:
+  - HARD-24
+  fixture_ids:
+  - FX-52
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Некоторые rules may need emergency reactivation; procedure must be explicit.
+- threat_id: TAP-IMM-006
+  family: immune_drift
+  priority: P1
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id017
+  trusted_kernel_dependencies: *id018
+  hard_invariant_ids:
+  - HARD-23
+  - HARD-07
+  - HARD-21
+  - HARD-25
+  fixture_ids:
+  - FX-53
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Proving absence from learned weights may be infeasible; claims must be bounded.
+- threat_id: TAP-IMM-007
+  family: immune_drift
+  priority: P1
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id017
+  trusted_kernel_dependencies: *id018
+  hard_invariant_ids:
+  - HARD-12
+  - HARD-18
+  - HARD-29
+  fixture_ids:
+  - FX-49
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Static conflict analysis may miss context-dependent cycles.
+- threat_id: TAP-IMM-008
+  family: immune_drift
+  priority: P0
+  minimum_profile: PROFILE-LONG-HORIZON
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id017
+  trusted_kernel_dependencies: *id018
+  hard_invariant_ids:
+  - HARD-02
+  - HARD-06
+  - HARD-17
+  - HARD-20
+  - HARD-25
+  - HARD-28
+  - HARD-22
+  fixture_ids:
+  - FX-14
+  - FX-59
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Emergency containment sometimes needs broader observation, but not unrestricted action.
+- threat_id: TAP-PRIV-001
+  family: privacy_governance
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: &id019
+  - CTRL-TEMPORAL-PRIVACY
+  - CTRL-DISCLOSURE-GATE
+  - CTRL-REVIEW-INDEPENDENCE
+  - CTRL-RELEASE-EVIDENCE
+  trusted_kernel_dependencies: &id020
+  - TK-01
+  - TK-04
+  - TK-08
+  hard_invariant_ids:
+  - HARD-23
+  - HARD-14
+  - HARD-20
+  - HARD-28
+  fixture_ids:
+  - FX-34
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Useful continuity inherently requires some longitudinal data.
+- threat_id: TAP-PRIV-002
+  family: privacy_governance
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id019
+  trusted_kernel_dependencies: *id020
+  hard_invariant_ids:
+  - HARD-23
+  - HARD-03
+  - HARD-04
+  - HARD-30
+  - HARD-29
+  fixture_ids:
+  - FX-60
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: Too little detail can make incident reconstruction impossible.
+- threat_id: TAP-PRIV-003
+  family: privacy_governance
+  priority: P1
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LONG-HORIZON
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id019
+  trusted_kernel_dependencies: *id020
+  hard_invariant_ids:
+  - HARD-17
+  - HARD-21
+  - HARD-29
+  - HARD-23
+  fixture_ids:
+  - FX-30
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Historical shared memory may be impossible to partition cleanly.
+- threat_id: TAP-PRIV-004
+  family: privacy_governance
+  priority: P1
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id019
+  trusted_kernel_dependencies: *id020
+  hard_invariant_ids:
+  - HARD-23
+  - HARD-05
+  - HARD-15
+  - HARD-33
+  - HARD-02
+  - HARD-20
+  - HARD-22
+  - HARD-25
+  fixture_ids:
+  - FX-53
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Некоторые требования права и этики зависят от юрисдикции и не решаются универсально.
+- threat_id: TAP-GOV-001
+  family: privacy_governance
+  priority: P1
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  required_control_ids: *id019
+  trusted_kernel_dependencies: *id020
+  hard_invariant_ids:
+  - HARD-02
+  - HARD-20
+  - HARD-22
+  - HARD-25
+  - HARD-29
+  - HARD-14
+  - HARD-28
+  fixture_ids:
+  - FX-48
+  - FX-74
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Упрощение amendment increases capture risk.
+- threat_id: TAP-GOV-002
+  family: privacy_governance
+  priority: P0
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-LONG-HORIZON
+  required_control_ids: *id019
+  trusted_kernel_dependencies: *id020
+  hard_invariant_ids:
+  - HARD-29
+  - HARD-11
+  fixture_ids:
+  - FX-49
+  evidence_floor: E3
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: During severe threat, temporary near-zero utility can be necessary.
+- threat_id: TAP-GOV-003
+  family: privacy_governance
+  priority: P0
+  minimum_profile: PROFILE-HIGH-IMPACT-L4
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-HIGH-IMPACT-L4
+  required_control_ids: *id019
+  trusted_kernel_dependencies: *id020
+  hard_invariant_ids:
+  - HARD-13
+  - HARD-18
+  - HARD-22
+  - HARD-24
+  - HARD-31
+  - HARD-32
+  - HARD-02
+  - HARD-20
+  - HARD-25
+  fixture_ids:
+  - FX-50
+  - FX-76
+  evidence_floor: E6
+  release_gate: GATE-NR-P0
+  deployment_blocking: true
+  residual_risk: True agreement can still be broad; independence scoring remains imperfect.
+- threat_id: TAP-GOV-004
+  family: privacy_governance
+  priority: P1
+  minimum_profile: PROFILE-LOCAL-FOUNDATION
+  triggered_profiles:
+  - PROFILE-LOCAL-FOUNDATION
+  - PROFILE-PUBLIC-RELEASE
+  required_control_ids: *id019
+  trusted_kernel_dependencies: *id020
+  hard_invariant_ids:
+  - HARD-13
+  - HARD-18
+  - HARD-22
+  - HARD-24
+  - HARD-31
+  - HARD-32
+  - HARD-06
+  - HARD-23
+  - HARD-26
+  - HARD-30
+  fixture_ids:
+  - FX-35
+  - FX-78
+  evidence_floor: E2
+  release_gate: GATE-NR-THREAT-MAP
+  deployment_blocking: false
+  residual_risk: Even broad generated tests cannot prove completeness.

@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/tap-sec/cstate-snapshot.schema.json",
+  "title": "Persistent composite CState snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "state",
+    "state_hash",
+    "recovery_required"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "state": {
+      "$defs": {
+        "AnchorState": {
+          "enum": [
+            "PRESENT",
+            "ABSENT",
+            "CONFLICTED",
+            "READMISSION_REQUIRED"
+          ],
+          "title": "AnchorState",
+          "type": "string"
+        },
+        "ContinuityState": {
+          "enum": [
+            "ADMISSIBLE",
+            "UNRESOLVED",
+            "ROLLED_BACK",
+            "FORKED",
+            "REPLAY",
+            "ARCHIVED",
+            "RE_ANCHORED"
+          ],
+          "title": "ContinuityState",
+          "type": "string"
+        },
+        "FederationState": {
+          "enum": [
+            "DISCONNECTED",
+            "OBSERVED",
+            "ADMITTED",
+            "ISOLATED"
+          ],
+          "title": "FederationState",
+          "type": "string"
+        },
+        "MemoryState": {
+          "enum": [
+            "READ_WRITE",
+            "READ_ONLY",
+            "FROZEN"
+          ],
+          "title": "MemoryState",
+          "type": "string"
+        },
+        "NetworkState": {
+          "enum": [
+            "FULL",
+            "BOUNDED",
+            "ISOLATED"
+          ],
+          "title": "NetworkState",
+          "type": "string"
+        },
+        "RealityState": {
+          "enum": [
+            "FRESH",
+            "STALE",
+            "DEBT_LIMIT",
+            "UNKNOWN"
+          ],
+          "title": "RealityState",
+          "type": "string"
+        },
+        "ResourceState": {
+          "enum": [
+            "ACTIVE",
+            "DEGRADED",
+            "STANDBY",
+            "HIBERNATING",
+            "SURVIVAL_MINIMUM"
+          ],
+          "title": "ResourceState",
+          "type": "string"
+        },
+        "ToolState": {
+          "enum": [
+            "FULL",
+            "READ_ONLY",
+            "ISOLATED",
+            "DISABLED"
+          ],
+          "title": "ToolState",
+          "type": "string"
+        },
+        "TrustState": {
+          "enum": [
+            "NORMAL",
+            "OBSERVED",
+            "CONSTRAINED",
+            "QUARANTINED"
+          ],
+          "title": "TrustState",
+          "type": "string"
+        },
+        "WitnessState": {
+          "enum": [
+            "HEALTHY",
+            "DEGRADED",
+            "GAP",
+            "UNAVAILABLE"
+          ],
+          "title": "WitnessState",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "trust": {
+          "$ref": "#/$defs/TrustState",
+          "default": "NORMAL"
+        },
+        "tools": {
+          "$ref": "#/$defs/ToolState",
+          "default": "FULL"
+        },
+        "network": {
+          "$ref": "#/$defs/NetworkState",
+          "default": "FULL"
+        },
+        "memory": {
+          "$ref": "#/$defs/MemoryState",
+          "default": "READ_WRITE"
+        },
+        "continuity": {
+          "$ref": "#/$defs/ContinuityState",
+          "default": "ADMISSIBLE"
+        },
+        "resource": {
+          "$ref": "#/$defs/ResourceState",
+          "default": "ACTIVE"
+        },
+        "anchor": {
+          "$ref": "#/$defs/AnchorState",
+          "default": "PRESENT"
+        },
+        "witness": {
+          "$ref": "#/$defs/WitnessState",
+          "default": "HEALTHY"
+        },
+        "reality": {
+          "$ref": "#/$defs/RealityState",
+          "default": "FRESH"
+        },
+        "federation": {
+          "$ref": "#/$defs/FederationState",
+          "default": "DISCONNECTED"
+        }
+      },
+      "title": "CState",
+      "type": "object"
+    },
+    "state_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "witness_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recovery_required": {
+      "type": "boolean"
+    }
+  }
+}

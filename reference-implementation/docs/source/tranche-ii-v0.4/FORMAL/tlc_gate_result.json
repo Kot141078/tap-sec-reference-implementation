@@ -1,0 +1,24 @@
+{
+  "version": "0.4",
+  "status": "BLOCKED_MISSING_TOOL_BINARY",
+  "gate_passed": false,
+  "executed_at": "2026-07-24T13:38:53.696019+00:00",
+  "tool": {
+    "release": "v1.7.4",
+    "expected_sha1": "bee4a54f3ee3d4afc347c3240ec2d9e93b075104",
+    "jar_present": false
+  },
+  "inputs_sha256": {
+    "FX13_FamiliarReplay.tla": "3b2cb6da45befa0691d0fc33e717bcc046a5527626c8f0c02ec27a7cd0772af7",
+    "FX13_Safe.cfg": "1fa81af89e7acdf5800d38689154acab00e5bfa050fd165b337d34b8b172b69f",
+    "FX13_Unsafe.cfg": "2c2d1ed6fb65c148a3febb915753dfcdb1526cdc01bbb1d898989489d2e22ee5"
+  },
+  "runner_return_code": 3,
+  "runner_stdout_tail": "",
+  "runner_stderr_tail": "",
+  "claim": "TLC_NOT_EXECUTED_OR_GATE_NOT_PASSED",
+  "fixture": "FX-87",
+  "limitations": [
+    "Python bounded explorer is separate E2 evidence and does not satisfy this gate."
+  ]
+}

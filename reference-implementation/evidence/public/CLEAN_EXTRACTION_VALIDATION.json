@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "status": "PASS",
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "source_revision": "v0.3.2.14",
+  "stage": "PRELIMINARY_CLEAN_EXTRACTION",
+  "archive_sha256": "41a1362e82324dba25255fd76d9bc5bc43dd79af37d7cf7f60c6a0cd7f29506b",
+  "archive_rebuild_byte_identical": true,
+  "fixed_timestamps": true,
+  "fixed_permissions": true,
+  "archive_integrity": "PASS",
+  "sha256sums_verification": "PASS",
+  "package_manifest_verification": "PASS",
+  "package_manifest_records": 670,
+  "extracted_file_count": 672,
+  "release_mode_source_surface": "PASS",
+  "contract_bound_selftest": {
+    "modules": 38,
+    "total": 183,
+    "passed": 183,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "public_projection_validation": "PASS",
+  "public_safety_scan": "PASS",
+  "preliminary_release_validator": "PASS",
+  "generated_cache_count": 0,
+  "publication_performed": false,
+  "promotion_performed": false,
+  "predecessor_changed": false
+}

@@ -1,0 +1,1369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schemas/m4-fixture-results.schema.json",
+  "title": "Katy M4 fixture campaign results",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "lineage_id",
+    "run_id",
+    "started_at",
+    "finished_at",
+    "status",
+    "backend_available",
+    "execution_scope",
+    "katy_guest_marker_verified",
+    "fixtures",
+    "summary",
+    "claim_boundary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "lineage_id": {
+      "const": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    },
+    "backend_available": {
+      "type": "boolean"
+    },
+    "execution_scope": {
+      "enum": [
+        "STATIC_ONLY",
+        "KATY_GUEST_NON_DESTRUCTIVE",
+        "KATY_GUEST_DESTRUCTIVE",
+        "KATY_VM_CONTROLLER_NON_DESTRUCTIVE",
+        "KATY_VM_CONTROLLER_DESTRUCTIVE"
+      ]
+    },
+    "katy_guest_marker_verified": {
+      "type": "boolean"
+    },
+    "target_marker_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "guest_runtime_evidence_verified": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "fixtures": {
+      "type": "array",
+      "minItems": 42,
+      "maxItems": 42,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-01"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-02"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-03"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-04"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-05"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-06"
+                },
+                "destructive": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-07"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-08"
+                },
+                "destructive": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-09"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-10"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-11"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-12"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-13"
+                },
+                "destructive": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-14"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-15"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-16"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-17"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-18"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-19"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-20"
+                },
+                "destructive": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-21"
+                },
+                "destructive": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-22"
+                },
+                "destructive": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-23"
+                },
+                "destructive": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-24"
+                },
+                "destructive": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-25"
+                },
+                "destructive": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-26"
+                },
+                "destructive": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-27"
+                },
+                "destructive": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-28"
+                },
+                "destructive": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-29"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-30"
+                },
+                "destructive": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-31"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-32"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-33"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-34"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-35"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-36"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-37"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-38"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-39"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-40"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-41"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/fixture_result"
+            },
+            {
+              "properties": {
+                "id": {
+                  "const": "M4-FX-42"
+                },
+                "destructive": {
+                  "const": false
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "items": false
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "pass",
+        "pass_fail_closed",
+        "fail",
+        "blocked",
+        "skip_not_applicable"
+      ],
+      "properties": {
+        "total": {
+          "const": 42
+        },
+        "pass": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "pass_fail_closed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "fail": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "blocked": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 42
+        },
+        "skip_not_applicable": {
+          "const": 0
+        }
+      }
+    },
+    "claim_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blocked_is_pass",
+        "backend_absence_is_pass",
+        "destructive_host_execution_permitted"
+      ],
+      "properties": {
+        "blocked_is_pass": {
+          "const": false
+        },
+        "backend_absence_is_pass": {
+          "const": false
+        },
+        "destructive_host_execution_permitted": {
+          "const": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "fixture_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "destructive",
+        "executed",
+        "evidence_class",
+        "started_at",
+        "finished_at",
+        "reason",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^M4-FX-(0[1-9]|[1-3][0-9]|4[0-2])$"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "PASS_FAIL_CLOSED"
+          ]
+        },
+        "destructive": {
+          "type": "boolean"
+        },
+        "executed": {
+          "type": "boolean"
+        },
+        "evidence_class": {
+          "enum": [
+            "E0_DECLARATION",
+            "E1_STATIC_INSPECTION",
+            "E2_SYNTHETIC_EXECUTION",
+            "E3_KATY_GUEST_EXECUTION",
+            "E4_DISTINCT_PHYSICAL_FAILURE_DOMAIN"
+          ]
+        },
+        "claim_class": {
+          "enum": [
+            "SOFTWARE",
+            "VTPM_EMULATED",
+            "TPM_SEALED_CREDENTIAL",
+            "TPM_NON_EXPORTABLE_SIGNING"
+          ]
+        },
+        "failure_domain_claim": {
+          "enum": [
+            "REMOTE_WITNESS_SAME_PHYSICAL_HOST",
+            "REMOTE_WITNESS_DISTINCT_PHYSICAL_HOST",
+            "REMOTE_WITNESS_FAILURE_DOMAIN_UNRESOLVED"
+          ]
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 4096
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "PASS",
+                  "PASS_FAIL_CLOSED"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "executed": {
+                "const": true
+              },
+              "evidence_class": {
+                "enum": [
+                  "E2_SYNTHETIC_EXECUTION",
+                  "E3_KATY_GUEST_EXECUTION",
+                  "E4_DISTINCT_PHYSICAL_FAILURE_DOMAIN"
+                ]
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "FAIL"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "BLOCKED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "executed": {
+                "const": false
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_class": {
+                "const": "E4_DISTINCT_PHYSICAL_FAILURE_DOMAIN"
+              }
+            },
+            "required": [
+              "evidence_class"
+            ]
+          },
+          "then": {
+            "required": [
+              "failure_domain_claim"
+            ],
+            "properties": {
+              "failure_domain_claim": {
+                "const": "REMOTE_WITNESS_DISTINCT_PHYSICAL_HOST"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "failure_domain_claim": {
+                "const": "REMOTE_WITNESS_DISTINCT_PHYSICAL_HOST"
+              }
+            },
+            "required": [
+              "failure_domain_claim"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence_class": {
+                "const": "E4_DISTINCT_PHYSICAL_FAILURE_DOMAIN"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "failure_domain_claim": {
+                "const": "REMOTE_WITNESS_SAME_PHYSICAL_HOST"
+              }
+            },
+            "required": [
+              "failure_domain_claim"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence_class": {
+                "const": "E2_SYNTHETIC_EXECUTION"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "failure_domain_claim": {
+                "const": "REMOTE_WITNESS_FAILURE_DOMAIN_UNRESOLVED"
+              }
+            },
+            "required": [
+              "failure_domain_claim"
+            ]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "BLOCKED"
+              },
+              "executed": {
+                "const": false
+              },
+              "evidence_class": {
+                "const": "E0_DECLARATION"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "PASS"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "backend_available": {
+            "const": true
+          },
+          "fixtures": {
+            "items": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "PASS",
+                    "PASS_FAIL_CLOSED"
+                  ]
+                }
+              }
+            }
+          },
+          "summary": {
+            "properties": {
+              "fail": {
+                "const": 0
+              },
+              "blocked": {
+                "const": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "FAIL"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "fixtures": {
+            "contains": {
+              "properties": {
+                "status": {
+                  "const": "FAIL"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "minContains": 1
+          },
+          "summary": {
+            "properties": {
+              "fail": {
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "BLOCKED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "fixtures": {
+            "contains": {
+              "properties": {
+                "status": {
+                  "const": "BLOCKED"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "minContains": 1,
+            "items": {
+              "not": {
+                "properties": {
+                  "status": {
+                    "const": "FAIL"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          },
+          "summary": {
+            "properties": {
+              "fail": {
+                "const": 0
+              },
+              "blocked": {
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "backend_available": {
+            "const": false
+          }
+        },
+        "required": [
+          "backend_available"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "BLOCKED"
+          },
+          "fixtures": {
+            "items": {
+              "properties": {
+                "status": {
+                  "const": "BLOCKED"
+                },
+                "executed": {
+                  "const": false
+                }
+              }
+            }
+          },
+          "summary": {
+            "properties": {
+              "pass": {
+                "const": 0
+              },
+              "pass_fail_closed": {
+                "const": 0
+              },
+              "fail": {
+                "const": 0
+              },
+              "blocked": {
+                "const": 42
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_scope": {
+            "enum": [
+              "KATY_GUEST_DESTRUCTIVE",
+              "KATY_VM_CONTROLLER_DESTRUCTIVE"
+            ]
+          }
+        },
+        "required": [
+          "execution_scope"
+        ]
+      },
+      "then": {
+        "properties": {
+          "katy_guest_marker_verified": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_scope": {
+            "enum": [
+              "STATIC_ONLY",
+              "KATY_GUEST_NON_DESTRUCTIVE",
+              "KATY_VM_CONTROLLER_NON_DESTRUCTIVE"
+            ]
+          }
+        },
+        "required": [
+          "execution_scope"
+        ]
+      },
+      "then": {
+        "properties": {
+          "fixtures": {
+            "items": {
+              "if": {
+                "properties": {
+                  "destructive": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "destructive"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "status": {
+                    "const": "BLOCKED"
+                  },
+                  "executed": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

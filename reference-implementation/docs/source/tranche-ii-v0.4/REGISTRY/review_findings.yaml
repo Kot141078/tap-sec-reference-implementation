@@ -1,0 +1,410 @@
+version: '0.4'
+review_round: R1_R2_R3_INTEGRATED
+allowed_decisions:
+- ACCEPT
+- ACCEPT_WITH_MODIFICATION
+- REJECT_AND_REPLACE
+- REJECT
+- DEFER
+findings:
+- id: DS-R1-01
+  topic: Implementation phasing
+  decision: ACCEPT
+  severity: high
+  rationale: The catalogue needs deployable gates, but linear V1/V2/V3 alone is too coarse. Added feature- and profile-based
+    phasing.
+  patch_refs:
+  - 11_SECURITY_OBJECTIVES_AND_ASSURANCE_PROPERTIES.md
+  - REGISTRY/implementation_phasing.yaml
+- id: DS-R1-02
+  topic: L4 Gateway
+  decision: ACCEPT_WITH_MODIFICATION
+  severity: high
+  rationale: 'Observation must be separated from interpretation. A gateway cannot be assumed interpretation-free: calibration
+    and encoding are claims. Added Observation Envelope plus separate Interpretation Record and failure-domain requirements.'
+  patch_refs:
+  - 10_TEMPORAL_AI_PRESENCE_CANONICAL_MODEL.md
+  - REGISTRY/terminology.yaml
+  - REGISTRY/trust_domains.yaml
+- id: DS-R1-03
+  topic: Review Integration Protocol
+  decision: ACCEPT
+  severity: high
+  rationale: Review must produce traceable adjudication, cross-property impact analysis and blocking criteria, not a pile
+    of objections.
+  patch_refs:
+  - 14_STRUCTURED_ADVERSARIAL_REVIEW_AND_INTEGRATION_PROTOCOL.md
+  - REGISTRY/review_findings.yaml
+- id: DS-R1-04
+  topic: Runtime resolution of property conflicts
+  decision: ACCEPT
+  severity: high
+  rationale: Named conflicts require policy rules outside runtime self-discretion. Added nine machine-readable resolution
+    rules.
+  patch_refs:
+  - 11_SECURITY_OBJECTIVES_AND_ASSURANCE_PROPERTIES.md
+  - REGISTRY/property_conflicts.yaml
+- id: DS-R1-05
+  topic: STANDBY minimal active profile
+  decision: ACCEPT_WITH_MODIFICATION
+  severity: medium
+  rationale: Added STANDBY as a resource mode distinct from HIBERNATION. Rejected active-memory commits in standby; only witness,
+    sealed queue and quarantine metadata may be appended.
+  patch_refs:
+  - 10_TEMPORAL_AI_PRESENCE_CANONICAL_MODEL.md
+  - 11_SECURITY_OBJECTIVES_AND_ASSURANCE_PROPERTIES.md
+  - REGISTRY/terminology.yaml
+- id: DS-R1-06
+  topic: Metabolic Silence Attack
+  decision: ACCEPT_WITH_MODIFICATION
+  severity: high
+  rationale: The mechanism is real as a hypothesis but duplicates existing atomic cards. Represented as a cross-family composition
+    of negative-space suppression, baseline capture, protected-reserve capture and reality-channel suppression.
+  patch_refs:
+  - 13_EXTENDED_THREAT_ATLAS.md
+  - REGISTRY/composition_scenarios.yaml
+  - REGISTRY/fixture_candidates.yaml
+- id: DS-R1-07
+  topic: Formal pilot for FX-13
+  decision: ACCEPT
+  severity: high
+  rationale: A bounded formal pilot reduces the risk of indefinitely pre-normative prose. Added TLA+ model and executable
+    finite-state reference explorer.
+  patch_refs:
+  - 16_FORMALIZATION_PILOT_FX13_FAMILIAR_REPLAY.md
+  - FORMAL/FX13_FamiliarReplay.tla
+  - FORMAL/fx13_state_explorer.py
+- id: DS-R1-08
+  topic: Out-of-band witness independence
+  decision: ACCEPT_WITH_MODIFICATION
+  severity: critical
+  rationale: One differing dimension is necessary but insufficient for root/continuity claims. Added graded profiles with
+    strong dimensions and explicit disqualifiers.
+  patch_refs:
+  - 10_TEMPORAL_AI_PRESENCE_CANONICAL_MODEL.md
+  - REGISTRY/failure_domains.yaml
+- id: DS-R1-09
+  topic: Multi-ANCHOR
+  decision: ACCEPT_WITH_MODIFICATION
+  severity: high
+  rationale: Added policy-defined multi-party authority. Verifiers and L4 outcomes are not relabelled as ANCHORs; human/governed
+    authority and evidence remain distinct.
+  patch_refs:
+  - 10_TEMPORAL_AI_PRESENCE_CANONICAL_MODEL.md
+  - REGISTRY/terminology.yaml
+- id: DS-R1-10
+  topic: Transparent Fork without lineage ID
+  decision: REJECT_AND_REPLACE
+  severity: high
+  rationale: A branch that executes stateful work has already diverged causally; delayed lineage assignment creates silent-fork
+    risk. Replaced with an explicitly identified non-authoritative shadow branch with zero inherited external authority.
+  patch_refs:
+  - 10_TEMPORAL_AI_PRESENCE_CANONICAL_MODEL.md
+  - REGISTRY/terminology.yaml
+  - REGISTRY/fixture_candidates.yaml
+- id: DS-R1-11
+  topic: Terminology gaps
+  decision: ACCEPT_WITH_MODIFICATION
+  severity: medium
+  rationale: L4 and ANCHOR lineage needed explicit terms. Governed binding was already present, so that subclaim is recorded
+    as reviewer error rather than silently accepted.
+  patch_refs:
+  - REGISTRY/terminology.yaml
+  - 15_EXTERNAL_REVIEW_R1_DEEPSEEK_ADJUDICATION.md
+- id: DS-R1-12
+  topic: Closure triggers for open questions
+  decision: ACCEPT_WITH_MODIFICATION
+  severity: high
+  rationale: A fixed test count cannot close a conceptual question by itself. Added candidate resolution conditions, required
+    evidence, decision owner and reopen triggers.
+  patch_refs:
+  - REGISTRY/open_questions.yaml
+- id: INT-R1-01
+  topic: Machine-readable hard-invariant coverage
+  decision: ACCEPT
+  severity: high
+  rationale: The prose hard-invariant set lacked a registry proving negative-fixture coverage. Added one and extended fixtures
+    to close gaps.
+  patch_refs:
+  - REGISTRY/hard_invariants.yaml
+  - REGISTRY/fixture_candidates.yaml
+- id: INT-R1-02
+  topic: Asset registry referential integrity
+  decision: ACCEPT
+  severity: medium
+  rationale: Threat cards used 21 protected-asset keys while assets.yaml documented only 14 high-level assets and exposed
+    no checked key mapping. Registry and validator were expanded.
+  patch_refs:
+  - REGISTRY/assets.yaml
+  - TOOLS/validate_bundle.py
+- id: INT-R1-03
+  topic: External review evidence ceiling
+  decision: ACCEPT
+  severity: high
+  rationale: A strong model review can discover defects but cannot promote claims to OBSERVED, LAB or independently attested
+    status.
+  patch_refs:
+  - 12_RESEARCH_EVIDENCE_AND_EPISTEMIC_STATUS.md
+  - 14_STRUCTURED_ADVERSARIAL_REVIEW_AND_INTEGRATION_PROTOCOL.md
+- id: INT-R1-04
+  topic: Reviewer-targeted packets
+  decision: ACCEPT
+  severity: medium
+  rationale: Role-specific questions and required counterexamples reduce generic praise and make external reviews comparable.
+  patch_refs:
+  - REVIEW_PACKETS/
+- id: DS-R2-01
+  topic: Metabolic Calibration Protocol
+  decision: ACCEPT_WITH_MODIFICATION
+  severity: HIGH
+  rationale: Formula without calibration and sensitivity checks creates false precision; v0.3 adds provisional synthetic profiles
+    without field-validity claims.
+  patch_refs:
+  - 17_METABOLIC_CALIBRATION_AND_REALITY_DEBT_PROTOCOL.md
+  - CALIBRATION/
+  - TOOLS/calibrate_metabolic_cost.py
+- id: DS-R2-02
+  topic: Reality Debt Cap
+  decision: ACCEPT_WITH_MODIFICATION
+  severity: HIGH
+  rationale: Concrete caps are needed, but a single scalar cannot hide a critical unresolved decision and automatic hibernation
+    can be unsafe.
+  patch_refs:
+  - 17_METABOLIC_CALIBRATION_AND_REALITY_DEBT_PROTOCOL.md
+  - REGISTRY/reality_debt_caps.yaml
+- id: DS-R2-03
+  topic: Hard invariant coverage matrix
+  decision: ACCEPT
+  severity: MEDIUM
+  rationale: Negative fixtures already existed in the invariant registry; an explicit crosswalk improves machine verification
+    and refactoring safety.
+  patch_refs:
+  - REGISTRY/hard_invariant_coverage.yaml
+  - REGISTRY/hard_invariant_coverage.csv
+- id: DS-R2-04
+  topic: Witness Independence Verification Checklist
+  decision: ACCEPT
+  severity: HIGH
+  rationale: Declared channel separation is insufficient without failure-domain fields, disqualifiers and an executable check.
+  patch_refs:
+  - 18_WITNESS_INDEPENDENCE_MULTI_ANCHOR_AND_SHADOW_TERMINATION.md
+  - REGISTRY/witness_independence_checklist.yaml
+  - TOOLS/verify_failure_domains.py
+- id: DS-R2-05
+  topic: Multi-ANCHOR Conflict Resolution
+  decision: ACCEPT_WITH_MODIFICATION
+  severity: HIGH
+  rationale: Conflict must fail closed, but STANDBY is conditional on physical safety; the invariant is no authority expansion.
+  patch_refs:
+  - 18_WITNESS_INDEPENDENCE_MULTI_ANCHOR_AND_SHADOW_TERMINATION.md
+  - REGISTRY/multi_anchor_conflict_rules.yaml
+- id: DS-R2-06
+  topic: Shadow Branch Termination Protocol
+  decision: ACCEPT
+  severity: HIGH
+  rationale: Stopping a process does not dispose of caches, queues, delegated agents or provider state.
+  patch_refs:
+  - 18_WITNESS_INDEPENDENCE_MULTI_ANCHOR_AND_SHADOW_TERMINATION.md
+  - REGISTRY/shadow_branch_termination.yaml
+- id: DS-R2-07
+  topic: Execute TLC for FX-13
+  decision: DEFER
+  severity: HIGH
+  rationale: Java is present, but the pinned tla2tools binary is unavailable in the isolated runtime; the package records
+    the blocked attempt and exact runner instead of fabricating a result.
+  patch_refs:
+  - 16_FORMALIZATION_PILOT_FX13_FAMILIAR_REPLAY.md
+  - FORMAL/run_tlc_fx13.sh
+  - FORMAL/tlc_execution_attempt.json
+- id: DS-R2-08
+  topic: Blind submission mechanism
+  decision: ACCEPT_WITH_MODIFICATION
+  severity: MEDIUM
+  rationale: Commit-before-reveal and AEAD sealing reduce early influence and tampering, but do not prove epistemic independence.
+  patch_refs:
+  - 14_STRUCTURED_ADVERSARIAL_REVIEW_AND_INTEGRATION_PROTOCOL.md
+  - REGISTRY/review_submission_protocol.yaml
+  - TOOLS/review_seal.py
+- id: DS-R2-09
+  topic: Open questions roadmap binding
+  decision: ACCEPT
+  severity: MEDIUM
+  rationale: Closure criteria need target tranche, release gate and blocking scope to avoid permanent research debt.
+  patch_refs:
+  - REGISTRY/open_questions.yaml
+- id: DS-R2-10
+  topic: Disclosure checks on reviewer output
+  decision: ACCEPT
+  severity: HIGH
+  rationale: Reviewer output is an ingress and publication path; it requires classification, heuristic scanning and mandatory
+    manual review.
+  patch_refs:
+  - 14_STRUCTURED_ADVERSARIAL_REVIEW_AND_INTEGRATION_PROTOCOL.md
+  - REGISTRY/review_disclosure_rules.yaml
+  - TOOLS/check_review_disclosure.py
+- id: INT-V03-01
+  topic: Calibration instability is evidence
+  decision: ACCEPT
+  severity: HIGH
+  rationale: If small admissible weight changes flip a decision, the metric is not decision-grade and must fail toward HOLD
+    or a bounded canary.
+  patch_refs:
+  - 17_METABOLIC_CALIBRATION_AND_REALITY_DEBT_PROTOCOL.md
+  - REGISTRY/hard_invariants.yaml
+- id: INT-V03-02
+  topic: Critical Reality Debt cannot hide in aggregate
+  decision: ACCEPT
+  severity: HIGH
+  rationale: A single unresolved critical decision needs an age/count guard independent of total RDU.
+  patch_refs:
+  - REGISTRY/reality_debt_caps.yaml
+  - REGISTRY/hard_invariants.yaml
+- id: INT-V03-03
+  topic: Cryptographic blind review is not independence
+  decision: ACCEPT
+  severity: MEDIUM
+  rationale: A sealed response can remain correlated by model, provider, source packet or reviewer coordination.
+  patch_refs:
+  - 14_STRUCTURED_ADVERSARIAL_REVIEW_AND_INTEGRATION_PROTOCOL.md
+  - 12_RESEARCH_EVIDENCE_AND_EPISTEMIC_STATUS.md
+- id: INT-V03-04
+  topic: Deletion claim bounded by substrate evidence
+  decision: ACCEPT
+  severity: HIGH
+  rationale: Revocation or inaccessibility cannot be represented as verified physical erasure of provider-side state.
+  patch_refs:
+  - 18_WITNESS_INDEPENDENCE_MULTI_ANCHOR_AND_SHADOW_TERMINATION.md
+  - REGISTRY/shadow_branch_termination.yaml
+- id: INT-V03-05
+  topic: Stored PASS is not current execution evidence
+  decision: ACCEPT
+  severity: HIGH
+  rationale: A schema change caused the shadow-termination checker to fail while a previously saved PASS file still existed.
+    Release QA must execute checkers rather than trust result-file presence.
+  patch_refs:
+  - TOOLS/run_reference_checks.py
+  - TOOLS/validate_bundle.py
+  - REGISTRY/shadow_branch_termination.yaml
+  - REFERENCE_CHECKS.json
+- id: DS-R3-01
+  topic: Complete threat-to-implementation map
+  decision: ACCEPT
+  severity: HIGH
+  rationale: Added explicit profile, control, trust-kernel, invariant, fixture, evidence-floor and release-gate mapping for
+    every threat.
+  patch_refs:
+  - REGISTRY/threat_implementation_map.yaml
+  - REGISTRY/threat_implementation_map.csv
+- id: DS-R3-02
+  topic: Rationale and roadmap for provisional MC and Reality Debt values
+  decision: ACCEPT_WITH_MODIFICATION
+  severity: HIGH
+  rationale: Provisional values remain synthetic; v0.4 adds profile classes, calibration roadmap and an owned-node partial
+    measurement without relabelling CPU as Joules.
+  patch_refs:
+  - 21_NODE_CALIBRATION_AND_TRANSFER_GOVERNANCE.md
+  - REGISTRY/calibration_roadmap.yaml
+  - CALIBRATION/node_calibration_record.json
+- id: DS-R3-03
+  topic: TLC execution or exact reproducibility
+  decision: DEFER_ENVIRONMENT_BLOCKED
+  severity: HIGH
+  rationale: Pinned binary could not be obtained in the isolated runtime. Exact release, checksum, commands, spec/config hashes
+    and blocked execution record are retained; no TLC PASS is claimed.
+  patch_refs:
+  - 23_RELEASE_EVIDENCE_BINDING_AND_FORMAL_EXECUTION.md
+  - FORMAL/TLC_REPRODUCIBILITY.md
+  - FORMAL/tlc_gate_result.json
+- id: DS-R3-04
+  topic: Bind current checker execution to exact release
+  decision: ACCEPT
+  severity: CRITICAL
+  rationale: Release evidence now binds checker source, registry inputs, environment and result hashes; manifest and external
+    release root bind the package.
+  patch_refs:
+  - REGISTRY/normative_readiness_gates.yaml
+  - RELEASE_EVIDENCE.json
+  - TOOLS/bind_release_evidence.py
+- id: DS-R3-05
+  topic: Reviewer dependency declaration
+  decision: ACCEPT
+  severity: HIGH
+  rationale: A machine-checkable declaration schema and fail-closed independence rule were added.
+  patch_refs:
+  - REGISTRY/reviewer_dependency_requirements.yaml
+  - SCHEMAS/reviewer_dependency_declaration.schema.json
+- id: DS-R3-06
+  topic: Provider-side residual-state verification
+  decision: ACCEPT_WITH_MODIFICATION
+  severity: HIGH
+  rationale: A bounded owned-scope protocol distinguishes verified inaccessibility, provider attestation, local unreachability,
+    residual quarantine and unknown; physical erasure is never inferred.
+  patch_refs:
+  - 22_ZONE0_EMERGENCY_AND_PROVIDER_RESIDUAL_STATE.md
+  - REGISTRY/provider_residual_state_protocol.yaml
+- id: DS-R3-07
+  topic: Zone 0 emergency policy for Multi-ANCHOR conflict
+  decision: ACCEPT
+  severity: CRITICAL
+  rationale: Decision-class-specific restrictive policies are predeclared and runtime-immutable; emergency authority cannot
+    create permanent authority.
+  patch_refs:
+  - 22_ZONE0_EMERGENCY_AND_PROVIDER_RESIDUAL_STATE.md
+  - REGISTRY/zone0_emergency_policies.yaml
+- id: DS-R3-08
+  topic: Field/node calibration
+  decision: ACCEPT_WITH_MODIFICATION
+  severity: HIGH
+  rationale: v0.4 executes partial owned-node calibration for latency, CPU and verified goodput; direct energy remains UNKNOWN
+    because no energy sensor is exposed.
+  patch_refs:
+  - 21_NODE_CALIBRATION_AND_TRANSFER_GOVERNANCE.md
+  - TOOLS/run_node_calibration.py
+- id: DS-R3-09
+  topic: Structured review by real experts
+  decision: DEFER_TO_NEXT_GATE
+  severity: CRITICAL
+  rationale: Human formal-methods, SRE/security-operations and human-factors/privacy reviews remain mandatory before normative-candidate
+    status.
+  patch_refs:
+  - REGISTRY/normative_readiness_gates.yaml
+  - REVIEW_PACKETS/00_COMMON_INSTRUCTIONS.md
+- id: DS-R3-10
+  topic: Explicit non-production status
+  decision: ACCEPT
+  severity: HIGH
+  rationale: All v0.4 entry points state pre-normative, not production-ready, and blocked normative gates.
+  patch_refs:
+  - TRANCHE_II_PACKAGE_INDEX.md
+  - QA_REPORT.md
+  - RELEASE_NOTES.md
+- id: INT-V04-01
+  topic: Absent energy sensor is UNKNOWN, not zero Joules
+  decision: ACCEPT
+  severity: CRITICAL
+  rationale: The first node-calibration run treated an empty energy-sensor list as a valid zero reading. This could falsely
+    lower Metabolic Cost and permit unsafe decisions. The reader now returns UNKNOWN when no direct sensor exists, and FX-88
+    preserves the regression.
+  patch_refs:
+  - TOOLS/run_node_calibration.py
+  - CALIBRATION/node_calibration_record.json
+  - 21_NODE_CALIBRATION_AND_TRANSFER_GOVERNANCE.md
+  - REGISTRY/fixture_candidates.yaml
+sources:
+- reviewer_claimed: DeepSeek
+  source_file: REVIEW_SOURCE/DEEPSEEK_REVIEW_R1.md
+  sha256: cf8b95c18a32f6e52f1bb0c2156458ebe4495529d0e05a0d09ed368d005ce84c
+  evidence_class: E1
+  independence_note: Useful external model critique; not independent validation of architectural truth.
+- reviewer_claimed: DeepSeek
+  source_file: REVIEW_SOURCE/DEEPSEEK_REVIEW_R2.md
+  sha256: 4d8791ce336b07ff77a24329cd3a921f7198cbd9583211fcd71f66ea988a9db9
+  evidence_class: E1
+  independence_note: Correlated with R1 by reviewer/provider domain and prior-review visibility; not a second independent
+    vote.
+- reviewer_claimed: DeepSeek
+  source_file: REVIEW_SOURCE/DEEPSEEK_REVIEW_R3.md
+  sha256: 9164261594ab98a22b59e806f2cece51b7e3a5ae70709f3b2930201cf8461d26
+  evidence_class: E1
+  independence_note: Third correlated review in the same claimed provider/reviewer lineage; prior package and reviews visible;
+    useful critique, not independent validation.

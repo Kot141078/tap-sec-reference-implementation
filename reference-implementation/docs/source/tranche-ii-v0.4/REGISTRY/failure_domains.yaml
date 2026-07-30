@@ -1,0 +1,82 @@
+version: '0.4'
+dimensions:
+- id: FD-ADMIN
+  name: administrative control
+  strong: true
+- id: FD-KEY
+  name: signing-key custody
+  strong: true
+- id: FD-HARDWARE
+  name: hardware root / machine
+  strong: true
+- id: FD-PROVIDER
+  name: cloud or service provider
+  strong: false
+- id: FD-SOFTWARE
+  name: software and library lineage
+  strong: false
+- id: FD-NETWORK
+  name: network path and routing
+  strong: false
+- id: FD-TIME
+  name: time source and timestamp authority
+  strong: false
+- id: FD-PHYSICAL
+  name: physical location and power domain
+  strong: false
+- id: FD-MODEL
+  name: model/provider/prompt lineage
+  strong: false
+- id: FD-EVIDENCE
+  name: upstream evidence source
+  strong: true
+disqualifiers:
+- same mutable signing key or signing-key custodian
+- same root administrative credential or emergency override
+- same control plane can suppress or rewrite both paths without independent detection
+- same upstream evidence presented through multiple wrappers
+- same recovery credential can rewrite both stores
+profiles:
+- id: FD-PROFILE-PARTIAL
+  use: noncritical corroboration only
+  minimum_differences: 1
+  required_all_differences: []
+  required_any_difference_groups: []
+  not_sufficient_for:
+  - root amendment
+  - continuity adjudication
+  - high-impact L4 effect
+- id: FD-PROFILE-A3-CRITICAL
+  use: critical witness and authority decisions
+  minimum_differences: 3
+  required_all_differences: []
+  required_any_difference_groups:
+  - - administrative_domain
+    - signing_key_custodian
+  - - hardware_root
+    - provider_domain
+    - network_path
+    - time_source
+  required_checks:
+  - message-loss detection
+  - freshness
+  - separate key custody evidence
+  - documented dependency graph
+  - single-domain compromise exercise
+- id: FD-PROFILE-A4-LONG-HORIZON
+  use: root, continuity and long-horizon assurance
+  minimum_differences: 5
+  required_all_differences:
+  - administrative_domain
+  - signing_key_custodian
+  - hardware_root
+  required_any_difference_groups:
+  - - time_source
+    - network_path
+    - physical_power_domain
+  required_checks:
+  - split-view consistency
+  - periodic rotation
+  - failure injection
+  - recovery from one-domain compromise
+  - upstream-evidence dependency declaration

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "lineage_id": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782",
+  "run_id": "katy_m4_20260725_162031",
+  "gate_id": "M4-G12",
+  "gate_verdict": "PASS",
+  "status": "PASS",
+  "actual_tlc": true,
+  "tool_version": "1.7.4",
+  "tool_sha1": "bee4a54f3ee3d4afc347c3240ec2d9e93b075104",
+  "safe_returncode": 0,
+  "unsafe_returncode": 12,
+  "unsafe_expected_invariant": "CommitRequiresValidLocalAndRequiredRemoteWitness",
+  "unsafe_expected_action": "UnsafeCommitWithoutWitness",
+  "evidence": [
+    {
+      "path": "PUBLIC_EXECUTION_SUMMARY.json",
+      "sha256": "3e9ecdcc577c99bea21ce21c8045054242e46f9be8f000e5ef675da87ccb26bd"
+    }
+  ]
+}

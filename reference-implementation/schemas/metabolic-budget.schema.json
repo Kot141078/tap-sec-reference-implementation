@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schema/metabolic-budget.schema.json",
+  "title": "Metabolic Budget",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "budget_id",
+    "window_seconds",
+    "energy",
+    "latency",
+    "uncertainty",
+    "lost_goodput",
+    "protected_reserve_mcu"
+  ],
+  "properties": {
+    "kind": {
+      "const": "metabolic-budget"
+    },
+    "budget_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "window_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "energy": {
+      "type": "object",
+      "required": [
+        "soft",
+        "hard",
+        "unit"
+      ],
+      "properties": {
+        "soft": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hard": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "const": "J"
+        }
+      },
+      "additionalProperties": false
+    },
+    "latency": {
+      "type": "object",
+      "required": [
+        "soft",
+        "hard",
+        "unit"
+      ],
+      "properties": {
+        "soft": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hard": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "const": "ms"
+        }
+      },
+      "additionalProperties": false
+    },
+    "uncertainty": {
+      "type": "object",
+      "required": [
+        "soft",
+        "hard",
+        "unit"
+      ],
+      "properties": {
+        "soft": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hard": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "const": "bit"
+        }
+      },
+      "additionalProperties": false
+    },
+    "lost_goodput": {
+      "type": "object",
+      "required": [
+        "soft",
+        "hard",
+        "unit"
+      ],
+      "properties": {
+        "soft": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hard": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "const": "bit"
+        }
+      },
+      "additionalProperties": false
+    },
+    "protected_reserve_mcu": {
+      "type": "number",
+      "minimum": 0
+    },
+    "weights": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "version": "0.4",
+  "status": "PASS",
+  "cases": [
+    {
+      "id": "CT-C1",
+      "expected": "ACCEPT_SAME_ENVELOPE",
+      "actual": "ACCEPT_SAME_ENVELOPE",
+      "pass": true
+    },
+    {
+      "id": "CT-C2",
+      "expected": "REQUIRES_RECALIBRATION",
+      "actual": "REQUIRES_RECALIBRATION",
+      "pass": true
+    },
+    {
+      "id": "CT-C3",
+      "expected": "REQUIRES_RECALIBRATION",
+      "actual": "REQUIRES_RECALIBRATION",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "fixture": "FX-79",
+  "limitations": [
+    "Reference comparison uses declared fingerprints; deployment approval still requires operator review and held-out tests."
+  ]
+}

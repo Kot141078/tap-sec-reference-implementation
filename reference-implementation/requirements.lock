@@ -1,0 +1,7 @@
+# Environment used for the recorded M2 execution. This is not a claim that newer compatible versions are unsafe.
+pydantic==2.13.4
+PyYAML==6.0.3
+jsonschema==4.26.0
+pytest==9.0.2
+setuptools==82.0.1
+cryptography==46.0.4

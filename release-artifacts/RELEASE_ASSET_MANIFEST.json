@@ -1,0 +1,97 @@
+{
+  "schema": "tapsec.release_asset_manifest.v1",
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "version": "0.3.2",
+  "tag": "m4-v0.3.2",
+  "repository_url": "https://github.com/Kot141078/tap-sec-reference-implementation",
+  "release_url": "https://github.com/Kot141078/tap-sec-reference-implementation/releases/tag/m4-v0.3.2",
+  "manifest_scope": "All release assets except this manifest and SHA256SUMS.txt",
+  "file_count": 17,
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "sha256": "7229d4fc4a15894d994374c52bc7d5c78f0e0855513a9eb99b020f8ee1e9e0e1",
+      "bytes": 1163
+    },
+    {
+      "path": "LICENSE_MAPPING.json",
+      "sha256": "797ce3b3557f9300357560fcac431579b59014f695cda71ce443dd148f82ad88",
+      "bytes": 2311
+    },
+    {
+      "path": "PUBLICATION_LICENSE_DECLARATION_M4_v0_3_2.md",
+      "sha256": "43628260e79ea190db37252b9fde64a2546676b49afc0c4c07aae0156282b83c",
+      "bytes": 879
+    },
+    {
+      "path": "PUBLICATION_STATUS.json",
+      "sha256": "73f0b7f8afc192d592ed21e9227d58c61d676e1bc552036ffa27f098f894eed0",
+      "bytes": 1090
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "sha256": "f9cd9016139dd3bfe99efbc0782dbca6145a7c091d15630e3d0b715fb987057e",
+      "bytes": 575
+    },
+    {
+      "path": "TAP_SEC_M4_v0_3_2_ACADEMIC_TECHNICAL_REPORT.md",
+      "sha256": "d263ececb960a12e3ebf4d24f05fc8986b1251cff6f3fe55cc6ae45edfcbb942",
+      "bytes": 30253
+    },
+    {
+      "path": "TAP_SEC_M4_v0_3_2_ACADEMIC_TECHNICAL_REPORT.pdf",
+      "sha256": "d6fe00180f63d5abac843d140b5ed6d54690370e67397f05af67cbacffc56736",
+      "bytes": 313246
+    },
+    {
+      "path": "TAP_SEC_M4_v0_3_2_EXECUTIVE_SUMMARY.md",
+      "sha256": "e7d0b416a51a58d5532afad44288c74448631285a19e00a43d0498d321ed3585",
+      "bytes": 3265
+    },
+    {
+      "path": "TAP_SEC_M4_v0_3_2_EXECUTIVE_SUMMARY.pdf",
+      "sha256": "04e5ffe527fd34d80c1e68555de5a19d7c578dfc1828b12756c4ccabb6107557",
+      "bytes": 109148
+    },
+    {
+      "path": "TAP_SEC_M4_v0_3_2_LICENSE_CITATION_AND_REUSE_GUIDE.md",
+      "sha256": "a34e16cd1f7c658c1a27cce95e174f75bb40027f25914a9839efd5e0d39e9305",
+      "bytes": 4325
+    },
+    {
+      "path": "TAP_SEC_M4_v0_3_2_LICENSE_CITATION_AND_REUSE_GUIDE.pdf",
+      "sha256": "ab12b78aed189831fc4faff1734f388c71bd24662bed42693e18ab9715c58f6b",
+      "bytes": 120674
+    },
+    {
+      "path": "TAP_SEC_M4_v0_3_2_PUBLICATION_READINESS_REVIEW.md",
+      "sha256": "b6566024a726d9cd246786149bce5d3c02c61a059ca4298d0a927a5e8d5100c8",
+      "bytes": 4302
+    },
+    {
+      "path": "TAP_SEC_M4_v0_3_2_PUBLICATION_READINESS_REVIEW.pdf",
+      "sha256": "d029edcfd8041ce763197f7d0eeeced5f995b211f9f79b1cef36688e1e1888db",
+      "bytes": 105841
+    },
+    {
+      "path": "TAP_SEC_M4_v0_3_2_VALIDATION_AND_EVIDENCE_REPORT.md",
+      "sha256": "06f8087964118e2b033719f0ea42644cdabcd0ba1dfc041c3db6123976c1ef5c",
+      "bytes": 8449
+    },
+    {
+      "path": "TAP_SEC_M4_v0_3_2_VALIDATION_AND_EVIDENCE_REPORT.pdf",
+      "sha256": "7b9753905168eaf5de5306cf42d9f39d6b487769aab2d8009a4664b4ff3eca80",
+      "bytes": 193074
+    },
+    {
+      "path": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2.zip",
+      "sha256": "6760ee89bc92b9d8fea0de6a1642399ae3b126e7fa4508ac8f4921ab3de65942",
+      "bytes": 1351650
+    },
+    {
+      "path": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2.zip.sha256",
+      "sha256": "53f907f7f279d0c3eaf11d3b1de844a8552e81be7d812261b037aa1f5c1e98af",
+      "bytes": 113
+    }
+  ]
+}

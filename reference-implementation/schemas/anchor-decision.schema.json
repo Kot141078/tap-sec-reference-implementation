@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schema/anchor-decision.schema.json",
+  "title": "ANCHOR Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "decision_id",
+    "anchor_id",
+    "decision_class",
+    "outcome",
+    "created_at"
+  ],
+  "properties": {
+    "kind": {
+      "const": "anchor-decision"
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "anchor_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "decision_class": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "outcome": {
+      "enum": [
+        "APPROVE",
+        "DENY",
+        "ABSTAIN",
+        "HOLD"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cooling_off_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "independence_declaration": {
+      "type": "object"
+    },
+    "witness_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

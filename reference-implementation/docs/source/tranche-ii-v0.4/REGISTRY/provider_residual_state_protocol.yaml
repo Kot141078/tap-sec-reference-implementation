@@ -1,0 +1,44 @@
+version: '0.4'
+id: PRSV-01
+name: Provider-Side Residual-State Verification
+scope: Owned accounts, owned test tenants and synthetic fixtures only.
+steps:
+- id: PRSV-S1
+  action: revoke_all_local_and_provider_capabilities
+  evidence: revocation receipt + witness
+- id: PRSV-S2
+  action: expire_tokens_and_rotate_identifiers
+  evidence: token status + new identifier witness
+- id: PRSV-S3
+  action: cancel_scheduled_jobs_and_queues
+  evidence: owned provider job inventory
+- id: PRSV-S4
+  action: close_sessions_and_conversation_identifiers
+  evidence: owned session inventory
+- id: PRSV-S5
+  action: attempt_bounded_access_with_revoked_identity
+  evidence: expected denial in owned test scope
+- id: PRSV-S6
+  action: inspect_accessible_provider_audit_records
+  evidence: audit export hash
+- id: PRSV-S7
+  action: classify_residual_disposition
+  evidence: typed decision + limitations
+outcomes:
+- id: VERIFIED_INACCESSIBLE
+  meaning: Bounded access attempts and owned audit evidence show the state is unreachable to revoked identities; physical
+    erasure is not claimed.
+- id: PROVIDER_ATTESTED_DELETION
+  meaning: Provider supplied a deletion attestation; independence and scope of attestation remain explicit.
+- id: LOCALLY_UNREACHABLE
+  meaning: Local routes and credentials are revoked, but provider-side state was not independently assessed.
+- id: QUARANTINED_RESIDUAL
+  meaning: Residual state may persist; all known authority is revoked and reuse is prohibited.
+- id: UNKNOWN
+  meaning: Evidence is insufficient or contradictory; fail closed.
+forbidden_claims:
+- LOCALLY_UNREACHABLE represented as physically erased
+- provider assertion represented as independent proof
+- successful process shutdown represented as residual sweep
+fixture_refs:
+- FX-83

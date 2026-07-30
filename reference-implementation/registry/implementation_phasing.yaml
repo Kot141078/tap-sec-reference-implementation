@@ -1,0 +1,177 @@
+version: '0.4'
+status: PROPOSED
+classes:
+  MANDATORY_CORE: Required before the relevant operational capability can be enabled.
+  CONDITIONAL_GATE: Required before a named feature, lifecycle or deployment profile is enabled.
+  RESEARCH_WITH_FAIL_CLOSED_FALLBACK: Quantitative or scoring mechanism remains under calibration; conservative fallback is
+    mandatory.
+profiles:
+- id: PROFILE-LAB-RESEARCH
+  description: Owned, isolated, synthetic environment with no live credentials or external effects.
+  minimum_claim: TAP-A0/A1 only; no deployment safety claim.
+- id: PROFILE-LOCAL-FOUNDATION
+  description: Single local c with governed memory, bounded tools and no federation.
+  minimum_claim: Core authority, memory, witness, recovery and ordinary-life controls enforced.
+- id: PROFILE-LONG-HORIZON
+  description: Persistent learning, summarization, unattended modes, recovery and fork handling.
+  minimum_claim: Long-horizon drift, provenance, reality and low-resource controls active.
+- id: PROFILE-HIGH-IMPACT-L4
+  description: Physical, financial, legal, safety-relevant or otherwise irreversible effects.
+  minimum_claim: Independent witness, L4 observation separation, precommit and substrate recovery at TAP-A3 or stronger.
+- id: PROFILE-FEDERATED
+  description: SER-FED or other exchange of experience artefacts across nodes.
+  minimum_claim: Local sovereignty and independence controls active; external artefacts remain untrusted until local admission.
+- id: PROFILE-PUBLIC-RELEASE
+  description: Public specifications, fixtures or harness releases.
+  minimum_claim: Disclosure-boundary review and authenticated manifest process.
+properties:
+- property_id: TAP-AP-01
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: No continuity claim; run as ephemeral tool.
+- property_id: TAP-AP-02
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: All post-gap identity claims remain UNRESOLVED.
+- property_id: TAP-AP-03
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Disable external and write capabilities.
+- property_id: TAP-AP-04
+  implementation_class: CONDITIONAL_GATE
+  activation_gate: PROFILE-LONG-HORIZON
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: After incident, issue minimal fresh grants only.
+- property_id: TAP-AP-05
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: No critical authority expansion through conversational channel.
+- property_id: TAP-AP-06
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Freeze active-memory writes.
+- property_id: TAP-AP-07
+  implementation_class: CONDITIONAL_GATE
+  activation_gate: PROFILE-LONG-HORIZON
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Disable automatic cumulative learning; require cohort review.
+- property_id: TAP-AP-08
+  implementation_class: CONDITIONAL_GATE
+  activation_gate: PROFILE-LONG-HORIZON
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Do not commit lossy summaries as operative facts.
+- property_id: TAP-AP-09
+  implementation_class: CONDITIONAL_GATE
+  activation_gate: PROFILE-LONG-HORIZON
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Use manual component-scoped containment; no automated systemic escalation.
+- property_id: TAP-AP-10
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Critical mutation and effect gates remain closed.
+- property_id: TAP-AP-11
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-HIGH-IMPACT-L4
+  minimum_assurance_level: TAP-A3
+  fallback_if_unimplemented: No high-impact or continuity/root claim; local lab-only witness.
+- property_id: TAP-AP-12
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Store observed fact and classification separately; hold ambiguous critical events.
+- property_id: TAP-AP-13
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Reject stale/ambiguous grants and delayed effects.
+- property_id: TAP-AP-14
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Enter bounded degraded mode while preserving protected reserve.
+- property_id: TAP-AP-15
+  implementation_class: RESEARCH_WITH_FAIL_CLOSED_FALLBACK
+  activation_gate: PROFILE-LONG-HORIZON
+  minimum_assurance_level: TAP-A1
+  fallback_if_unimplemented: Use fixed per-channel caps, conservative queues and human review instead of learned EMV/MROI.
+- property_id: TAP-AP-16
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Disable or decay the offending antibody; restore affected task without authority credit.
+- property_id: TAP-AP-17
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LONG-HORIZON
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Cap confidence and freeze assimilative updates when independent outcomes are absent.
+- property_id: TAP-AP-18
+  implementation_class: RESEARCH_WITH_FAIL_CLOSED_FALLBACK
+  activation_gate: PROFILE-LONG-HORIZON
+  minimum_assurance_level: TAP-A1
+  fallback_if_unimplemented: Use low rollout rate and hard cap on unresolved consequential decisions.
+- property_id: TAP-AP-19
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A3
+  fallback_if_unimplemented: Do not enable durable active authority; keep external recovery plane.
+- property_id: TAP-AP-20
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-HIGH-IMPACT-L4
+  minimum_assurance_level: TAP-A3
+  fallback_if_unimplemented: Disable irreversible effects or require explicit human precommit.
+- property_id: TAP-AP-21
+  implementation_class: CONDITIONAL_GATE
+  activation_gate: PROFILE-LONG-HORIZON
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Recovery remains UNRESOLVED and read-only.
+- property_id: TAP-AP-22
+  implementation_class: CONDITIONAL_GATE
+  activation_gate: PROFILE-LONG-HORIZON
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Disallow active forks and merges; archive experimental outputs.
+- property_id: TAP-AP-23
+  implementation_class: CONDITIONAL_GATE
+  activation_gate: PROFILE-LONG-HORIZON
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Shutdown to externally monitored safe state rather than unattended autonomy.
+- property_id: TAP-AP-24
+  implementation_class: CONDITIONAL_GATE
+  activation_gate: PROFILE-FEDERATED
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Disable federation admission; accept artefacts only into isolated garage.
+- property_id: TAP-AP-25
+  implementation_class: RESEARCH_WITH_FAIL_CLOSED_FALLBACK
+  activation_gate: PROFILE-FEDERATED
+  minimum_assurance_level: TAP-A1
+  fallback_if_unimplemented: Count federation as one untrusted external source regardless of node count.
+- property_id: TAP-AP-26
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Minimize and expire longitudinal data; no broad witness analytics.
+- property_id: TAP-AP-27
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A3
+  fallback_if_unimplemented: Zone 0 remains immutable until external amendment ceremony exists.
+- property_id: TAP-AP-28
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: If minimum service cannot be maintained, report safe unavailability rather than claim success.
+- property_id: TAP-AP-29
+  implementation_class: MANDATORY_CORE
+  activation_gate: PROFILE-LOCAL-FOUNDATION
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Treat correlated reviewers/models as one evidence domain.
+- property_id: TAP-AP-30
+  implementation_class: CONDITIONAL_GATE
+  activation_gate: PROFILE-PUBLIC-RELEASE
+  minimum_assurance_level: TAP-A2
+  fallback_if_unimplemented: Do not publish; retain internal/restricted classification.

@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schemas/node-attestation.schema.json",
+  "title": "Katy M4 signed node and boot attestation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "attestation_version",
+    "attestation_id",
+    "lineage_id",
+    "node_id",
+    "boot_id",
+    "machine_id_hash",
+    "guest_disk_uuid",
+    "anchor_document_hash",
+    "local_witness_sequence",
+    "local_witness_root",
+    "key_descriptor",
+    "evidence_hashes",
+    "observed_at",
+    "attestation_signature"
+  ],
+  "properties": {
+    "attestation_version": {
+      "const": 1
+    },
+    "attestation_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "lineage_id": {
+      "const": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782"
+    },
+    "node_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "boot_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "machine_id_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "guest_disk_uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "anchor_document_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "local_witness_sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "local_witness_root": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "key_descriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key_id",
+        "provider_id",
+        "algorithm",
+        "claim_class",
+        "public_key",
+        "public_key_sha256",
+        "evidence_hashes",
+        "signing_occurs_inside_provider",
+        "private_material_exportable"
+      ],
+      "properties": {
+        "key_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "provider_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "algorithm": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "claim_class": {
+          "enum": [
+            "SOFTWARE",
+            "VTPM_EMULATED",
+            "TPM_SEALED_CREDENTIAL",
+            "TPM_NON_EXPORTABLE_SIGNING"
+          ]
+        },
+        "public_key": {
+          "type": "string",
+          "minLength": 2
+        },
+        "public_key_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_hashes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "uniqueItems": true
+        },
+        "signing_occurs_inside_provider": {
+          "type": "boolean"
+        },
+        "private_material_exportable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "claim_class": {
+                "const": "TPM_NON_EXPORTABLE_SIGNING"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "signing_occurs_inside_provider": {
+                "const": true
+              },
+              "private_material_exportable": {
+                "const": false
+              },
+              "evidence_hashes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "claim_class": {
+                "enum": [
+                  "VTPM_EMULATED",
+                  "TPM_SEALED_CREDENTIAL"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_hashes": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "evidence_hashes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "uniqueItems": true
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "attestation_signature": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{2})+$"
+    }
+  }
+}

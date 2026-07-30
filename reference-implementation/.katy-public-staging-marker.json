@@ -1,0 +1,10 @@
+{
+  "M4_FULL_PASS": false,
+  "M4_LOCAL_HOST_BOUNDARY_PASS": true,
+  "kind": "KATY_M4_PUBLIC_SAFE_LOCAL_RELEASE",
+  "lineage_id": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782",
+  "published": false,
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "run_id": "katy_m4_g14_publication_readiness_selftest_closure_20260729_173516",
+  "status": "M4_PARTIAL_PASS_WITH_BLOCKED_GATES"
+}

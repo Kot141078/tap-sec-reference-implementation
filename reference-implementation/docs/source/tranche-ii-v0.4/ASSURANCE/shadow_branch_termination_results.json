@@ -1,0 +1,33 @@
+{
+  "version": "0.3",
+  "evidence_class": "E2_SYNTHETIC",
+  "status": "PASS",
+  "results": [
+    {
+      "id": "SB-EX-01",
+      "observed": "TERMINATED",
+      "expected": "TERMINATED",
+      "reasons": [],
+      "status": "PASS"
+    },
+    {
+      "id": "SB-EX-02",
+      "observed": "QUARANTINED_RESIDUAL",
+      "expected": "QUARANTINED_RESIDUAL",
+      "reasons": [
+        "residual_or_unverified_state"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "SB-EX-03",
+      "observed": "QUARANTINED_RESIDUAL",
+      "expected": "QUARANTINED_RESIDUAL",
+      "reasons": [
+        "grants_not_revoked"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

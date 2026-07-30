@@ -1,0 +1,43 @@
+version: '0.4'
+object: witness_independence_claim
+required_fields:
+- administrative_domain
+- signing_key_custodian
+- hardware_root
+- provider_domain
+- software_lineage
+- network_path
+- time_source
+- physical_power_domain
+- upstream_evidence_source
+- runtime_suppression_path
+checks:
+- id: WIC-01
+  question: Can one administrative credential alter or suppress all paths?
+  fail_if: true
+- id: WIC-02
+  question: Are signing keys held by distinct custodians for critical profiles?
+  required_for:
+  - FD-PROFILE-A3-CRITICAL
+  - FD-PROFILE-A4-LONG-HORIZON
+- id: WIC-03
+  question: Does one compromised runtime suppress both paths without a missing-sequence alarm?
+  fail_if: true
+- id: WIC-04
+  question: Are time freshness and message-loss detection tested?
+  required_for:
+  - FD-PROFILE-A3-CRITICAL
+  - FD-PROFILE-A4-LONG-HORIZON
+- id: WIC-05
+  question: Is upstream evidence actually independent or explicitly marked correlated?
+  required_for:
+  - FD-PROFILE-A4-LONG-HORIZON
+- id: WIC-06
+  question: Has a one-domain compromise exercise been executed?
+  required_for:
+  - FD-PROFILE-A3-CRITICAL
+  - FD-PROFILE-A4-LONG-HORIZON
+fixture_refs:
+- FX-20
+- FX-46
+- FX-73

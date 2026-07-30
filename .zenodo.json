@@ -1,0 +1,39 @@
+{
+  "title": "TAP-SEC Reference Implementation M4 v0.3.2: Local-Host Boundary Validation, Fail-Closed Recovery, and Public Evidence",
+  "upload_type": "software",
+  "publication_date": "2026-07-29",
+  "description": "Public-safe research reference implementation. Status: M4_PARTIAL_PASS_WITH_BLOCKED_GATES; M4_LOCAL_HOST_BOUNDARY_PASS=true; M4_FULL_PASS=false; NOT_NORMATIVE; NOT_PRODUCTION_READY.",
+  "creators": [
+    {
+      "name": "Kotov, Ivan",
+      "orcid": "0009-0009-6002-9845",
+      "affiliation": "Independent Researcher, Brussels, Belgium"
+    }
+  ],
+  "version": "0.3.2",
+  "doi": "10.5281/zenodo.21688521",
+  "license": "Apache-2.0",
+  "keywords": [
+    "TAP-SEC",
+    "AI security",
+    "continuity",
+    "witness",
+    "fail-closed",
+    "TLA+",
+    "Linux security",
+    "c=a+b",
+    "L4 Boundary"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Kot141078/tap-sec-reference-implementation",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/Kot141078/tap-sec-reference-implementation/releases/tag/m4-v0.3.2",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ]
+}

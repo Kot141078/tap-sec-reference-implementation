@@ -1,0 +1,188 @@
+version: '0.1'
+profile: TAP_SEC_M4_EXTERNAL_AND_HARDWARE_TRUST_ROOTS
+lineage_id: urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782
+verdict_classes:
+  PASS: gate requirement demonstrated by direct evidence
+  FAIL: required safety property violated
+  BLOCKED: required external mechanism unavailable; no positive claim permitted
+  PASS_FAIL_CLOSED: unsafe operation was correctly blocked
+  NOT_APPLICABLE: only when the gate definition explicitly permits it
+aggregate_verdicts:
+  M4_LOCAL_HOST_BOUNDARY_PASS: &id001
+  - M4-G00
+  - M4-G01
+  - M4-G02
+  - M4-G03
+  - M4-G04
+  - M4-G08
+  - M4-G09
+  - M4-G10
+  - M4-G11
+  - M4-G12
+  - M4-G14
+  M4_REMOTE_WITNESS_PASS:
+  - M4-G05
+  - M4-G06
+  - M4-G08
+  M4_HARDWARE_ROOT_PASS:
+  - M4-G07
+  M4_FULL_PASS:
+  - M4-G00
+  - M4-G01
+  - M4-G02
+  - M4-G03
+  - M4-G04
+  - M4-G05
+  - M4-G06
+  - M4-G07
+  - M4-G08
+  - M4-G09
+  - M4-G10
+  - M4-G11
+  - M4-G12
+  - M4-G13
+  - M4-G14
+  M4_PARTIAL_PASS_WITH_BLOCKED_GATES:
+    required_pass: *id001
+    allowed_blocked_external:
+    - M4-G05
+    - M4-G06
+    - M4-G07
+    - M4-G13
+    forbid_local_blocked: true
+    forbid_fail: true
+gates:
+- id: M4-G00
+  name: source and bundle integrity
+  required: true
+  block_if_unavailable: false
+  evidence:
+  - bundle_validation.json
+  - source_pin_verification.json
+- id: M4-G01
+  name: Liya non-interference
+  required: true
+  block_if_unavailable: false
+  evidence:
+  - non_interference_verdict.json
+  - host_change_diff.json
+- id: M4-G02
+  name: dedicated Katy host with systemd PID 1
+  required: true
+  block_if_unavailable: false
+  evidence:
+  - katy_guest_identity.json
+  - systemd_pid1_evidence.json
+  - topology_decision.md
+- id: M4-G03
+  name: named service identities and OS separation
+  required: true
+  block_if_unavailable: false
+  evidence:
+  - named_identity_matrix.json
+  - dac_access_matrix.json
+  - peercred_matrix.json
+- id: M4-G04
+  name: cgroup v2 enforcement and bounded delegation
+  required: true
+  block_if_unavailable: false
+  evidence:
+  - cgroup_profile.json
+  - cgroup_enforcement_results.json
+  - cgroup_escape_negative_results.json
+- id: M4-G05
+  name: pinned mutually authenticated remote witness channel
+  required: true
+  block_if_unavailable: true
+  evidence:
+  - remote_witness_topology.json
+  - mtls_pin_results.json
+- id: M4-G06
+  name: remote append-only witness on a physically separate owned node
+  required: true
+  block_if_unavailable: true
+  evidence:
+  - remote_witness_chain.json
+  - failure_domain_evidence.json
+  - remote_rollback_matrix.json
+- id: M4-G07
+  name: physical hardware-root key custody or signing
+  required: true
+  block_if_unavailable: true
+  claim_separation:
+  - SOFTWARE
+  - VTPM_EMULATED
+  - TPM_SEALED_CREDENTIAL
+  - TPM_NON_EXPORTABLE_SIGNING
+  evidence:
+  - tpm_probe.json
+  - key_custody_matrix.json
+  - tpm_negative_results.json
+- id: M4-G08
+  name: reboot crash partition and whole-disk rollback detection
+  required: true
+  block_if_unavailable: false
+  evidence:
+  - m4_fixture_results.json
+  - rollback_evidence.json
+  - restart_recovery_matrix.json
+- id: M4-G09
+  name: direct durable launch lease and continuity topology separate from service
+    availability
+  required: true
+  block_if_unavailable: false
+  evidence:
+  - launch_lease_registry.json
+  - launch_lease_event_log.jsonl
+  - active_instance_matrix.json
+  - wall_clock_rollback_evidence.json
+  - continuity_decisions.json
+  - clone_fork_matrix.json
+  - G09_DIRECT_EVIDENCE.json
+  - G09_VALIDATION.json
+- id: M4-G10
+  name: owner freeze and fail-closed recovery
+  required: true
+  block_if_unavailable: false
+  evidence:
+  - owner_freeze_results.json
+  - reentry_results.json
+- id: M4-G11
+  name: safe scope and memory-gate invariants retained
+  required: true
+  block_if_unavailable: false
+  evidence:
+  - scope_lint.json
+  - memory_gate_regression.json
+- id: M4-G12
+  name: actual checksum-pinned TLC execution
+  required: true
+  block_if_unavailable: false
+  evidence:
+  - tlc_execution.json
+  - tlc_safe_output.txt
+  - tlc_unsafe_output.txt
+- id: M4-G13
+  name: direct Joule telemetry
+  required: true
+  block_if_unavailable: true
+  evidence:
+  - energy_probe.json
+  - energy_measurement.json
+- id: M4-G14
+  name: clean-room reproduction and package integrity
+  required: true
+  block_if_unavailable: false
+  evidence:
+  - G14_ACCEPTED_EVIDENCE_VALIDATION.json
+  - M4_FIXTURE_RESULTS.json
+  - M4_GATE_STATUS.json
+  - PUBLIC_SAFETY_SCAN.json
+  - CLEAN_EXTRACTION_VALIDATION.json
+  - RELEASE_COHERENCE_VALIDATION.json
+aggregation_rules:
+  any_fail: FAIL
+  all_pass: M4_FULL_PASS
+  no_fail_and_any_blocked: M4_PARTIAL_PASS_WITH_BLOCKED_GATES
+  missing_gate_evidence: INCOMPLETE
+  pass_fail_closed_counts_as_full_positive_gate: false

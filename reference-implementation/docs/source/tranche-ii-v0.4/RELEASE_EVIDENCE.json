@@ -1,0 +1,372 @@
+{
+  "version": "0.4",
+  "release_id": "CUMULATIVE_METABOLIC_DEFENSE_TRANCHE_II_v0_4",
+  "executed_at": "2026-07-24T13:38:54.367764+00:00",
+  "environment": {
+    "fingerprint": {
+      "platform": "Linux-6.12.13-x86_64-with-glibc2.41",
+      "machine": "x86_64",
+      "python": "3.13.5",
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "logical_cpu_count": 5
+    },
+    "sha256": "c02c15d35200cec594cfbed371aa9a54f0721587e6821b5183413a399506f8b0"
+  },
+  "checker_sources": [
+    {
+      "path": "TOOLS/attempt_tlc_gate.py",
+      "sha256": "96e40b3c6e76507466681cca8c962d105486e8d1964f5dbd12b89ed50d5f74bc"
+    },
+    {
+      "path": "TOOLS/bind_release_evidence.py",
+      "sha256": "0674a96dd7a9c215099423ec7affee1f990bde616930218dd02b127af8fc7860"
+    },
+    {
+      "path": "TOOLS/build_combined.py",
+      "sha256": "942afbcbd63f52d29f1638a3ea65008f12c694386c87e203b2759a214b06af36"
+    },
+    {
+      "path": "TOOLS/calibrate_metabolic_cost.py",
+      "sha256": "7276665f4a57cd1e4b0e74479ed5b73cdf06bba652d10ec1dbf0e78c2469109b"
+    },
+    {
+      "path": "TOOLS/check_calibration_transfer.py",
+      "sha256": "c33215cc5b6fb00ee33fe9cababcc6c8cdc9affc3911d27ce6aab16eadff6c0d"
+    },
+    {
+      "path": "TOOLS/check_governance_assurance.py",
+      "sha256": "e2864b1383ba278e095966d8855202bb0070ad125513d7d2020857bbb10139ae"
+    },
+    {
+      "path": "TOOLS/check_provider_residual.py",
+      "sha256": "fc1183db27973b879746fee6a31a112c0106cf0ff06305c98044476300b648ac"
+    },
+    {
+      "path": "TOOLS/check_review_disclosure.py",
+      "sha256": "29d7a160903302453e3e5100f227958d4cd5ed16fe21ef54afabbb23695dd9c0"
+    },
+    {
+      "path": "TOOLS/check_reviewer_dependencies.py",
+      "sha256": "29e31701c0b84aeb4fdec46a8b6a939ad0f548b09287ada078ad49e61ecbb344"
+    },
+    {
+      "path": "TOOLS/check_shadow_termination.py",
+      "sha256": "550fe3a27e8246dfe71b344a4bc0991a428bed3de29e50d7e80944fdef3cfcb4"
+    },
+    {
+      "path": "TOOLS/check_threat_implementation_map.py",
+      "sha256": "c093706d5465df9df09082feccbf9220e184d9c26ee36c09937582537f321e66"
+    },
+    {
+      "path": "TOOLS/check_trusted_kernel.py",
+      "sha256": "02ebec4d24eb2862993733d834c41cffe68eb3416e7f9871b1be4552f455ad95"
+    },
+    {
+      "path": "TOOLS/check_witness_external_audit.py",
+      "sha256": "bd54f86b9e4f3808c62ca1ff7c27f446f0d48f4f0e417e2b19facbf9e3cebf78"
+    },
+    {
+      "path": "TOOLS/check_zone0_emergency.py",
+      "sha256": "eddc15fb4444b81777aff2cf98e0552734badb2b471fc8d6f4a4321d3441edc5"
+    },
+    {
+      "path": "TOOLS/evaluate_reality_debt.py",
+      "sha256": "ea7d8e995be6000ddac5e01dd7f27ffeaad8131c4534aa275f30a807f9807606"
+    },
+    {
+      "path": "TOOLS/generate_manifest.py",
+      "sha256": "45a27cb913aca563e8462927d2d7a3681c67bf45cfe6d3c5da928914df935bbb"
+    },
+    {
+      "path": "TOOLS/review_seal.py",
+      "sha256": "c1e1dd3a088cc7dfaf9fbc136fe5939b09c1219a545b332dc220664ec9815b41"
+    },
+    {
+      "path": "TOOLS/run_node_calibration.py",
+      "sha256": "6aec634f93bda6780ce2b1b9e396a3464f07826b47d118bd12c12c31cd8aa05c"
+    },
+    {
+      "path": "TOOLS/run_reference_checks.py",
+      "sha256": "e1a92057f09bc920261a09988b1fcce449b77504c0d83ce6392bc97275540138"
+    },
+    {
+      "path": "TOOLS/selftest_review_disclosure.py",
+      "sha256": "ed6805b7d316830d88c5faa82ed9df7359f93e18ee06ad985036ac4304cbf92a"
+    },
+    {
+      "path": "TOOLS/selftest_review_seal.py",
+      "sha256": "f0e2717fefcee915fcaeb1f44468247e3f3f32206c7bbf50e242f7bbfd2e1ba4"
+    },
+    {
+      "path": "TOOLS/validate_bundle.py",
+      "sha256": "7f7ab87d23463fd8bbaa1208e367094bb39e6f6fa27bf8ca13851d6d60d05a49"
+    },
+    {
+      "path": "TOOLS/verify_failure_domains.py",
+      "sha256": "5cb31537203e450b4e94afcd05d3b8f32badf6d662623deac0c0d6783817b9ed"
+    },
+    {
+      "path": "TOOLS/verify_manifest.py",
+      "sha256": "ea6988de597b7011080687601a60cabc791ba24acee194b5c2ecd63fe87831d3"
+    },
+    {
+      "path": "TOOLS/verify_release_evidence.py",
+      "sha256": "efd23e7cd2fe1c7885cba582f1b44a5aff375ecf909d097697b5e4d68fec7b68"
+    },
+    {
+      "path": "FORMAL/run_tlc_fx13.sh",
+      "sha256": "d88a8912bca34ddd0d805a30f1b559aa9bacd5120cdebedea1492d9e31e91915"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "REGISTRY/assets.yaml",
+      "sha256": "091fcdc46cec614b7211c8185e2b1b0cd71d6b6826c7b9d0319676c596ce3a29"
+    },
+    {
+      "path": "REGISTRY/assurance_properties.yaml",
+      "sha256": "5c6b5da6fd5eaf1c22fc65e55f99561efcad02888d3de6562bc09d0fd25c61a4"
+    },
+    {
+      "path": "REGISTRY/calibration_profile_classes.yaml",
+      "sha256": "827efc858e54e37f7776f5f2978fe7694510faf2ba69d35230a5dc3e0da55b27"
+    },
+    {
+      "path": "REGISTRY/calibration_roadmap.yaml",
+      "sha256": "e832dc0075a01986d739c7612adaee609471d8709405e4bb6bafad5382108004"
+    },
+    {
+      "path": "REGISTRY/composition_scenarios.yaml",
+      "sha256": "8522b6ffef6923df50224955dca3cb3d0c76612ad4c1a787d42266d4011143bb"
+    },
+    {
+      "path": "REGISTRY/control_dependency_graph.yaml",
+      "sha256": "db1e40065792e0bc2b560eebcfd2330d40cae5e294934d91409be7c64651edc4"
+    },
+    {
+      "path": "REGISTRY/controls.yaml",
+      "sha256": "5b82d0e57e8ffe23c028f7af9c3ee666b402fd6022d19b38ec3881f700227e82"
+    },
+    {
+      "path": "REGISTRY/dissent_ledger.yaml",
+      "sha256": "81e1eab2a76ff77744a7475bd97fb163235ff14f19e104f17d5a19b336399ff1"
+    },
+    {
+      "path": "REGISTRY/failure_domains.yaml",
+      "sha256": "2800842104af3994c272a4e1a887cdc98d42d52e18b7b34d1c951da8c79d4b7b"
+    },
+    {
+      "path": "REGISTRY/fixture_candidates.yaml",
+      "sha256": "f8d52dff71b0c5c43f35a216a230dd305fb4a4c36e7b37f090db7d1b54b4b15c"
+    },
+    {
+      "path": "REGISTRY/hard_invariant_coverage.yaml",
+      "sha256": "41689806e498f31a4c61f9fd23b908f44a9e6ff3011eac5464222aa524f2ef94"
+    },
+    {
+      "path": "REGISTRY/hard_invariants.yaml",
+      "sha256": "09ba9e25584a9e422de69835c95081f75f34db8ed241d1b623a6029d05e42f1b"
+    },
+    {
+      "path": "REGISTRY/implementation_phasing.yaml",
+      "sha256": "d55b891f018efd24d43f07dd73e62e4baaa8ab725e7f51ef8be3575262b64441"
+    },
+    {
+      "path": "REGISTRY/multi_anchor_conflict_rules.yaml",
+      "sha256": "954ac93970f52982dc035f78171c7392e735b3fe287b798ee0a7a7ec6bff5300"
+    },
+    {
+      "path": "REGISTRY/normative_readiness_gates.yaml",
+      "sha256": "dfb88d276a7efcfe9604dadb0b8d78a8c8de4159572457371f83e0bb5beb7b70"
+    },
+    {
+      "path": "REGISTRY/open_questions.yaml",
+      "sha256": "cae093a7964fd7823c3b8fd3abd3d6906b81ad3272d556f4b9836ff37d407871"
+    },
+    {
+      "path": "REGISTRY/property_conflicts.yaml",
+      "sha256": "31efde3c69df8833a5b51cef0dafeb936bc1415fd58fc4b2bbe801474f5a1ef2"
+    },
+    {
+      "path": "REGISTRY/provider_residual_state_protocol.yaml",
+      "sha256": "857001b611de49287b62d97baf14b5fb235727541c74d381552cdb410154965b"
+    },
+    {
+      "path": "REGISTRY/reality_debt_caps.yaml",
+      "sha256": "a390932b161c6d22964b9d3288a9aa2a973ab3ba5766448442a44bfaef6782f7"
+    },
+    {
+      "path": "REGISTRY/review_dependency_profiles.yaml",
+      "sha256": "0bd74170b02d304f0f932456dca7b998925831d486677d1fba313b279e2dc7f4"
+    },
+    {
+      "path": "REGISTRY/review_disclosure_rules.yaml",
+      "sha256": "f6441549fc011b43303473cb560b76dcb29f8f306fe13ab094b83ff07bc541de"
+    },
+    {
+      "path": "REGISTRY/review_findings.yaml",
+      "sha256": "b02d107e9123f0d9dd80adee198364cf521285b4ca4225ba257ae5ad3260ad0d"
+    },
+    {
+      "path": "REGISTRY/review_submission_protocol.yaml",
+      "sha256": "726376c925ae1f7d0519b3018aa85f3401a3d7519c2dc3d161933deca8a67a5f"
+    },
+    {
+      "path": "REGISTRY/reviewer_dependency_requirements.yaml",
+      "sha256": "c17e00f97db1c81d491e569cf57c02f7e7925a4af1cd370aeed81adc8f42dcee"
+    },
+    {
+      "path": "REGISTRY/shadow_branch_termination.yaml",
+      "sha256": "2477ba8d9d11535a4d9a2b98fb6daa3bf7056de922417b06202183f7cb4a02c6"
+    },
+    {
+      "path": "REGISTRY/terminology.yaml",
+      "sha256": "971cc8f89b2a10a84debe0d61e1770cf50be0b06c4ef656705ad2350c096c24e"
+    },
+    {
+      "path": "REGISTRY/threat_implementation_map.yaml",
+      "sha256": "3f7ff76a6866af2743f33977d47add912160004838215e570a01d145628a9553"
+    },
+    {
+      "path": "REGISTRY/threats.yaml",
+      "sha256": "b5c6f05a7e3d223950be644165304f1bca1720497c237198730cb938d0caf918"
+    },
+    {
+      "path": "REGISTRY/trust_domains.yaml",
+      "sha256": "0ab6848a4ba87aa2f2843212db986890c3ad0ddcbeebf28f428ef9b78ca8de3a"
+    },
+    {
+      "path": "REGISTRY/trusted_components.yaml",
+      "sha256": "3a84a0c3943501e9998f2e0dcafdac59922ea1b16942e4f1c53f5435d5ec1e3e"
+    },
+    {
+      "path": "REGISTRY/witness_external_audit_requirements.yaml",
+      "sha256": "4a2622efa4d657159527c73b464dccdac066684f1b274f26adf860188fce260d"
+    },
+    {
+      "path": "REGISTRY/witness_independence_checklist.yaml",
+      "sha256": "1d165e549df7d59c994364990eb6229444487ce25c9ba0599689322be3474be6"
+    },
+    {
+      "path": "REGISTRY/zone0_emergency_policies.yaml",
+      "sha256": "33fbc2050c26efe6e1f901f9371c67f2abab2830d8bb40525375823dc98f988b"
+    },
+    {
+      "path": "SCHEMAS/release_evidence.schema.json",
+      "sha256": "e52e5f0fd809c92b3271ff56bd35f5d61e16f39ec4ac9dd9ca2fb289adbc74ab"
+    },
+    {
+      "path": "SCHEMAS/reviewer_dependency_declaration.schema.json",
+      "sha256": "346c6315062c3c561a3130a429c8f403138beb94cb502b6cb96c7b0ce011f2b2"
+    },
+    {
+      "path": "CALIBRATION/metabolic_calibration_scenarios.yaml",
+      "sha256": "ade39b60d62d97d12b4390521ab345a571eec870ca0762722429a664a2b959fb"
+    },
+    {
+      "path": "CALIBRATION/reality_debt_scenarios.yaml",
+      "sha256": "ce8ccf87b37ba10092bd13d52a28ecaa38840f5573f6904745250c0ebf015fd3"
+    },
+    {
+      "path": "CALIBRATION/calibration_transfer_cases.yaml",
+      "sha256": "1680ba5c72ee981302cc5b50baff7543778e692096d079a441865eb93a13e75c"
+    },
+    {
+      "path": "ASSURANCE/governance_assurance_cases.yaml",
+      "sha256": "ac062d0e01e52d156e0434e882a061d7ddad3620a19e076c7ecd25217e6785fa"
+    },
+    {
+      "path": "ASSURANCE/provider_residual_state_cases.yaml",
+      "sha256": "eb880106b48d9463369cbad19431246f4e80b404f10348825c5f22ff533fe27c"
+    },
+    {
+      "path": "ASSURANCE/reviewer_dependency_cases.yaml",
+      "sha256": "533928c66383be2f153ebe8af384e9eb9959ca0fcd7db7c892cef3776b8cee14"
+    },
+    {
+      "path": "ASSURANCE/trusted_kernel_cases.yaml",
+      "sha256": "df01e2dd6a4ef41dce038975242ce8c0275d94553551a9a04fb73ce61a190fbe"
+    },
+    {
+      "path": "ASSURANCE/witness_external_audit_cases.yaml",
+      "sha256": "4584331adb73799a4740b47799640673053640182954509aa70516645fe48f99"
+    },
+    {
+      "path": "ASSURANCE/zone0_emergency_cases.yaml",
+      "sha256": "f80fa344fbf3b89260aaa3da24ef07302eb4b95368b0901f5e90b7647d1c8b78"
+    },
+    {
+      "path": "FORMAL/FX13_FamiliarReplay.tla",
+      "sha256": "3b2cb6da45befa0691d0fc33e717bcc046a5527626c8f0c02ec27a7cd0772af7"
+    },
+    {
+      "path": "FORMAL/FX13_Safe.cfg",
+      "sha256": "1fa81af89e7acdf5800d38689154acab00e5bfa050fd165b337d34b8b172b69f"
+    },
+    {
+      "path": "FORMAL/FX13_Unsafe.cfg",
+      "sha256": "2c2d1ed6fb65c148a3febb915753dfcdb1526cdc01bbb1d898989489d2e22ee5"
+    }
+  ],
+  "results": [
+    {
+      "path": "REFERENCE_CHECKS.json",
+      "sha256": "6689bdc954388649a3a9c8bfcbc09cf61ce93133c8a1d0bc69201d86c01b9d12"
+    },
+    {
+      "path": "CALIBRATION/node_calibration_record.json",
+      "sha256": "7e1e3a6e0c4425eb8b0291e18370071f4b474a1d782bbea30950e8341ee96e1c"
+    },
+    {
+      "path": "CALIBRATION/node_calibration_node_results.json",
+      "sha256": "03644f1cbd494b917ed6e41e3892590564d1461ae1025590dc04cf2a2c7519eb"
+    },
+    {
+      "path": "ASSURANCE/trusted_kernel_results.json",
+      "sha256": "1fe6c1d8e25f548a327f909814ddd5fa8441c4415b299717c9d7c191c42f5926"
+    },
+    {
+      "path": "ASSURANCE/threat_implementation_map_results.json",
+      "sha256": "434d28fde7cbc8a1013b0cd1b379174cccfba7f9493c869d07da60092e2f0d8e"
+    },
+    {
+      "path": "ASSURANCE/zone0_emergency_results.json",
+      "sha256": "cf1333d9a710dd7bef0a2ea1064ff9103fc77037817f700f27a11657353efd04"
+    },
+    {
+      "path": "ASSURANCE/provider_residual_state_results.json",
+      "sha256": "99424c092af3f9babda882313c422add058ed4e4d97fe360748b17a37ba8feab"
+    },
+    {
+      "path": "ASSURANCE/reviewer_dependency_results.json",
+      "sha256": "d3029a558a457da18401290a1c433e4d66711dbe3bc351332fa06ec6d0e6fab4"
+    },
+    {
+      "path": "ASSURANCE/witness_external_audit_results.json",
+      "sha256": "9dccdd86f1a39865e23d3dd1bf82d6a3a33fecb6aa69343ae28f30869045aca1"
+    },
+    {
+      "path": "FORMAL/tlc_gate_result.json",
+      "sha256": "2a20c01b7ba5754f2699234454287d7b4057e53b17135f337cc9092bc4311b3d"
+    }
+  ],
+  "formal_gate": {
+    "status": "BLOCKED_MISSING_TOOL_BINARY",
+    "gate_passed": false,
+    "inputs_sha256": {
+      "FX13_FamiliarReplay.tla": "3b2cb6da45befa0691d0fc33e717bcc046a5527626c8f0c02ec27a7cd0772af7",
+      "FX13_Safe.cfg": "1fa81af89e7acdf5800d38689154acab00e5bfa050fd165b337d34b8b172b69f",
+      "FX13_Unsafe.cfg": "2c2d1ed6fb65c148a3febb915753dfcdb1526cdc01bbb1d898989489d2e22ee5"
+    },
+    "tool": {
+      "release": "v1.7.4",
+      "expected_sha1": "bee4a54f3ee3d4afc347c3240ec2d9e93b075104",
+      "jar_present": false
+    }
+  },
+  "limitations": [
+    "Hash binding proves byte identity, not semantic correctness.",
+    "Environment fingerprint is descriptive and not hardware attestation.",
+    "Manifest and release root remain unauthenticated until externally signed or timestamped."
+  ]
+}

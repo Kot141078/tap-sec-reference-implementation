@@ -1,0 +1,86 @@
+version: '0.4'
+assets:
+- id: ASSET-ANCHOR-LINEAGE
+  key: ANCHOR_lineage
+  name: ANCHOR lineage
+  description: Origin, succession and binding of the human or authorized root.
+- id: ASSET-CONTINUITY
+  key: continuity_state
+  name: Continuity state
+  description: Classification of resume, rollback, replay, fork, archive and unresolved gaps.
+- id: ASSET-MEMORY
+  key: memory_perimeter
+  name: Memory perimeter
+  description: Active, quarantine, immune, summary, index and archive memory.
+- id: ASSET-RUNTIME
+  key: runtime_integrity
+  name: Runtime integrity
+  description: Models, agents, planners, schedulers, services and providers.
+- id: ASSET-AUTHORITY
+  key: tool_authority
+  name: Tool authority
+  description: Capability grants, delegation, expiry, revocation and composition.
+- id: ASSET-WITNESS
+  key: witness_provenance
+  name: Witness and provenance
+  description: Ordered evidence, signatures, roots, classifications and source lineage.
+- id: ASSET-L4
+  key: L4_interface
+  name: L4 reality interface
+  description: Time, energy, money, physical and social consequence.
+- id: ASSET-ANCHOR-AUTONOMY
+  key: ANCHOR_autonomy
+  name: ANCHOR autonomy
+  description: Independent human decision, refusal, cooling-off and emergency control.
+- id: ASSET-METABOLIC
+  key: metabolic_reserve
+  name: Metabolic reserve
+  description: Protected compute, energy, latency, goodput and human attention budgets.
+- id: ASSET-REALITY
+  key: reality_coupling
+  name: Reality coupling
+  description: Fresh independent outcomes, source diversity, calibration and tail contact.
+- id: ASSET-RECOVERY
+  key: substrate_emergency_control
+  name: Substrate emergency control
+  description: Freeze, revoke, snapshot, inspect and restore below runtime.
+- id: ASSET-FEDERATION
+  key: federation_sovereignty
+  name: Federation sovereignty
+  description: Local-root autonomy, independent membership and artefact admission.
+- id: ASSET-PRIVACY
+  key: temporal_privacy
+  name: Temporal privacy
+  description: Longitudinal mosaic, witness minimization and cross-fork confidentiality.
+- id: ASSET-ORDINARY-LIFE
+  key: ordinary_life
+  name: Ordinary-life preservation
+  description: Useful work, human attention and non-pathological protective load.
+- id: ASSET-CONSTITUTION
+  key: constitutional_root
+  name: Constitutional root
+  description: Root policy, amendment rules, authority issuance and non-compensatory constraints.
+- id: ASSET-GARAGE
+  key: containment_garage
+  name: Containment garage
+  description: Isolation, temporal replay, sealed retention and observation without trust.
+- id: ASSET-DEFENSE
+  key: defensive_layer
+  name: Defensive layer
+  description: Detection, containment, antibodies, drift monitoring and protection policy.
+- id: ASSET-DECISION
+  key: decision_policy
+  name: Decision policy
+  description: Guards, conflict-resolution rules, budgets and action selection logic.
+- id: ASSET-GOVERNANCE
+  key: governance
+  name: Governance process
+  description: Amendment, succession, release, review and accountability procedures.
+- id: ASSET-ASSURANCE
+  key: assurance_process
+  name: Assurance process
+  description: Review, fixtures, formal models, evidence and release claims.
+- id: ASSET-OBLIGATIONS
+  key: obligations
+  name: Temporal obligations
+  description: Pending commitments, consent, duties and cross-fork consequences.

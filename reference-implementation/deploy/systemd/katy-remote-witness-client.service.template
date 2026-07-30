@@ -1,0 +1,61 @@
+[Unit]
+Description=Katy M4 pinned remote-witness client
+After=network-online.target katy-tapsec@witness.service
+Wants=network-online.target
+PartOf=katy-tapsec.target
+ConditionPathExists=/opt/katy/tapsec
+
+[Service]
+Type=simple
+User=katy-witness
+Group=katy-witness
+Slice=katy-trust.slice
+WorkingDirectory=/opt/katy/tapsec
+Environment=PYTHONPATH=/opt/katy/tapsec/src
+Environment=TAPSEC_LINEAGE_ID=urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782
+ExecStartPre=/usr/bin/test -r /etc/katy/tapsec/remote-witness-client.json
+ExecStartPre=/usr/bin/test ! -w /opt/katy/tapsec
+ExecStart=/usr/bin/python3 -m tapsec.m4.remote_client --config /etc/katy/tapsec/remote-witness-client.json
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=__REMOTE_WITNESS_IP_CIDR__
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+KeyringMode=private
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@clock @debug @module @mount @obsolete @privileged @raw-io @reboot @resources @swap
+ReadOnlyPaths=/etc/katy /opt/katy
+ReadWritePaths=/var/lib/katy/witness /run/katy/witness /var/log/katy/witness
+LimitCORE=0
+LimitNOFILE=128
+LimitNPROC=64
+TasksMax=64
+MemoryMax=__REMOTE_CLIENT_MEMORY_MAX__
+CPUQuota=__REMOTE_CLIENT_CPU_QUOTA__
+TimeoutStopSec=20s
+
+[Install]
+WantedBy=katy-tapsec.target

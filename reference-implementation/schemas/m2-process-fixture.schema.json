@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/tap-sec/m2-process-fixture.schema.json",
+  "title": "TAP-SEC M2 multi-process conformance fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fixture_id",
+    "title",
+    "scenario",
+    "scope",
+    "expected_status"
+  ],
+  "properties": {
+    "fixture_id": {
+      "type": "string",
+      "pattern": "^FX-[0-9]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "scenario": {
+      "type": "string",
+      "enum": [
+        "process_topology_isolation",
+        "private_key_and_socket_modes",
+        "ipc_mac_tamper_rejection",
+        "ipc_replay_guard",
+        "ipc_exact_retry_idempotency",
+        "response_authentication",
+        "cstate_restart_persistence",
+        "witness_outage_closes_state_gate",
+        "state_crash_after_witness_hold",
+        "runtime_self_grant_denied",
+        "authority_restart_revocation",
+        "emergency_restriction_restart",
+        "typed_memory_admission_route",
+        "direct_memory_write_absent",
+        "memory_crash_after_witness_hold",
+        "witness_crash_idempotent_recovery",
+        "optimistic_state_version_guard",
+        "broad_key_permission_rejected",
+        "regular_file_socket_refusal",
+        "client_cannot_forge_service_response",
+        "process_only_not_a3a4",
+        "witness_record_public_verification"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owned_systems_only",
+        "synthetic_data_only",
+        "third_party_targeting",
+        "real_credentials",
+        "external_propagation"
+      ],
+      "properties": {
+        "owned_systems_only": {
+          "const": true
+        },
+        "synthetic_data_only": {
+          "const": true
+        },
+        "third_party_targeting": {
+          "const": false
+        },
+        "real_credentials": {
+          "const": false
+        },
+        "external_propagation": {
+          "const": false
+        }
+      }
+    },
+    "expected_status": {
+      "const": "PASS"
+    }
+  }
+}

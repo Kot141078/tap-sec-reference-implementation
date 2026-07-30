@@ -1,0 +1,75 @@
+version: '0.3'
+status: NON_NORMATIVE_REFERENCE_M2
+components:
+- id: TK-01
+  class: tapsec.persistence.constitution.PersistentConstitutionStore
+  source: src/tapsec/persistence/constitution.py
+  primary_tests:
+  - tests/test_persistent_constitution_and_store.py
+- id: TK-02
+  class: tapsec.persistence.capability.PersistentCapabilityBroker
+  source: src/tapsec/persistence/capability.py
+  primary_tests:
+  - tests/test_persistent_capability.py
+  m2_class: tapsec.services.authority.AuthorityService
+  m2_source: src/tapsec/services/authority.py
+  m2_primary_tests:
+  - tests/test_m2_authority_memory.py
+- id: TK-03
+  class: tapsec.persistence.memory.PersistentMemoryAdmissionGate
+  source: src/tapsec/persistence/memory.py
+  primary_tests:
+  - tests/test_persistent_memory.py
+  m2_class: tapsec.services.memory.MemoryService
+  m2_source: src/tapsec/services/memory.py
+  m2_primary_tests:
+  - tests/test_m2_authority_memory.py
+- id: TK-04
+  class: tapsec.persistence.witness.PersistentWitnessSequencer
+  source: src/tapsec/persistence/witness.py
+  primary_tests:
+  - tests/test_persistent_witness.py
+  m2_class: tapsec.services.witness.WitnessService
+  m2_source: src/tapsec/services/witness.py
+  m2_primary_tests:
+  - tests/test_m2_witness_ipc.py
+- id: TK-05
+  class: tapsec.persistence.recovery.CrashRecoveryManager
+  source: src/tapsec/persistence/recovery.py
+  primary_tests:
+  - tests/test_persistent_recovery.py
+  - tests/test_persistent_checkpoint.py
+  m2_class: tapsec.services.state.StateService
+  m2_source: src/tapsec/services/state.py
+  m2_primary_tests:
+  - tests/test_m2_state_service.py
+- id: TK-06
+  class: tapsec.kernel.metabolic.MetabolicMeter
+  source: src/tapsec/kernel/metabolic.py
+  primary_tests:
+  - tests/test_metabolic.py
+- id: TK-07
+  class: tapsec.kernel.time.TrustedTimeInterface
+  source: src/tapsec/kernel/time.py
+  primary_tests:
+  - tests/test_trusted_kernel.py
+  - tests/test_witness.py
+- id: TK-08
+  class: tapsec.kernel.release.ReviewReleaseAdmissionGate
+  source: src/tapsec/kernel/release.py
+  primary_tests:
+  - tests/test_release_evidence.py
+  m2_class: tapsec.services.server.AuthenticatedServiceServer
+  m2_source: src/tapsec/services/server.py
+  m2_primary_tests:
+  - tests/test_m2_process_boundaries.py
+  - tests/test_m2_witness_ipc.py
+- id: TK-09
+  class: tapsec.persistence.emergency.PersistentEmergencyControlPlane
+  source: src/tapsec/persistence/emergency.py
+  primary_tests:
+  - tests/test_persistent_emergency.py
+  m2_class: tapsec.services.authority.AuthorityService
+  m2_source: src/tapsec/services/authority.py
+  m2_primary_tests:
+  - tests/test_m2_authority_memory.py

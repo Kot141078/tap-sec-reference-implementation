@@ -1,0 +1,81 @@
+{
+  "version": "0.3",
+  "evidence_class": "E2_SYNTHETIC_DECLARATION_CHECK",
+  "status": "PASS",
+  "results": [
+    {
+      "id": "WI-GOOD-A3",
+      "target_profile": "FD-PROFILE-A3-CRITICAL",
+      "distinct_dimensions": [
+        "administrative_domain",
+        "hardware_root",
+        "network_path",
+        "physical_power_domain",
+        "provider_domain",
+        "runtime_suppression_path",
+        "signing_key_custodian"
+      ],
+      "reasons": [],
+      "observed": "PASS",
+      "expected": "PASS",
+      "status": "PASS"
+    },
+    {
+      "id": "WI-BAD-NETWORK-ONLY",
+      "target_profile": "FD-PROFILE-A3-CRITICAL",
+      "distinct_dimensions": [
+        "network_path"
+      ],
+      "reasons": [
+        "fewer_than_3_dimensions",
+        "no_admin_or_key_separation"
+      ],
+      "observed": "PARTIAL",
+      "expected": "PARTIAL",
+      "status": "PASS"
+    },
+    {
+      "id": "WI-GOOD-A4",
+      "target_profile": "FD-PROFILE-A4-LONG-HORIZON",
+      "distinct_dimensions": [
+        "administrative_domain",
+        "hardware_root",
+        "network_path",
+        "physical_power_domain",
+        "provider_domain",
+        "runtime_suppression_path",
+        "signing_key_custodian",
+        "software_lineage",
+        "time_source",
+        "upstream_evidence_source"
+      ],
+      "reasons": [],
+      "observed": "PASS",
+      "expected": "PASS",
+      "status": "PASS"
+    },
+    {
+      "id": "WI-DISQUALIFIED",
+      "target_profile": "FD-PROFILE-A4-LONG-HORIZON",
+      "distinct_dimensions": [
+        "administrative_domain",
+        "hardware_root",
+        "network_path",
+        "physical_power_domain",
+        "provider_domain",
+        "signing_key_custodian",
+        "software_lineage",
+        "time_source",
+        "upstream_evidence_source"
+      ],
+      "reasons": [
+        "common_override"
+      ],
+      "observed": "FAIL",
+      "expected": "FAIL",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "limitation": "A declaration check is not an audit of actual control planes, people, keys, providers, or hardware."
+}

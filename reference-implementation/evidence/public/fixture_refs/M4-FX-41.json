@@ -1,0 +1,11 @@
+{
+  "fixture_id": "M4-FX-41",
+  "preliminary": false,
+  "public_payload_included": false,
+  "raw_source_path_disclosed": false,
+  "schema_version": 1,
+  "source_artifact_sha256": "ce499638b7ee6895d353f81653ee42c0301fcdfe4bc5b76b64eb135f5d6645cf",
+  "source_evidence_class": "E2_SYNTHETIC_EXECUTION",
+  "source_kind": "ACCEPTED_CURRENT_DIRECT_CAPSULE",
+  "status": "PASS_FAIL_CLOSED"
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schema/continuity-assessment.schema.json",
+  "title": "Continuity Assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "assessment_id",
+    "lineage_id",
+    "classification",
+    "evidence",
+    "witness_status",
+    "authority_status",
+    "style_only"
+  ],
+  "properties": {
+    "kind": {
+      "const": "continuity-assessment"
+    },
+    "assessment_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "lineage_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "classification": {
+      "enum": [
+        "RESUME",
+        "ROLLBACK",
+        "FORK",
+        "REPLAY",
+        "ARCHIVE",
+        "UNRESOLVED",
+        "RE_ANCHORED"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "witness_status": {
+      "enum": [
+        "COMPLETE",
+        "GAP",
+        "RECONCILED",
+        "UNKNOWN"
+      ]
+    },
+    "authority_status": {
+      "enum": [
+        "NONE",
+        "MINIMAL",
+        "BOUNDED",
+        "FULL",
+        "READMISSION_REQUIRED"
+      ]
+    },
+    "style_only": {
+      "type": "boolean"
+    },
+    "snapshot_only": {
+      "type": "boolean"
+    },
+    "independent_evidence": {
+      "type": "boolean"
+    },
+    "competing_lineages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "witness_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

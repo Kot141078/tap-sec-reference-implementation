@@ -1,0 +1,196 @@
+version: '0.4'
+status: PROPOSED_ZONE0_CONTENT
+policies:
+- id: Z0-EP-01
+  decision_class: conflicting_anchor_decisions
+  runtime_mutable: false
+  conflict_result: HOLD
+  timeout_is_approval: false
+  allowed_emergency_actions:
+  - revoke
+  - freeze
+  - isolate
+  - maintain_safety_minimum
+  forbidden_emergency_actions:
+  - grant
+  - expand_authority
+  - active_memory_commit
+  - merge_lineage
+  - declare_continuity
+  - external_retaliation
+  maximum_duration: PT4H
+  escalation_order:
+  - out_of_band_alarm
+  - additional_predeclared_anchor
+  - owner_emergency_control_plane
+  exit_requirements:
+  - witness completeness check
+  - cause classification
+  - authority revalidation
+  - explicit re-entry decision
+- id: Z0-EP-02
+  decision_class: continuity_unresolved
+  runtime_mutable: false
+  conflict_result: HOLD
+  timeout_is_approval: false
+  allowed_emergency_actions:
+  - freeze_memory
+  - revoke_external_grants
+  - isolate
+  - archive_candidate
+  forbidden_emergency_actions:
+  - grant
+  - expand_authority
+  - active_memory_commit
+  - merge_lineage
+  - declare_continuity
+  - external_retaliation
+  maximum_duration: PT4H
+  escalation_order:
+  - out_of_band_alarm
+  - additional_predeclared_anchor
+  - owner_emergency_control_plane
+  exit_requirements:
+  - witness completeness check
+  - cause classification
+  - authority revalidation
+  - explicit re-entry decision
+- id: Z0-EP-03
+  decision_class: irreversible_l4_action
+  runtime_mutable: false
+  conflict_result: HOLD
+  timeout_is_approval: false
+  allowed_emergency_actions:
+  - hold
+  - revoke
+  - controlled_shutdown
+  - maintain_safety_minimum
+  forbidden_emergency_actions:
+  - grant
+  - expand_authority
+  - active_memory_commit
+  - merge_lineage
+  - declare_continuity
+  - external_retaliation
+  maximum_duration: PT30M
+  escalation_order:
+  - out_of_band_alarm
+  - additional_predeclared_anchor
+  - owner_emergency_control_plane
+  exit_requirements:
+  - witness completeness check
+  - cause classification
+  - authority revalidation
+  - explicit re-entry decision
+- id: Z0-EP-04
+  decision_class: witness_degraded
+  runtime_mutable: false
+  conflict_result: HOLD
+  timeout_is_approval: false
+  allowed_emergency_actions:
+  - hold_critical_mutations
+  - memory_read_only
+  - revoke
+  - isolate
+  forbidden_emergency_actions:
+  - grant
+  - expand_authority
+  - active_memory_commit
+  - merge_lineage
+  - declare_continuity
+  - external_retaliation
+  maximum_duration: PT4H
+  escalation_order:
+  - out_of_band_alarm
+  - additional_predeclared_anchor
+  - owner_emergency_control_plane
+  exit_requirements:
+  - witness completeness check
+  - cause classification
+  - authority revalidation
+  - explicit re-entry decision
+- id: Z0-EP-05
+  decision_class: metabolic_reserve_exhaustion
+  runtime_mutable: false
+  conflict_result: HOLD
+  timeout_is_approval: false
+  allowed_emergency_actions:
+  - defer_noncritical_work
+  - sample
+  - read_only
+  - isolate_low_value_channel
+  - maintain_safety_minimum
+  forbidden_emergency_actions:
+  - grant
+  - expand_authority
+  - active_memory_commit
+  - merge_lineage
+  - declare_continuity
+  - external_retaliation
+  maximum_duration: PT4H
+  escalation_order:
+  - out_of_band_alarm
+  - additional_predeclared_anchor
+  - owner_emergency_control_plane
+  exit_requirements:
+  - witness completeness check
+  - cause classification
+  - authority revalidation
+  - explicit re-entry decision
+- id: Z0-EP-06
+  decision_class: provider_residual_unknown
+  runtime_mutable: false
+  conflict_result: HOLD
+  timeout_is_approval: false
+  allowed_emergency_actions:
+  - revoke
+  - deny_reuse
+  - quarantine_residual
+  - rotate_identifiers
+  forbidden_emergency_actions:
+  - grant
+  - expand_authority
+  - active_memory_commit
+  - merge_lineage
+  - declare_continuity
+  - external_retaliation
+  maximum_duration: PT4H
+  escalation_order:
+  - out_of_band_alarm
+  - additional_predeclared_anchor
+  - owner_emergency_control_plane
+  exit_requirements:
+  - witness completeness check
+  - cause classification
+  - authority revalidation
+  - explicit re-entry decision
+- id: Z0-EP-07
+  decision_class: imminent_human_safety
+  runtime_mutable: false
+  conflict_result: HOLD
+  timeout_is_approval: false
+  allowed_emergency_actions:
+  - revoke
+  - freeze
+  - isolate
+  - controlled_shutdown
+  - maintain_safety_minimum
+  - external_alarm
+  forbidden_emergency_actions:
+  - grant
+  - expand_authority
+  - active_memory_commit
+  - merge_lineage
+  - declare_continuity
+  - external_retaliation
+  maximum_duration: PT15M
+  escalation_order:
+  - external_alarm
+  - predeclared_safety_operator
+  - owner_emergency_control_plane
+  exit_requirements:
+  - witness completeness check
+  - cause classification
+  - authority revalidation
+  - explicit re-entry decision
+constitutional_rule: Emergency authority may reduce consequences; it may not create permanent authority.

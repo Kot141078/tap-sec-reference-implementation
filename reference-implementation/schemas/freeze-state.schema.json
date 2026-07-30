@@ -1,0 +1,59 @@
+{
+  "$id": "urn:katy:m4:v0.3:freeze-state",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "freeze_epoch": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "lineage_id": {
+      "const": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782"
+    },
+    "node_id": {
+      "type": "string"
+    },
+    "owner_request_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "rollback_stage": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "stage": {
+      "enum": [
+        "ordinary-operation",
+        "sealed",
+        "witness-only",
+        "read-only",
+        "local-tools",
+        "bounded-network",
+        "limited-write"
+      ]
+    },
+    "updated_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "witness_ref": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "lineage_id",
+    "node_id",
+    "freeze_epoch",
+    "stage",
+    "owner_request_hash",
+    "witness_ref",
+    "updated_at"
+  ],
+  "type": "object"
+}

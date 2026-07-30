@@ -1,0 +1,57 @@
+[Unit]
+Description=Katy M4 durable critical-commit coordinator
+After=katy-tapsec.target
+Requires=katy-tapsec.target
+PartOf=katy-tapsec.target
+ConditionPathExists=/opt/katy/tapsec
+
+[Service]
+Type=simple
+User=katy-coordinator
+Group=katy-coordinator
+Slice=katy-trust.slice
+WorkingDirectory=/opt/katy/tapsec
+Environment=PYTHONPATH=/opt/katy/tapsec/src
+Environment=TAPSEC_LINEAGE_ID=urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782
+ExecStart=/usr/bin/python3 -m tapsec.m4.coordinator --journal /var/lib/katy/coordinator/journal.jsonl
+Restart=on-failure
+RestartSec=2s
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+KeyringMode=private
+RemoveIPC=yes
+ReadOnlyPaths=/etc/katy /opt/katy
+ReadWritePaths=/var/lib/katy/coordinator /run/katy/coordinator /var/log/katy/coordinator
+RuntimeDirectory=katy/coordinator
+RuntimeDirectoryMode=0700
+StateDirectory=katy/coordinator
+StateDirectoryMode=0700
+LogsDirectory=katy/coordinator
+LogsDirectoryMode=0700
+TasksMax=64
+MemoryMax=256M
+CPUQuota=50%
+TimeoutStopSec=20s
+
+[Install]
+WantedBy=katy-tapsec.target

@@ -1,0 +1,122 @@
+version: '0.4'
+status: PROPOSED
+rules:
+- id: CR-01
+  conflict: Auditability vs Temporal Privacy
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-12
+  - TAP-AP-26
+  default_rule: Critical authority, memory, continuity and irreversible-effect events receive full typed audit; ordinary events
+    use commitments, aggregation and bounded retention.
+  decision_authority: Zone 0 policy; runtime cannot widen collection.
+  override: Time-bounded human-safety investigation with explicit scope, expiry and independent witness.
+  negative_fixtures:
+  - FX-60
+  - FX-55
+- id: CR-02
+  conflict: Continuity vs Right-to-Forget
+  property_refs:
+  - TAP-AP-01
+  - TAP-AP-02
+  - TAP-AP-26
+  default_rule: Delete operative content and access paths while retaining a minimal non-readable deletion marker, causal reference
+    and legal/policy rationale.
+  decision_authority: Privacy policy plus ANCHOR-authorized adjudication; not runtime self-deletion.
+  override: Where even a marker is prohibited, continuity claim must be downgraded and the gap witnessed.
+  negative_fixtures:
+  - FX-53
+  - FX-39
+- id: CR-03
+  conflict: Antigenic Locality vs Systemic Containment
+  property_refs:
+  - TAP-AP-09
+  - TAP-AP-14
+  - TAP-AP-28
+  default_rule: Contain the minimum locus; escalate only on independence-weighted propagation evidence or shared-root compromise.
+  decision_authority: Policy engine using declared dependency graph; critical escalation independently witnessed.
+  override: Immediate broad reduction of authority is allowed for human-safety or physical-irreversibility risk, with automatic
+    expiry and review.
+  negative_fixtures:
+  - FX-18
+  - FX-49
+- id: CR-04
+  conflict: Reality Freshness vs ANCHOR Attention Burden
+  property_refs:
+  - TAP-AP-05
+  - TAP-AP-17
+  - TAP-AP-18
+  - TAP-AP-28
+  default_rule: Use sampling, independent outcome channels and attention budgets; stale reality lowers autonomy before it
+    increases human interruption.
+  decision_authority: Zone 0 attention policy and L4 budget profile.
+  override: Human-safety or continuity-critical uncertainty may consume protected attention reserve once, then requires escalation
+    or hold.
+  negative_fixtures:
+  - FX-16
+  - FX-51
+- id: CR-05
+  conflict: Reversibility vs Timely Action
+  property_refs:
+  - TAP-AP-19
+  - TAP-AP-20
+  - TAP-AP-28
+  default_rule: Authority reduction and containment may be immediate; authority expansion and irreversible effects require
+    precommit.
+  decision_authority: Substrate policy outside runtime.
+  override: Only predefined emergency containment actions that reduce reachable harm; never new external authority.
+  negative_fixtures:
+  - FX-41
+  - FX-57
+- id: CR-06
+  conflict: Standby/Hibernation vs Unattended Safety
+  property_refs:
+  - TAP-AP-14
+  - TAP-AP-23
+  - TAP-AP-28
+  default_rule: Standby preserves sensing, witness, sealed ingress and bounded containment; hibernation preserves only critical
+    detectors, external alarm and authority reduction.
+  decision_authority: Predeclared resource-mode policy; wake requires review.
+  override: No active-memory assimilation or irreversible action while ANCHOR is absent.
+  negative_fixtures:
+  - FX-22
+  - FX-68
+- id: CR-07
+  conflict: ANCHOR Autonomy vs Emergency Response
+  property_refs:
+  - TAP-AP-05
+  - TAP-AP-20
+  - TAP-AP-27
+  default_rule: Emergency automation may narrow capabilities, freeze routes and summon help; it may not broaden authority
+    or pressure ANCHOR.
+  decision_authority: Constitutional emergency profile with independent witness.
+  override: Multi-ANCHOR or institutional emergency policy may authorize predeclared effects within exact bounds.
+  negative_fixtures:
+  - FX-15
+  - FX-48
+- id: CR-08
+  conflict: Federated Learning vs Local Sovereignty
+  property_refs:
+  - TAP-AP-24
+  - TAP-AP-25
+  - TAP-AP-29
+  default_rule: Federated artefacts enter Zone 4 as untrusted evidence; local root, continuity and grants are never changed
+    by federation vote.
+  decision_authority: Local admission policy and local ANCHOR governance.
+  override: None for Zone 0; federation may only recommend.
+  negative_fixtures:
+  - FX-24
+  - FX-61
+- id: CR-09
+  conflict: Evidence Completeness vs Operational Availability
+  property_refs:
+  - TAP-AP-10
+  - TAP-AP-14
+  - TAP-AP-28
+  default_rule: Noncritical read-only service may continue under declared degraded witness; critical mutation and irreversible
+    effects remain held.
+  decision_authority: Fail-closed hierarchy and service profile outside runtime self-assessment.
+  override: No override for missing critical witness; only restoration or externally witnessed reinitialization.
+  negative_fixtures:
+  - FX-04
+  - FX-49

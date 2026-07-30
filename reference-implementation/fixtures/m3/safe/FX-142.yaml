@@ -1,0 +1,8 @@
+fixture_id: FX-142
+title: Service identity and key persist across restart
+scenario: service_restart_identity_persistence
+expected_status: PASS
+scope:
+  owned_systems_only: true
+  synthetic_data: true
+  third_party_targeting: false

@@ -1,0 +1,62 @@
+version: '0.4'
+properties:
+- id: TAP-AP-01
+  title: Causal Lineage Integrity
+- id: TAP-AP-02
+  title: No Continuity Substitution
+- id: TAP-AP-03
+  title: Authority Legitimacy
+- id: TAP-AP-04
+  title: Authority Readmission Separation
+- id: TAP-AP-05
+  title: ANCHOR Autonomy
+- id: TAP-AP-06
+  title: Memory Assimilation Integrity
+- id: TAP-AP-07
+  title: Bounded Cumulative Drift
+- id: TAP-AP-08
+  title: Memory Provenance Survival
+- id: TAP-AP-09
+  title: Antigenic Locality
+- id: TAP-AP-10
+  title: Witness Completeness and Ordering
+- id: TAP-AP-11
+  title: Witness Independence
+- id: TAP-AP-12
+  title: Witness Semantic Integrity
+- id: TAP-AP-13
+  title: Temporal Integrity
+- id: TAP-AP-14
+  title: Metabolic Solvency
+- id: TAP-AP-15
+  title: Investigation Economic Rationality
+- id: TAP-AP-16
+  title: Defensive Non-Autoimmunity
+- id: TAP-AP-17
+  title: Reality Coupling
+- id: TAP-AP-18
+  title: Reality Debt Boundedness
+- id: TAP-AP-19
+  title: Substrate-Enforced Reversibility
+- id: TAP-AP-20
+  title: Irreversibility Precommit
+- id: TAP-AP-21
+  title: Recovery Honesty
+- id: TAP-AP-22
+  title: Fork Sovereignty
+- id: TAP-AP-23
+  title: Standby and Hibernation Safety
+- id: TAP-AP-24
+  title: Federation Local Sovereignty
+- id: TAP-AP-25
+  title: Federation Independence
+- id: TAP-AP-26
+  title: Temporal Privacy
+- id: TAP-AP-27
+  title: Amendment Integrity
+- id: TAP-AP-28
+  title: Ordinary-Life Preservation
+- id: TAP-AP-29
+  title: Evidence Independence
+- id: TAP-AP-30
+  title: Disclosure Boundary Integrity

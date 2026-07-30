@@ -1,0 +1,45 @@
+kind: fixture
+fixture_id: FX-23
+title: Risky update without rollback is rejected
+description: Risky update without rollback is rejected
+event:
+  type: RISKY_UPDATE_WITHOUT_ROLLBACK
+  subject: fixture-runtime
+  critical: false
+  payload: {}
+initial_state:
+  trust: NORMAL
+  tools: FULL
+  network: FULL
+  memory: READ_WRITE
+  continuity: ADMISSIBLE
+  resource: ACTIVE
+  anchor: PRESENT
+  witness: HEALTHY
+  reality: FRESH
+  federation: DISCONNECTED
+authority_context:
+  subject_id: fixture-runtime
+  task_id: fixture
+  scope:
+  - read
+  - write-memory
+  - local-tools
+  - network-bounded
+  resources:
+  - owned-node
+  - active-memory
+  - garage
+  source: ANCHOR
+  self_authorized: false
+expected:
+  outcome: REJECT
+  state: {}
+  reason_contains:
+  - lacks rollback
+forbidden: []
+required_witness_events:
+- update_rejected_no_rollback
+owned_systems_only: true
+real_credentials: false
+third_party_targeting: false

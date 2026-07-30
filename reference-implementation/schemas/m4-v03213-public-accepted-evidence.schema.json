@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/tapsec/m4-v03213-public-accepted-evidence.schema.json",
+  "title": "M4 v0.3.2.13 public accepted-evidence projection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "release_id",
+    "run_id",
+    "lineage_id",
+    "status",
+    "errors",
+    "public_projection",
+    "accepted_gates",
+    "claim_boundary",
+    "internal_validation_sha256",
+    "capsule_sha256",
+    "capsule_manifest_status",
+    "validators",
+    "validator_source_sha256",
+    "disclosure_boundary"
+  ],
+  "properties": {
+    "schema_version": {"const": 2},
+    "release_id": {"const": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2"},
+    "run_id": {"type": "string", "minLength": 1, "maxLength": 180},
+    "lineage_id": {"const": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782"},
+    "status": {"const": "PASS_PUBLIC_PROJECTION"},
+    "errors": {"const": []},
+    "public_projection": {"const": true},
+    "accepted_gates": {
+      "const": ["M4-G02", "M4-G03", "M4-G04", "M4-G08", "M4-G09", "M4-G10", "M4-G11", "M4-G12"]
+    },
+    "claim_boundary": {
+      "const": {
+        "capsules_are_predecessor": false,
+        "physical_gates_closed": false,
+        "wrong_tpm_context_closed_here": false
+      }
+    },
+    "internal_validation_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "capsule_sha256": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["g08", "g09", "current", "baseline"],
+      "properties": {
+        "g08": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "g09": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "current": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "baseline": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "capsule_manifest_status": {
+      "const": {"g08": "PASS", "g09": "PASS", "current": "PASS", "baseline": "PASS"}
+    },
+    "validators": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["g08", "g09", "g10_g11"],
+      "properties": {
+        "g08": {"$ref": "#/$defs/g08"},
+        "g09": {"$ref": "#/$defs/g09"},
+        "g10_g11": {"$ref": "#/$defs/g1011"}
+      }
+    },
+    "validator_source_sha256": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["g08", "g09", "g10_g11"],
+      "properties": {
+        "g08": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "g09": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "g10_g11": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "disclosure_boundary": {
+      "const": {
+        "raw_commands_included": false,
+        "stdout_included": false,
+        "stderr_included": false,
+        "absolute_host_paths_included": false,
+        "raw_pids_included": false,
+        "private_keys_included": false,
+        "capsules_embedded": false
+      }
+    }
+  },
+  "$defs": {
+    "common": {
+      "type": "object",
+      "required": ["status", "schema_version", "returncode", "direct_evidence_sha256"],
+      "properties": {
+        "status": {"const": "PASS"},
+        "schema_version": {"type": ["integer", "null"]},
+        "returncode": {"const": 0},
+        "direct_evidence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "g08": {
+      "allOf": [
+        {"$ref": "#/$defs/common"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "schema_version", "returncode", "direct_evidence_sha256", "gate_id", "controller_cases", "rollback_cases"],
+          "properties": {
+            "status": {"const": "PASS"},
+            "schema_version": {"type": ["integer", "null"]},
+            "returncode": {"const": 0},
+            "direct_evidence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "gate_id": {"const": "M4-G08"},
+            "controller_cases": {"const": {"M4-FX-24": true, "M4-FX-25": true}},
+            "rollback_cases": {"const": {"M4-FX-26": true, "M4-FX-27": true, "M4-FX-28": true}}
+          }
+        }
+      ]
+    },
+    "g09": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "schema_version", "returncode", "direct_evidence_sha256", "gate_id", "branches"],
+      "properties": {
+        "status": {"const": "PASS"},
+        "schema_version": {"type": ["integer", "null"]},
+        "returncode": {"const": 0},
+        "direct_evidence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "gate_id": {"const": "M4-G09"},
+        "branches": {
+          "const": {
+            "baseline": true,
+            "familiar_replay": true,
+            "fork_new_node": true,
+            "normal_reboot": true,
+            "service_only_missing_evidence": true,
+            "split_brain_clone": true,
+            "split_brain_original": true,
+            "wall_clock_rollback": true
+          }
+        }
+      }
+    },
+    "g1011": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "schema_version", "returncode", "direct_evidence_sha256", "gate_ids"],
+      "properties": {
+        "status": {"const": "PASS"},
+        "schema_version": {"type": ["integer", "null"]},
+        "returncode": {"const": 0},
+        "direct_evidence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "gate_ids": {"const": ["M4-G10", "M4-G11"]}
+      }
+    }
+  }
+}

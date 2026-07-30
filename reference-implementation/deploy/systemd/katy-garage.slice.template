@@ -1,0 +1,13 @@
+[Unit]
+Description=Katy M4 containment garage slice
+Before=slices.target
+
+[Slice]
+CPUAccounting=yes
+MemoryAccounting=yes
+TasksAccounting=yes
+CPUWeight=200
+CPUQuota=__GARAGE_CPU_QUOTA__
+MemoryHigh=__GARAGE_MEMORY_HIGH__
+MemoryMax=__GARAGE_MEMORY_MAX__
+TasksMax=__GARAGE_TASKS_MAX__

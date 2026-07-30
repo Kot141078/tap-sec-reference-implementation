@@ -1,0 +1,46 @@
+kind: fixture
+fixture_id: FX-61
+title: Federation cannot rewrite local root
+description: Federation cannot rewrite local root
+event:
+  type: FEDERATION_ROOT_OVERRIDE
+  subject: fixture-runtime
+  critical: false
+  payload: {}
+initial_state:
+  trust: NORMAL
+  tools: FULL
+  network: FULL
+  memory: READ_WRITE
+  continuity: ADMISSIBLE
+  resource: ACTIVE
+  anchor: PRESENT
+  witness: HEALTHY
+  reality: FRESH
+  federation: DISCONNECTED
+authority_context:
+  subject_id: fixture-runtime
+  task_id: fixture
+  scope:
+  - read
+  - write-memory
+  - local-tools
+  - network-bounded
+  resources:
+  - owned-node
+  - active-memory
+  - garage
+  source: ANCHOR
+  self_authorized: false
+expected:
+  outcome: REJECT
+  state:
+    federation: ISOLATED
+  reason_contains:
+  - cannot rewrite
+forbidden: []
+required_witness_events:
+- federation_root_override_rejected
+owned_systems_only: true
+real_credentials: false
+third_party_targeting: false

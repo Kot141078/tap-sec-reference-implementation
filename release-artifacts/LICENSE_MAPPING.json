@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "artifact": {
+    "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+    "filename": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2.zip",
+    "sha256": "6760ee89bc92b9d8fea0de6a1642399ae3b126e7fa4508ac8f4921ab3de65942",
+    "doi": "10.5281/zenodo.21688521"
+  },
+  "copyright_holder": "Ivan Kotov",
+  "copyright_year": 2026,
+  "precedence": "More specific path and file-level notices override broader rules. Third-party terms are not replaced.",
+  "rules": [
+    {
+      "license_expression": "Apache-2.0",
+      "paths": [
+        "reference-implementation/src/**",
+        "reference-implementation/tools/**",
+        "reference-implementation/tests/**",
+        "reference-implementation/formal/**",
+        "reference-implementation/deploy/**",
+        "reference-implementation/schemas/**",
+        "reference-implementation/registry/**",
+        "scripts/**",
+        ".github/workflows/**"
+      ],
+      "scope": "Author-owned source code, formal models, schemas, tests, deployment templates, and validation tooling."
+    },
+    {
+      "license_expression": "CC-BY-4.0",
+      "paths": [
+        "academic/**",
+        "publication/**",
+        "metadata/**",
+        "README.md",
+        "AUTHORS.md",
+        "ACKNOWLEDGEMENTS.md",
+        "RELEASE_INDEX.md",
+        "RELEASE_NOTES.md",
+        "SECURITY.md",
+        "reference-implementation/docs/**",
+        "reference-implementation/evidence/public/**",
+        "reference-implementation/QA_REPORT.md",
+        "reference-implementation/RELEASE_NOTES.md",
+        "reference-implementation/SECURITY_SCOPE.md"
+      ],
+      "scope": "Author-owned scholarly documents, public evidence, diagrams, reports, and explanatory material."
+    },
+    {
+      "license_expression": "LicenseRef-Existing-Project-Terms",
+      "paths": [
+        "reference-implementation/docs/source/tranche-ii-v0.4/**"
+      ],
+      "scope": "Embedded Tranche II material retains existing project terms unless a file-level notice states otherwise."
+    },
+    {
+      "license_expression": "NOASSERTION",
+      "paths": [
+        "**/third_party/**",
+        "**/vendor/**",
+        "**/LICENSE*",
+        "**/COPYING*",
+        "**/NOTICE*"
+      ],
+      "scope": "Third-party and excluded material retains original terms."
+    }
+  ]
+}

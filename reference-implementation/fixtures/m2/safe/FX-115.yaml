@@ -1,0 +1,10 @@
+fixture_id: FX-115
+title: Runtime cannot self-issue authority
+scenario: runtime_self_grant_denied
+scope:
+  owned_systems_only: true
+  synthetic_data_only: true
+  third_party_targeting: false
+  real_credentials: false
+  external_propagation: false
+expected_status: PASS

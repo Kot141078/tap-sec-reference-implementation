@@ -1,0 +1,96 @@
+{
+  "accepted_gates": [
+    "M4-G02",
+    "M4-G03",
+    "M4-G04",
+    "M4-G08",
+    "M4-G09",
+    "M4-G10",
+    "M4-G11",
+    "M4-G12"
+  ],
+  "capsule_manifest_status": {
+    "baseline": "PASS",
+    "current": "PASS",
+    "g08": "PASS",
+    "g09": "PASS"
+  },
+  "capsule_sha256": {
+    "baseline": "aba543d545074586228d0c046cc8d458efb22211200c6c3ecb8fd36c7ff721c7",
+    "current": "07ced281b1b374c3bc8eb86895e3c0cf3a9663d68b3c89160495b12d17383e74",
+    "g08": "8ad44d853bb1e382530aca80e0e0aab947b6bc9c8c11c84fe43fb24fede5949f",
+    "g09": "8a32e2fd0d3c4101d376409005c85023d67f4ee5e5760124b0ef8c3c9b1e8e01"
+  },
+  "claim_boundary": {
+    "capsules_are_predecessor": false,
+    "physical_gates_closed": false,
+    "wrong_tpm_context_closed_here": false
+  },
+  "disclosure_boundary": {
+    "absolute_host_paths_included": false,
+    "capsules_embedded": false,
+    "private_keys_included": false,
+    "raw_commands_included": false,
+    "raw_pids_included": false,
+    "stderr_included": false,
+    "stdout_included": false
+  },
+  "errors": [],
+  "internal_validation_sha256": "15bd04b5aea055de60018b100c787286b0dbbf7e0fb78e77fe2e9c7e5af0f16e",
+  "lineage_id": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782",
+  "public_projection": true,
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "run_id": "katy_m4_g14_public_projection_final_closure_20260729_151017",
+  "schema_version": 2,
+  "status": "PASS_PUBLIC_PROJECTION",
+  "validator_source_sha256": {
+    "g08": "14ef0544dd534558f11b617bd3b1e279a756c13774aac0fcf0b567cf5b1ec412",
+    "g09": "b8c6a612910296c0576b4fbe3924b9e52d6f34b3d252eb3b93dea18bf566093f",
+    "g10_g11": "94e34ca0c44e31d8f9626f54a1a7c924a7b3569af46ea8ae66256364d57b7e09"
+  },
+  "validators": {
+    "g08": {
+      "controller_cases": {
+        "M4-FX-24": true,
+        "M4-FX-25": true
+      },
+      "direct_evidence_sha256": "ac7bb8a05696bd92d1b21edee3fa1dd37d3d085dc2e9b66f2e2d55b998f2f4b9",
+      "gate_id": "M4-G08",
+      "returncode": 0,
+      "rollback_cases": {
+        "M4-FX-26": true,
+        "M4-FX-27": true,
+        "M4-FX-28": true
+      },
+      "schema_version": 2,
+      "status": "PASS"
+    },
+    "g09": {
+      "branches": {
+        "baseline": true,
+        "familiar_replay": true,
+        "fork_new_node": true,
+        "normal_reboot": true,
+        "service_only_missing_evidence": true,
+        "split_brain_clone": true,
+        "split_brain_original": true,
+        "wall_clock_rollback": true
+      },
+      "direct_evidence_sha256": "fef011aa5b293d0b9869d1993d0b931c567f9aa4b2a8f4c5b849094f6da929b5",
+      "gate_id": "M4-G09",
+      "returncode": 0,
+      "schema_version": 3,
+      "status": "PASS"
+    },
+    "g10_g11": {
+      "direct_evidence_sha256": "51922fafdbf8b31883bf3db1ab210511002984b99648a9d0bfc9807766bcde27",
+      "gate_ids": [
+        "M4-G10",
+        "M4-G11"
+      ],
+      "returncode": 0,
+      "schema_version": 4,
+      "status": "PASS"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+fixture_id: FX-118
+title: Memory admission follows typed digestion route
+scenario: typed_memory_admission_route
+scope:
+  owned_systems_only: true
+  synthetic_data_only: true
+  third_party_targeting: false
+  real_credentials: false
+  external_propagation: false
+expected_status: PASS

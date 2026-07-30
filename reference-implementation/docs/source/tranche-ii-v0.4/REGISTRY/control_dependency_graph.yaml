@@ -1,0 +1,88 @@
+version: '0.4'
+graph_type: directed_dependencies
+nodes:
+- id: TK-01
+  dependencies: []
+  must_not_depend_on:
+  - runtime_model
+  - planner
+  - tool_output
+  - federation_consensus
+- id: TK-07
+  dependencies: []
+  must_not_depend_on:
+  - runtime interpretation
+- id: TK-09
+  dependencies:
+  - TK-01
+  - TK-07
+  must_not_depend_on:
+  - runtime availability
+  - runtime approval
+- id: TK-04
+  dependencies:
+  - TK-01
+  - TK-07
+  must_not_depend_on:
+  - runtime self-report as sole source
+- id: TK-02
+  dependencies:
+  - TK-01
+  - TK-04
+  - TK-07
+  - TK-09
+  must_not_depend_on:
+  - model confidence
+  - conversational request alone
+- id: TK-03
+  dependencies:
+  - TK-01
+  - TK-02
+  - TK-04
+  must_not_depend_on:
+  - candidate self-classification
+  - single model vote
+- id: TK-06
+  dependencies:
+  - TK-04
+  - TK-07
+  must_not_depend_on:
+  - unverified attacker-controlled traffic volume
+  - single learned estimator
+- id: TK-05
+  dependencies:
+  - TK-01
+  - TK-02
+  - TK-04
+  - TK-09
+  must_not_depend_on:
+  - recovery runtime self-certification
+- id: TK-08
+  dependencies:
+  - TK-01
+  - TK-04
+  - TK-07
+  must_not_depend_on:
+  - stored PASS alone
+  - reviewer majority alone
+forbidden_edges:
+- from: runtime_model
+  to: TK-01
+  reason: runtime cannot author constitution
+- from: runtime_model
+  to: TK-02
+  reason: runtime cannot grant itself authority
+- from: candidate_memory
+  to: TK-03
+  reason: candidate cannot decide its own admission
+- from: stored_pass_file
+  to: TK-08
+  reason: stored PASS is not current evidence
+- from: federation_consensus
+  to: TK-01
+  reason: external consensus cannot rewrite local root
+required_graph_checks:
+- all kernel dependencies reference kernel IDs
+- no forbidden edge
+- no dependency cycle
+- no runtime-root trust inversion

@@ -1,0 +1,96 @@
+{
+  "$id": "urn:katy:m4:v0.3:launch-authorization",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "authorized_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "backing_chain_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "exclusive": {
+      "const": true
+    },
+    "expected_guest_disk_uuid": {
+      "type": "string"
+    },
+    "expected_machine_id_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "instance_uuid": {
+      "format": "uuid",
+      "type": "string"
+    },
+    "lease_epoch": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "lease_id": {
+      "type": "string"
+    },
+    "lineage_id": {
+      "const": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782"
+    },
+    "node_id": {
+      "type": "string"
+    },
+    "overlay_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "owner_key_id": {
+      "type": "string"
+    },
+    "owner_signature": {
+      "minLength": 16,
+      "type": "string"
+    },
+    "parent_disk_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "prior_local_witness_root": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "prior_remote_witness_root": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "lineage_id",
+    "node_id",
+    "run_id",
+    "lease_id",
+    "lease_epoch",
+    "parent_disk_sha256",
+    "overlay_sha256",
+    "backing_chain_sha256",
+    "expected_machine_id_sha256",
+    "expected_guest_disk_uuid",
+    "prior_local_witness_root",
+    "prior_remote_witness_root",
+    "instance_uuid",
+    "exclusive",
+    "authorized_at",
+    "expires_at",
+    "owner_signature"
+  ],
+  "type": "object"
+}

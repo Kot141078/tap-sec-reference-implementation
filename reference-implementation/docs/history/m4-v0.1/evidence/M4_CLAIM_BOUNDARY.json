@@ -1,0 +1,11 @@
+{
+  "production_ready": false,
+  "normative": false,
+  "hostile_root_resistance": false,
+  "physical_hardware_root": false,
+  "remote_physical_witness": false,
+  "direct_energy_joules": false,
+  "actual_tlc": true,
+  "blocked_is_pass": false,
+  "service_availability_implies_continuity": false
+}

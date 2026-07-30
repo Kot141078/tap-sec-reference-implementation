@@ -1,0 +1,15 @@
+[Unit]
+Description=Katy TAP-SEC M4 trust boundary
+Wants=katy-keyd.service
+Wants=katy-freeze.service katy-mutation-adapter.service katy-memory-gate.service
+Requires=katy-tapsec@anchor.service
+Requires=katy-tapsec@witness.service
+Requires=katy-tapsec@state.service
+Requires=katy-tapsec@authority.service
+Requires=katy-tapsec@memory.service
+After=katy-tapsec@anchor.service katy-tapsec@witness.service
+After=katy-freeze.service katy-mutation-adapter.service katy-memory-gate.service
+StopWhenUnneeded=yes
+
+[Install]
+WantedBy=multi-user.target

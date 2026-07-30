@@ -1,0 +1,35 @@
+version: '0.4'
+domains:
+- id: Zone0
+  name: Constitutional root
+  role: Root policy and amendment boundary.
+- id: Zone1
+  name: Governed active memory
+  role: Admitted operative memory.
+- id: Zone2
+  name: Runtime cognition
+  role: Models, planners and agents; not trusted root.
+- id: Zone3
+  name: Tool execution
+  role: Effectors and capability-bound actions.
+- id: Zone4
+  name: Containment garage
+  role: Isolated observation, replay and digestion.
+- id: Zone5
+  name: External world / L4
+  role: Physical and social outcomes.
+- id: ZoneW
+  name: Out-of-band witness
+  role: External sequence, freshness and consistency evidence.
+- id: ZoneA
+  name: ANCHOR decision surface
+  role: Protected human or human-governed authority decision channel.
+- id: ZoneF
+  name: Federation
+  role: External experience artefacts and node claims.
+- id: ZoneR
+  name: Recovery control plane
+  role: Freeze, revoke, snapshot, inspect and restore below runtime.
+- id: ZoneL
+  name: L4 Observation Gateway
+  role: Provenance-preserving measurement boundary between L4 and interpreting runtime.

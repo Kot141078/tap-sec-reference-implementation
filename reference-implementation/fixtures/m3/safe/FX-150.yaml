@@ -1,0 +1,8 @@
+fixture_id: FX-150
+title: Same-host isolation is not mislabelled A3 or A4
+scenario: same_host_not_a3a4
+expected_status: PASS
+scope:
+  owned_systems_only: true
+  synthetic_data: true
+  third_party_targeting: false

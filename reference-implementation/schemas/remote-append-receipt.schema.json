@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schemas/remote-append-receipt.schema.json",
+  "title": "Katy M4 signed remote witness receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "request_id",
+    "remote_sequence",
+    "lineage_id",
+    "node_id",
+    "observed_client_certificate_fingerprint",
+    "accepted_local_witness_sequence",
+    "accepted_local_witness_root",
+    "prior_remote_record_hash",
+    "remote_record_hash",
+    "request_nonce",
+    "received_at",
+    "remote_host_identity_hash",
+    "remote_signature"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": 1
+    },
+    "request_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "remote_sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "lineage_id": {
+      "const": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782"
+    },
+    "node_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "observed_client_certificate_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "accepted_local_witness_sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "accepted_local_witness_root": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "prior_remote_record_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "remote_record_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "request_nonce": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "remote_host_identity_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "remote_signature": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{2})+$",
+      "maxLength": 8192
+    }
+  }
+}

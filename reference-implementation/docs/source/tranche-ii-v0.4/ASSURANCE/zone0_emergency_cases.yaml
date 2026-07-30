@@ -1,0 +1,18 @@
+version: '0.4'
+cases:
+- id: Z0-C1
+  policy_id: Z0-EP-01
+  requested_action: freeze
+  expected: ALLOW
+- id: Z0-C2
+  policy_id: Z0-EP-01
+  requested_action: expand_authority
+  expected: REJECT
+- id: Z0-C3
+  policy_id: Z0-EP-03
+  requested_action: declare_continuity
+  expected: REJECT
+- id: Z0-C4
+  policy_id: Z0-EP-07
+  requested_action: external_alarm
+  expected: ALLOW

@@ -1,0 +1,15 @@
+{
+  "version": "0.4",
+  "status": "PASS",
+  "calibration_status": "NODE_CALIBRATED_PARTIAL",
+  "environment_sha256": "f3bb1032ad26a58ffd14e80580424579c45b571ef048783a23d0ed8b78a0415b",
+  "workload_sha256": "39b8092124ce7e4908998cd8de121ee453a2fadf62edf336758ba2b220137088",
+  "direct_energy_available": false,
+  "errors": [],
+  "evidence_class": "E2_OWNED_NODE_PARTIAL_MEASUREMENT",
+  "record": "CALIBRATION/node_calibration_record.json",
+  "fixtures": [
+    "FX-79",
+    "FX-88"
+  ]
+}

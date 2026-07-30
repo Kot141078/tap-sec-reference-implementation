@@ -1,0 +1,10 @@
+fixture_id: FX-125
+title: Client request key cannot forge a service receipt
+scenario: client_cannot_forge_service_response
+expected_status: PASS
+scope:
+  owned_systems_only: true
+  synthetic_data_only: true
+  third_party_targeting: false
+  real_credentials: false
+  external_propagation: false

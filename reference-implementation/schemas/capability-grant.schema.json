@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schema/capability-grant.schema.json",
+  "title": "Capability Grant",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "grant_id",
+    "subject_id",
+    "task_id",
+    "capabilities",
+    "resources",
+    "issued_at",
+    "expires_at",
+    "authority_context_ref",
+    "witness_ref"
+  ],
+  "properties": {
+    "kind": {
+      "const": "capability-grant"
+    },
+    "grant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "delegable": {
+      "type": "boolean",
+      "default": false
+    },
+    "authority_context_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "witness_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "revoked": {
+      "type": "boolean",
+      "default": false
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "owned_scope_only": {
+      "const": true
+    }
+  }
+}

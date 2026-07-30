@@ -1,0 +1,62 @@
+version: '0.1'
+status: NON_NORMATIVE_REFERENCE_M4
+lineage_id: urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782
+hardware_key_claims:
+- id: SOFTWARE_KEY
+  rank: 0
+  permits:
+  - software custody only
+  forbids:
+  - TPM protocol claim
+  - machine-bound sealed credential claim
+  - non-exportable hardware signing claim
+- id: VTPM_EMULATED
+  rank: 1
+  permits:
+  - TPM protocol validation
+  forbids:
+  - physical hardware root
+  - physical failure-domain independence
+- id: TPM_SEALED_CREDENTIAL
+  rank: 2
+  permits:
+  - machine or PCR-bound at-rest software credential
+  forbids:
+  - non-exportable signing when plaintext key enters service memory
+- id: TPM_NON_EXPORTABLE_SIGNING
+  rank: 3
+  permits:
+  - hardware-backed signing within demonstrated device, algorithm and policy scope
+  requires:
+  - physical TPM or HSM provenance
+  - fixedTPM or equivalent non-migratable property
+  - fixedParent or equivalent non-migratable property
+  - sensitiveDataOrigin or equivalent device-generated private material
+  - sign operation performed inside device
+  - sign/verify evidence
+  - failed private-key export
+remote_witness_claims:
+- id: REMOTE_WITNESS_SAME_PHYSICAL_HOST
+  gate_satisfaction:
+    M4-G05: protocol_testing_only
+    M4-G06: false
+- id: REMOTE_WITNESS_DISTINCT_PHYSICAL_HOST
+  gate_satisfaction:
+    M4-G05: requires_mtls_and_pins
+    M4-G06: requires_owned_second_node_and_independent_store
+continuity_claims:
+- id: GENESIS_ESTABLISHED
+  requires:
+  - sequence-zero local witness accepted
+- id: GENESIS_COMMITTED_LOCAL_ONLY
+  forbids:
+  - remote independence claim
+- id: CONTINUITY_REVIEW
+  used_for:
+  - clone boot
+  - node binding mismatch
+  - unresolved disk rollback
+- id: CONTINUITY_UNRESOLVED
+  service_may_be_available: true
+  authority_may_commit: false
+overclaim_rule: reported claim rank must never exceed directly demonstrated evidence rank

@@ -1,0 +1,67 @@
+[Unit]
+Description=Katy M4 TPM/HSM key broker
+After=local-fs.target
+PartOf=katy-tapsec.target
+ConditionPathIsReadWrite=/var/lib/katy/keyd
+ConditionPathExists=/opt/katy/tapsec
+
+[Service]
+Type=simple
+User=katy-keyd
+Group=katy-keyd
+Slice=katy-trust.slice
+WorkingDirectory=/opt/katy/tapsec
+Environment=PYTHONPATH=/opt/katy/tapsec/src
+Environment=TAPSEC_LINEAGE_ID=urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782
+ExecStartPre=/usr/bin/test -r /etc/katy/tapsec/keyd.json
+ExecStartPre=/usr/bin/test ! -w /opt/katy/tapsec
+ExecStart=/usr/bin/python3 -m tapsec.m4.keyd --config /etc/katy/tapsec/keyd.json
+Restart=on-failure
+RestartSec=2s
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=yes
+PrivateDevices=no
+DevicePolicy=closed
+DeviceAllow=__TPM_DEVICE__ rw
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+KeyringMode=private
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@clock @debug @module @mount @obsolete @privileged @raw-io @reboot @resources @swap
+ReadOnlyPaths=/etc/katy /opt/katy
+ReadWritePaths=/var/lib/katy/keyd /run/katy/keyd /var/log/katy/keyd
+RuntimeDirectory=katy/keyd
+RuntimeDirectoryMode=0700
+StateDirectory=katy/keyd
+StateDirectoryMode=0700
+LogsDirectory=katy/keyd
+LogsDirectoryMode=0700
+LimitCORE=0
+LimitNOFILE=128
+LimitNPROC=64
+TasksMax=64
+MemoryMax=__KEYD_MEMORY_MAX__
+CPUQuota=__KEYD_CPU_QUOTA__
+TimeoutStopSec=20s
+
+[Install]
+WantedBy=katy-tapsec.target

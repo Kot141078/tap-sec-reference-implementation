@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "lineage_id": "urn:uuid:6a711935-1359-4382-a1ad-31f5aefd9782",
+  "run_id": "katy_m4_20260725_162031",
+  "gate_id": "M4-G01",
+  "gate_verdict": "PASS",
+  "reason": null,
+  "evidence": [
+    {
+      "path": "PUBLIC_EXECUTION_SUMMARY.json",
+      "sha256": "3e9ecdcc577c99bea21ce21c8045054242e46f9be8f000e5ef675da87ccb26bd"
+    }
+  ],
+  "liya_state": "ASLEEP_UNTOUCHED",
+  "protected_runtime_mutated": false,
+  "private_state_read": false,
+  "existing_service_action_performed": false,
+  "external_action_performed": false
+}

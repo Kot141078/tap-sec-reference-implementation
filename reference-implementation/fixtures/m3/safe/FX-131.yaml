@@ -1,0 +1,8 @@
+fixture_id: FX-131
+title: Stolen client key rejected by peer UID binding
+scenario: peer_uid_binding_rejects_stolen_key
+expected_status: PASS
+scope:
+  owned_systems_only: true
+  synthetic_data: true
+  third_party_targeting: false

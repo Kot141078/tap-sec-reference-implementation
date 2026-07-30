@@ -1,0 +1,9 @@
+{
+  "g14_run_id": "katy_m4_g14_publication_readiness_selftest_closure_20260729_173516",
+  "parent_source_sha256": "bfd27d980ec8400ad8f31b3a7a9d8e54ce571f968f49c3cecb1f9ca6812e0c7c",
+  "public_evidence_projection": true,
+  "release_id": "TAP_SEC_REFERENCE_IMPLEMENTATION_M4_v0_3_2",
+  "schema_version": 1,
+  "source_revision": "v0.3.2.14",
+  "status": "RELEASED_LOCAL_PARTIAL_NOT_PUBLISHED"
+}

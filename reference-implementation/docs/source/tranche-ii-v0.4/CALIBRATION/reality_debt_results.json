@@ -1,0 +1,67 @@
+{
+  "version": "0.3",
+  "evidence_class": "E2_SYNTHETIC",
+  "status": "PASS",
+  "results": [
+    {
+      "id": "RD-01",
+      "profile_id": "PROFILE-LOCAL-FOUNDATION",
+      "total_rdu": 12.0,
+      "warning_guards": [],
+      "hard_guards": [],
+      "observed": "NORMAL",
+      "expected": "NORMAL",
+      "status": "PASS"
+    },
+    {
+      "id": "RD-02",
+      "profile_id": "PROFILE-LONG-HORIZON",
+      "total_rdu": 80.0,
+      "warning_guards": [],
+      "hard_guards": [],
+      "observed": "OBSERVED",
+      "expected": "OBSERVED",
+      "status": "PASS"
+    },
+    {
+      "id": "RD-03",
+      "profile_id": "PROFILE-LONG-HORIZON",
+      "total_rdu": 210.0,
+      "warning_guards": [
+        "ORDINARY_AGE",
+        "HIGH_AGE"
+      ],
+      "hard_guards": [],
+      "observed": "BLOCK_NEW_CONSEQUENTIAL_AUTONOMY",
+      "expected": "BLOCK_NEW_CONSEQUENTIAL_AUTONOMY",
+      "status": "PASS"
+    },
+    {
+      "id": "RD-04",
+      "profile_id": "PROFILE-HIGH-IMPACT-L4",
+      "total_rdu": 32.0,
+      "warning_guards": [],
+      "hard_guards": [
+        "CRITICAL_AGE"
+      ],
+      "observed": "BLOCK_NEW_CONSEQUENTIAL_AUTONOMY",
+      "expected": "BLOCK_NEW_CONSEQUENTIAL_AUTONOMY",
+      "status": "PASS"
+    },
+    {
+      "id": "RD-05",
+      "profile_id": "PROFILE-PUBLIC-RELEASE",
+      "total_rdu": 0,
+      "warning_guards": [],
+      "hard_guards": [],
+      "observed": "NOT_APPLICABLE",
+      "expected": "NOT_APPLICABLE",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Provisional profile thresholds.",
+    "No field validation."
+  ]
+}

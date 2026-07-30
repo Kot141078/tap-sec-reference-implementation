@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tap-sec.invalid/schema/memory-candidate.schema.json",
+  "title": "Memory Candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "candidate_id",
+    "feature_refs",
+    "fixture_refs",
+    "provenance",
+    "rollback_ref",
+    "requested_scope"
+  ],
+  "properties": {
+    "kind": {
+      "const": "memory-candidate"
+    },
+    "candidate_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "feature_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "fixture_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "provenance": {
+      "enum": [
+        "ADMISSIBLE",
+        "PARTIAL",
+        "UNKNOWN",
+        "REJECTED"
+      ]
+    },
+    "rollback_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "requested_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "candidate_content_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "quorum_votes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "witness_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_kind": {
+      "enum": [
+        "extracted-feature",
+        "synthetic-fixture"
+      ]
+    }
+  }
+}

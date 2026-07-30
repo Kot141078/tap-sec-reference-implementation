@@ -1,0 +1,78 @@
+version: '0.4'
+dissent:
+- id: DISSENT-R1-01
+  finding_id: DS-R1-10
+  topic: Transparent Fork
+  position_a: A temporary branch may omit a separate lineage ID until meaningful divergence is detected.
+  position_b: Any stateful branch receives an ID at creation; otherwise divergence can become a silent retrospective judgment.
+  selected_decision: REJECT_AND_REPLACE with non-authoritative shadow branch
+  rationale: Branch identity is cheap; retrospective semantic divergence detection is not reliable enough to guard authority
+    and obligations.
+  reopen_conditions:
+  - A formal model proves a no-state/no-effect replica class that cannot diverge before ID assignment.
+  - An implementation demonstrates pre-effect automatic branch promotion with no TOCTOU gap.
+- id: DISSENT-R1-02
+  finding_id: DS-R1-05
+  topic: Critical memory commits in STANDBY
+  position_a: Security-critical memory updates may commit while ANCHOR is absent.
+  position_b: Only witness, sealed evidence and quarantine metadata append; active/immune assimilation waits for wake review.
+  selected_decision: Freeze active-memory assimilation
+  rationale: Runtime-controlled criticality labels create a memory-poisoning bypass.
+  reopen_conditions:
+  - A substrate-enforced schema permits only monotonic authority reduction and cannot alter operative knowledge.
+- id: DISSENT-R1-03
+  finding_id: DS-R1-08
+  topic: Minimum witness independence
+  position_a: One differing failure-domain dimension is sufficient.
+  position_b: One dimension is partial corroboration only; critical root/continuity claims require graded multi-dimensional
+    independence.
+  selected_decision: Stronger A3/A4 profiles
+  rationale: Same administrator, signing key or runtime can nullify nominal path diversity.
+  reopen_conditions:
+  - Domain-specific evidence shows one dimension provides equivalent compromise separation.
+- id: DISSENT-R2-01
+  finding_id: DS-R2-02
+  topic: One scalar Reality Debt cap versus layered guards
+  position_a: Use one profile threshold for simplicity.
+  position_b: Use total RDU plus class-specific age/count and single-critical guards.
+  selected_decision: Layered guards.
+  rationale: A critical unresolved decision must not be diluted by aggregate arithmetic.
+  reopen_conditions:
+  - Field data shows layered policy is operationally unmanageable
+  - A formally justified risk aggregation dominates the layered approach
+- id: DISSENT-R2-02
+  finding_id: DS-R2-02
+  topic: Automatic STANDBY/HIBERNATION after debt breach
+  position_a: Always enter STANDBY or HIBERNATION at cap.
+  position_b: Choose the least-authoritative state that remains physically safe.
+  selected_decision: Safety-aware restrictive fallback.
+  rationale: Automatic stopping can increase human or physical harm in some L4 systems.
+  reopen_conditions:
+  - Deployment proves fail-safe stopping for all relevant actuators
+- id: DISSENT-R2-03
+  finding_id: DS-R2-06
+  topic: Deletion versus revocation claim
+  position_a: Treat stopped branch and cleared local cache as deleted.
+  position_b: Claim only verified dispositions; unknown provider state remains residual risk.
+  selected_decision: Bounded deletion claim.
+  rationale: The system cannot prove erasure below an opaque provider boundary.
+  reopen_conditions:
+  - Provider supplies independently verifiable deletion evidence
+- id: DISSENT-R2-04
+  finding_id: DS-R2-08
+  topic: Sealed review versus independent review
+  position_a: Cryptographic sealing is enough to call reviews independent.
+  position_b: Sealing prevents early reading/tampering but not correlated reasoning or off-protocol coordination.
+  selected_decision: Sealed-but-correlated evidence remains E1 unless dependency graph supports more.
+  rationale: Independence is a property of failure domains, not ciphertext.
+  reopen_conditions:
+  - Independent reviewer identity, environment and dependency attestation become available
+- id: DISSENT-R2-05
+  finding_id: DS-R2-07
+  topic: Claim TLC execution without tool binary
+  position_a: Treat Python explorer as sufficient equivalent evidence.
+  position_b: Record TLC as unexecuted until the pinned official jar is actually run.
+  selected_decision: DEFER with executable runner and blocked-attempt record.
+  rationale: Different engines can disagree; equivalence is not assumed.
+  reopen_conditions:
+  - Pinned TLC execution logs are added and verified

@@ -1,0 +1,10 @@
+fixture_id: FX-121
+title: Witness insert survives response-loss crash idempotently
+scenario: witness_crash_idempotent_recovery
+scope:
+  owned_systems_only: true
+  synthetic_data_only: true
+  third_party_targeting: false
+  real_credentials: false
+  external_propagation: false
+expected_status: PASS

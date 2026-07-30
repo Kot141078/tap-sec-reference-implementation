@@ -1,0 +1,44 @@
+version: '0.3'
+profile_id: MC-LAB-RESEARCH-v0.3
+status: PROVISIONAL_SYNTHETIC_NOT_FIELD_CALIBRATED
+dimensions:
+- energy
+- latency
+- uncertainty
+- channel
+weights:
+  energy: 0.25
+  latency: 0.25
+  uncertainty: 0.25
+  channel: 0.25
+minimum_weight: 0.1
+weight_perturbation_fraction: 0.2
+penalty_kappa: 4.0
+epsilon: 1.0e-09
+soft_budgets:
+  energy: 1000.0
+  latency: 50000.0
+  uncertainty: 1.0
+  channel: 500000000.0
+hard_limits:
+  energy: 2500.0
+  latency: 150000.0
+  uncertainty: 2.0
+  channel: 900000000.0
+decision_policy:
+  investigate_if_emv_gt: 0.0
+  investigate_if_mroi_gte: 1.0
+  unstable_fallback: BOUNDED_CANARY_OR_HOLD
+  hard_limit_result: INADMISSIBLE
+calibration_authority: EXTERNAL_OR_ANCHOR_GOVERNED_NOT_RUNTIME_SELF_AUTHORED
+expires_on_change:
+- substrate
+- model/provider
+- scheduler
+- energy meter
+- workload distribution
+- verified-goodput definition
+fixture_refs:
+- FX-31
+- FX-42
+- FX-71

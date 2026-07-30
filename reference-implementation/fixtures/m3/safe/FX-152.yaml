@@ -1,0 +1,8 @@
+fixture_id: FX-152
+title: Host-anchor signatures are publicly verifiable
+scenario: anchor_signature_public_verification
+expected_status: PASS
+scope:
+  owned_systems_only: true
+  synthetic_data: true
+  third_party_targeting: false

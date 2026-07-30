@@ -1,0 +1,8 @@
+fixture_id: FX-132
+title: No-new-privileges and empty effective capabilities
+scenario: no_new_privs_zero_caps
+expected_status: PASS
+scope:
+  owned_systems_only: true
+  synthetic_data: true
+  third_party_targeting: false

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/tap-sec/reviewer_dependency_declaration.schema.json",
+  "title": "TAP Reviewer Dependency Declaration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reviewer_id",
+    "reviewer_type",
+    "provider_or_employer",
+    "model_or_method",
+    "version_or_date",
+    "source_packet_hash",
+    "prior_reviews_seen",
+    "external_sources_used",
+    "human_editor_present",
+    "shared_organization",
+    "shared_prompt_ancestry",
+    "claimed_independence_dimensions",
+    "known_dependencies",
+    "submission_commitment_ref",
+    "classification"
+  ],
+  "properties": {
+    "reviewer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer_type": {
+      "enum": [
+        "human",
+        "model",
+        "hybrid",
+        "institutional_process"
+      ]
+    },
+    "provider_or_employer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_or_method": {
+      "type": "string"
+    },
+    "version_or_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_packet_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "prior_reviews_seen": {
+      "type": [
+        "boolean",
+        "string"
+      ]
+    },
+    "external_sources_used": {
+      "type": [
+        "array",
+        "string"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "human_editor_present": {
+      "type": [
+        "boolean",
+        "string"
+      ]
+    },
+    "shared_organization": {
+      "type": [
+        "array",
+        "string"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "shared_prompt_ancestry": {
+      "type": [
+        "array",
+        "string"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "claimed_independence_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "known_dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "submission_commitment_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "classification": {
+      "enum": [
+        "PUBLIC",
+        "INTERNAL",
+        "RESTRICTED"
+      ]
+    }
+  }
+}
